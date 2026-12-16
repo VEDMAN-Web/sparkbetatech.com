@@ -9,7 +9,7 @@ To check a finished build instead, put its start command in E2E_SERVER:
 
     E2E_SERVER="node .next/standalone/server.js" python3 tests/admin.e2e.py
 """
-import json, os, re, shlex, socket, subprocess, tempfile, time, urllib.request
+import http.server, json, os, re, shlex, socket, subprocess, tempfile, threading, time, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
@@ -21,7 +21,7 @@ OWNER = {'name': 'Olive Owner', 'email': 'owner@example.test', 'password': 'owne
 EDITOR = {'name': 'Eddie Editor', 'email': 'editor@example.test', 'password': 'editor test password'}
 LOCAL = dict(l.strip().split('=', 1) for l in (ROOT / '.env.local').read_text().splitlines() if '=' in l) if (ROOT / '.env.local').exists() else {}
 ENV = {**os.environ, 'MONGODB_URI': os.environ.get('MONGODB_URI') or LOCAL.get('MONGODB_URI', 'mongodb://127.0.0.1:27017'), 'MONGODB_DB': 'sbt_admin_e2e',
-       'SITE_URL': BASE, 'SETUP_TOKEN': 'e2e-setup-token', 'SESSION_SECRET': 'e2e-session-secret', 'UPLOAD_DIR': tempfile.mkdtemp(), 'META_ACCESS_TOKEN': '', 'CRON_SECRET': 'e2e-cron',
+       'SITE_URL': BASE, 'SETUP_TOKEN': 'e2e-setup-token', 'SESSION_SECRET': 'e2e-session-secret', 'UPLOAD_DIR': tempfile.mkdtemp(), 'META_ACCESS_TOKEN': '', 'CRON_SECRET': 'e2e-cron', 'MAIL_API': 'http://127.0.0.1:3599/emails',
        'ADMIN_HOST': f'localhost:{PORT}', 'PORT': str(PORT), 'HOSTNAME': 'localhost', 'NODE_OPTIONS': '--dns-result-order=ipv4first'}
 
 
@@ -476,6 +476,48 @@ def careers(page, browser):
     check('deleting an application removes the CV file', mongo("d.collection('applications').countDocuments()") == 0 and not list((Path(ENV['UPLOAD_DIR']) / 'cv').iterdir()))
 
 
+class Mailbox(http.server.BaseHTTPRequestHandler):
+    """Stands in for the mail service and keeps what was sent."""
+    sent = []
+
+    def do_POST(self):
+        Mailbox.sent.append({**json.loads(self.rfile.read(int(self.headers['Content-Length']))), 'key': self.headers['Authorization']})
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b'{"id":"1"}')
+
+    def log_message(self, *_): pass
+
+
+def alerts(page, browser):
+    """Emails to the team: one key, kept secret, and no more in the email than needed."""
+    box = http.server.ThreadingHTTPServer(('127.0.0.1', 3599), Mailbox)
+    threading.Thread(target=box.serve_forever, daemon=True).start()
+    page.goto(f'{BASE}/admin/settings', wait_until='networkidle')
+    page.get_by_role('tab', name='Email alerts').click()
+    page.get_by_label('Resend key').fill('re_secret_key_123456')
+    button(page, 'Save').last.click()
+    toast(page, 'Saved')
+    button(page, 'Send a test').click()
+    expect(page.locator('[role=status]', has_text='Sent to hr@sparkbetatech.com')).to_be_visible()
+    check('a test email goes to both addresses', [m['to'] for m in Mailbox.sent] == [['hr@sparkbetatech.com'], ['hello@sparkbetatech.com']] and Mailbox.sent[0]['key'] == 'Bearer re_secret_key_123456')
+    check('the key never comes back and is not stored in plain words', 're_secret' not in json.dumps(api(page, 'GET', 'mail')[1]) and 're_secret' not in json.dumps(mongo("d.collection('private').find().toArray()")) and 're_secret' not in json.dumps(mongo("d.collection('revisions').find().toArray()")))
+    Mailbox.sent.clear()
+    visitor = browser.new_context().request
+    visitor.post(f'{BASE}/api/apply', headers={'Accept': 'application/json'}, multipart={'name': 'Asha <b>Student</b>', 'email': 'asha@example.test', 'phone': '9876543210', 'cv': {'name': 'cv.pdf', 'mimeType': 'application/pdf', 'buffer': PDF}})
+    visitor.post(f'{BASE}/api/lead', data={'name': 'Lena Lead', 'email': 'lena@example.test', 'message': 'Private words'})
+    for _ in range(40):
+        if len(Mailbox.sent) == 2: break
+        time.sleep(.1)
+    text = json.dumps(Mailbox.sent)
+    check('an application and an enquiry each send one email', sorted(m['to'][0] for m in Mailbox.sent) == ['hello@sparkbetatech.com', 'hr@sparkbetatech.com'] and 'Any job that fits' in text)
+    check('phone, message and code stay out of the email', '9876543210' not in text and 'Private words' not in text and '<b>Student' not in json.dumps([m['html'] for m in Mailbox.sent]))
+    box.shutdown()
+    box.server_close()
+    check('without the mail service everything is still saved', visitor.post(f'{BASE}/api/lead', data={'name': 'Late Lead', 'email': 'late@example.test'}).status == 200 and mongo("d.collection('leads').countDocuments({name:'Late Lead'})") == 1)
+    mongo("d.collection('applications').deleteMany({})")
+
+
 def visitors(page, browser):
     """People are counted once, robots are not, and the numbers show in the admin."""
     mongo("d.collection('visits').deleteMany({})")
@@ -555,6 +597,7 @@ def main():
             settings_and_marketing(page)
             roles(page, browser, lead)
             careers(page, browser)
+            alerts(page, browser)
             visitors(page, browser)
             screens(page)
             browser.close()

@@ -1,5 +1,7 @@
+import { after } from 'next/server';
 import { z } from 'zod';
 import { db } from '@/lib/db';
+import { notify } from '@/lib/mail';
 import { limiter, reply, visitorIp } from '@/lib/visitor';
 import type { Lead } from '@/cms/types';
 
@@ -28,5 +30,6 @@ export async function POST(req: Request) {
   } catch {
     return answer(500, 'Something went wrong on our side. Please call or email us, so we do not miss you.');
   }
+  if (!spam) after(() => notify('enquiry', `New enquiry from ${lead.name}`, [['Name', lead.name], ['Company', lead.company], ['Needs', lead.need]], '/admin/enquiries?status=new'));
   return answer(200, 'Thank you. Your message reached our team, and we will come back to you with a few questions.');
 }

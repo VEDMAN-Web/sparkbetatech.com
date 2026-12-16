@@ -1,12 +1,14 @@
 import { randomBytes } from 'node:crypto';
 import { mkdir, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { after } from 'next/server';
 import { z } from 'zod';
 import { LEVELS } from '@/cms/jobs';
 import type { Application } from '@/cms/types';
 import { db } from '@/lib/db';
 import { getJobs } from '@/lib/content';
 import { cvPath } from '@/lib/cv';
+import { notify } from '@/lib/mail';
 import { limiter, reply, visitorIp } from '@/lib/visitor';
 
 const MAX = 5 * 1024 * 1024;
@@ -52,6 +54,7 @@ export async function POST(req: Request) {
       status: website || (took !== undefined && took < 2000) ? 'spam' : 'new', notes: [], createdAt: new Date()
     };
     await d.collection('applications').insertOne(doc as never);
+    if (doc.status === 'new') after(() => notify('application', `New application: ${doc.jobTitle}`, [['Name', doc.name], ['Job', doc.jobTitle], ['Experience', doc.level]], '/admin/careers/applications?status=new'));
   } catch (err) {
     console.error(err);
     await unlink(cvPath(file)).catch(() => {});
