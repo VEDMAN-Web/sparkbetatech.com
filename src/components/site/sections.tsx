@@ -188,11 +188,22 @@ async function Reviews({ d }: Props) {
   );
 }
 
+/** Video covers in a row: whole cards in line with the page, moving one by one, swipeable. */
 function VideoStrip({ d }: Props) {
-  const imgs = rows(d.images);
-  const strip = (copies: number) => <div>{Array.from({ length: copies }).flatMap((_, c) => imgs.map((v, i) => <Img key={`${c}-${i}`} src={v.image} w={122} h={217} alt={c ? '' : v.alt} />))}</div>;
-  if (d.wide) return <section className="sec" style={{ paddingTop: 56 }}><div className="vc wide" data-m>{strip(4)}</div></section>;
-  return <Wrap><div className="vd" data-m><div><h2 className="h2">{d.title}</h2><p className="lead" style={{ margin: '14px 0 24px' }}>{d.lead}</p><Btn link={d.cta} /></div><div className="vc">{strip(2)}</div></div></Wrap>;
+  const href = d.cta?.href as string | undefined;
+  const reels = (
+    <div className="rail reels" tabIndex={0} role="region" aria-label="Videos we made" data-m>
+      {rows(d.images).map((v, i) => {
+        const card = <><span className="cv"><Img src={v.image} w={210} h={373} sizes="(max-width:600px) 160px, 190px" />{href && <i className="ply" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a1 1 0 0 0 1.52.85l11-6.800a1 1 0 0 0 0-1.700l-11-6.800A1 1 0 0 0 8 5.200z" /></svg></i>}</span>{v.alt && <b>{v.alt}</b>}</>;
+        return href ? <A key={i} className="reel" href={href} draggable={false}>{card}</A> : <div key={i} className="reel">{card}</div>;
+      })}
+    </div>
+  );
+  if (!d.wide) return <Wrap><div className="vd" data-railbox><div><h2 className="h2">{d.title}</h2><p className="lead" style={{ margin: '14px 0 24px' }}>{d.lead}</p><Btn link={d.cta} /></div>{reels}</div></Wrap>;
+  return (
+    <section className="sec" data-railbox><div className="w"><Head title={d.title} lead={d.lead}>
+      <div className="arw de"><button type="button" className="ar" aria-label="Previous video"><ArrowBack size={20} /></button><button type="button" className="ar" aria-label="Next video"><Arrow size={20} /></button></div></Head>{reels}</div></section>
+  );
 }
 
 function Brands({ d }: Props) {

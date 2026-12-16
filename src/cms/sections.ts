@@ -47,7 +47,7 @@ const DEFS: SectionDef[] = [
   { type: 'projectsRail', label: 'Built by us', group: 'Proof', help: 'Projects in a row that moves by itself and can be swiped.', uses: 'projects', fields: [title, lead, anchor] },
   { type: 'projectsList', label: 'Projects, full list', group: 'Proof', help: 'Every project with its story. Used on the Work page.', uses: 'projects', fields: [] },
   { type: 'reviews', label: 'What clients say', group: 'Proof', help: 'Client reviews.', uses: 'testimonials', fields: [title, lead] },
-  { type: 'videoStrip', label: 'Video thumbnails', group: 'Proof', help: 'A moving strip of video covers. With text it becomes the studio section.', fields: [title, lead, link('cta', 'Button'), { key: 'wide', label: 'Full width, no text', kind: 'toggle' }, list('images', 'Covers', 'Cover', [{ key: 'image', label: 'Picture', kind: 'image' }, text('alt', 'What it shows', 80)], 'alt')] },
+  { type: 'videoStrip', label: 'Video thumbnails', group: 'Proof', help: 'Video covers that move one by one. Each opens the address of the button.', fields: [title, lead, link('cta', 'Button'), { key: 'wide', label: 'Covers in a full row under the text', kind: 'toggle' }, list('images', 'Covers', 'Cover', [{ key: 'image', label: 'Picture', kind: 'image' }, text('alt', 'Name under the cover', 26)], 'alt')] },
   { type: 'brands', label: 'Our brands', group: 'Proof', help: 'Cards that link to other sites.', fields: [title, list('items', 'Brands', 'Brand', [icon, tone, text('title', 'Name', 40), text('text', 'Text', 90), text('href', 'Link', 200)])] },
   { type: 'tools', label: 'Tools and technology', group: 'Proof', help: 'A row of technology names. Known names get their logo.', uses: 'technologies', fields: [title, lines('items', 'Names', 'Name')] },
 

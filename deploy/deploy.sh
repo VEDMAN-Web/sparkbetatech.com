@@ -32,6 +32,7 @@ say "building"; as env NEXT_TELEMETRY_DISABLED=1 npm run -s build >> $LOG 2>&1 |
 as rm -rf .next/standalone/public .next/standalone/.next/static; as cp -r public .next/standalone/public; as cp -r .next/static .next/standalone/.next/static
 as ln -sf $ENVF .next/standalone/.env
 say "content check"; as node scripts/seed.mjs >> $LOG 2>&1 || fail "seed"
+for f in scripts/content-*.mjs; do [ -e "$f" ] && { as node "$f" >> $LOG 2>&1 || fail "$f"; }; done
 
 OLD=$(cat $BASE/port 2>/dev/null || echo 3402); PORT=$([ "$OLD" = 3401 ] && echo 3402 || echo 3401)
 ln -sfn "$REL" $BASE/port-$PORT

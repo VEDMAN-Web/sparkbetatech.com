@@ -244,7 +244,7 @@
       },
       {
        "image": "/img/v06.webp",
-       "alt": "Talking head video"
+       "alt": "Talking head"
       }
      ]
     }
@@ -1560,11 +1560,11 @@
    {
     "type": "videoStrip",
     "data": {
-     "title": "",
-     "lead": "",
+     "title": "Some of our videos",
+     "lead": "Ads, tours, podcasts and talking heads, made for a phone screen first.",
      "cta": {
-      "label": "",
-      "href": ""
+      "label": "Visit SparkBeta Videos",
+      "href": "https://videos.sparkbetatech.com"
      },
      "wide": true,
      "images": [
@@ -1594,7 +1594,7 @@
       },
       {
        "image": "/img/v06.webp",
-       "alt": "Talking head video"
+       "alt": "Talking head"
       }
      ]
     }
