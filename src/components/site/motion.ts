@@ -117,7 +117,8 @@ export function forms() {
 
 /** Tells our own server that a page was opened. No cookie, nothing is stored on the visitor's device. */
 export function countVisit() {
-  if (document.querySelector('meta[name=robots][content*=noindex]') || navigator.webdriver) return;
+  const opened = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming & { responseStatus?: number } | undefined;
+  if (navigator.webdriver || opened?.responseStatus === 404 || location.search.includes('preview=')) return;
   const body = JSON.stringify({ path: location.pathname, from: document.referrer, utm: new URLSearchParams(location.search).get('utm_source') ?? '' });
   navigator.sendBeacon('/api/visit', new Blob([body], { type: 'application/json' }));
 }
