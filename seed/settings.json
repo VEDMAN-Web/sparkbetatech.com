@@ -1,0 +1,83 @@
+{
+ "brand": {
+  "name": "SparkBeta Tech",
+  "legalName": "SparkBeta Tech",
+  "tagline": "AI, software and video",
+  "footerText": "AI, software and video from one team in Surat, India.",
+  "founded": ""
+ },
+ "contact": {
+  "phone": "+91 81550 70805",
+  "whatsapp": "+918155070805",
+  "email": "hello@sparkbetatech.com",
+  "careersEmail": "hr@sparkbetatech.com",
+  "address": {
+   "street": "609-610, Cyber City, Utran",
+   "city": "Surat",
+   "region": "Gujarat",
+   "postcode": "394105",
+   "country": "India"
+  },
+  "hours": "9 AM to 6 PM India time. The video desk is open 24/7.",
+  "footerHours": "Office open 9 AM to 6 PM India time",
+  "mapUrl": ""
+ },
+ "nav": [
+  {
+   "label": "Work",
+   "href": "/work"
+  },
+  {
+   "label": "About",
+   "href": "/about"
+  },
+  {
+   "label": "Blog",
+   "href": "/blog"
+  }
+ ],
+ "navButton": {
+  "label": "Talk to our team",
+  "href": "/contact"
+ },
+ "footer": [
+  {
+   "title": "Company",
+   "links": [
+    {
+     "label": "Work",
+     "href": "/work"
+    },
+    {
+     "label": "About",
+     "href": "/about"
+    },
+    {
+     "label": "Blog",
+     "href": "/blog"
+    },
+    {
+     "label": "Contact",
+     "href": "/contact"
+    },
+    {
+     "label": "SparkBeta Videos",
+     "href": "https://videos.sparkbetatech.com"
+    }
+   ]
+  }
+ ],
+ "social": [],
+ "seo": {
+  "titleSuffix": " | SparkBeta Tech",
+  "defaultDescription": "SparkBeta Tech builds AI agents, automation, apps and websites for companies in India and abroad.",
+  "shareImage": "",
+  "googleVerify": "",
+  "bingVerify": ""
+ },
+ "tracking": {
+  "ga4": "",
+  "metaPixel": "",
+  "clarity": ""
+ }
+}
