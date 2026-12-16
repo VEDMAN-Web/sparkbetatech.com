@@ -6122,27 +6122,35 @@ summary:focus-visible {
 }
 .d0 {
   --i: url(/img/threads/d0.svg);
+  --i2: url(/img/threads/d0x2.svg);
 }
 .d1 {
   --i: url(/img/threads/d1.svg);
+  --i2: url(/img/threads/d1x2.svg);
 }
 .d2 {
   --i: url(/img/threads/d2.svg);
+  --i2: url(/img/threads/d2x2.svg);
 }
 .d3 {
   --i: url(/img/threads/d3.svg);
+  --i2: url(/img/threads/d3x2.svg);
 }
 .m0 {
   --i: url(/img/threads/m0.svg);
+  --i2: url(/img/threads/m0x2.svg);
 }
 .m1 {
   --i: url(/img/threads/m1.svg);
+  --i2: url(/img/threads/m1x2.svg);
 }
 .m2 {
   --i: url(/img/threads/m2.svg);
+  --i2: url(/img/threads/m2x2.svg);
 }
 .m3 {
   --i: url(/img/threads/m3.svg);
+  --i2: url(/img/threads/m3x2.svg);
 }
 .bgt {
   --i: url(/img/threads/back.svg);
@@ -8345,45 +8353,51 @@ html {
     border-radius: 19px;
   }
 }
-/* Homepage threads: the canvas (components/site/threads.ts) takes over from the pictures. */
-.tw7 canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+/* Homepage threads: each layer is drawn at double size and shown at half, so the lines stay
+   sharp while they sway. Screens with more pixels than this are sharp by themselves. */
+@media (max-resolution: 1.49dppx) {
+  .th {
+    inset: -50%;
+    scale: 0.5;
+    --i: var(--i2);
+  }
+  .cm::before {
+    top: -3px;
+    width: 148px;
+    height: 6px;
+  }
+  .cm::after {
+    left: -10px;
+    top: -10px;
+    width: 20px;
+    height: 20px;
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--c) 22%, transparent);
+  }
 }
-.tw7.hd .th {
-  display: none;
+/* The turning logo in the same way */
+@media (max-resolution: 1.49dppx) and (min-width: 981px) {
+  .orb .k3 {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 124px;
+    height: 140px;
+    margin: -70px 0 0 -62px;
+    scale: 0.5;
+    will-change: transform;
+  }
 }
-/* Moving things are drawn at double size and shown at half, so they stay sharp while they move. */
-.orb .k3 {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 186px;
-  height: 210px;
-  margin: -105px 0 0 -93px;
-  scale: 0.33333;
-  will-change: transform;
+/* No live blur on things that stand on a smooth colour or over the moving threads: nobody can
+   see it there, and the computer would have to calculate it again for every frame. */
+.cp7,
+.b2,
+.sts,
+.fc {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 .cp7 {
-  zoom: 2;
-  scale: 0.5;
-  transform-origin: 0 0;
-  will-change: transform;
-  box-shadow:
-    0 0 0 1px #dcdcf2,
-    0 18px 30px -18px rgba(60, 50, 150, 0.6);
-}
-.cp7[style*="right:"] {
-  transform-origin: 100% 0;
-}
-@media (max-width: 980px) {
-  .orb .k3 {
-    width: 156px;
-    height: 174px;
-    margin: -87px 0 0 -78px;
-  }
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.97), rgba(255, 255, 255, 0.88));
 }
 .lgl {
   display: inline-flex;

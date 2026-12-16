@@ -15,8 +15,9 @@ export function fitText(root: HTMLElement) {
   const pen = document.createElement('canvas').getContext('2d')!;
   let width = 0;
 
-  function fitOne(e: HTMLElement, room: number) {
-    const css = getComputedStyle(e);
+  const look = (e: HTMLElement) => { const { textAlign, textAlignLast, paddingLeft, paddingRight, fontSize, fontWeight, fontFamily } = getComputedStyle(e); return { textAlign, textAlignLast, paddingLeft, paddingRight, fontSize, fontWeight, fontFamily }; };
+
+  function fitOne(e: HTMLElement, room: number, css: ReturnType<typeof look>) {
     if (css.textAlign !== 'justify') return;
     const src = source.get(e) ?? e.textContent!.trim();
     source.set(e, src);
@@ -79,10 +80,10 @@ export function fitText(root: HTMLElement) {
   function run() {
     const list = [...root.querySelectorAll<HTMLElement>(TEXT)].filter((e) => !e.childElementCount);
     list.forEach((e) => { e.style.maxWidth = ''; e.style.textAlign = ''; });
-    const sizes = list.map((e) => e.clientWidth); // read everything first, then write
+    const sizes = list.map((e) => e.clientWidth), looks = list.map(look); // read everything first, then write
     // A few at a time, so a tap or scroll never waits for this.
     let i = 0;
-    const slice = () => { const t = performance.now(); while (i < list.length && performance.now() - t < 12) fitOne(list[i], sizes[i++]); if (i < list.length) setTimeout(slice); };
+    const slice = () => { const t = performance.now(); while (i < list.length && performance.now() - t < 12) fitOne(list[i], sizes[i], looks[i++]); if (i < list.length) setTimeout(slice); };
     slice();
   }
   document.fonts.ready.then(() => {

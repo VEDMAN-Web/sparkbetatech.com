@@ -11,4 +11,3 @@ next-env.d.ts
 /coverage
 /test-results
 public/site.js
-public/threads.js
