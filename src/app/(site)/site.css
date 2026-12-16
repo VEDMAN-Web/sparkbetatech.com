@@ -8345,6 +8345,46 @@ html {
     border-radius: 19px;
   }
 }
+/* Homepage threads: the canvas (components/site/threads.ts) takes over from the pictures. */
+.tw7 canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.tw7.hd .th {
+  display: none;
+}
+/* Moving things are drawn at double size and shown at half, so they stay sharp while they move. */
+.orb .k3 {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 186px;
+  height: 210px;
+  margin: -105px 0 0 -93px;
+  scale: 0.33333;
+  will-change: transform;
+}
+.cp7 {
+  zoom: 2;
+  scale: 0.5;
+  transform-origin: 0 0;
+  will-change: transform;
+  box-shadow:
+    0 0 0 1px #dcdcf2,
+    0 18px 30px -18px rgba(60, 50, 150, 0.6);
+}
+.cp7[style*="right:"] {
+  transform-origin: 100% 0;
+}
+@media (max-width: 980px) {
+  .orb .k3 {
+    width: 156px;
+    height: 174px;
+    margin: -87px 0 0 -78px;
+  }
+}
 /* Size of everything (asked for on 17 Dec 2026): computers as at 80% browser zoom, phones and tablets at 90%. */
 :root {
   --vw: 1.112vw;
