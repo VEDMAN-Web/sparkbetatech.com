@@ -296,7 +296,7 @@ export async function ContactHero({ d, header }: { d: Record<string, any>; heade
 
 /* ---------- closing sections, drawn together with the footer ---------- */
 export function ContactBlock({ d }: { d: Record<string, any> }) {
-  return <section className="w cg" id={d.anchor || undefined}><div><h2 className="h1" style={{ fontSize: 'clamp(36px,4.2vw,60px)' }}>{d.title}</h2><p className="lead" style={{ marginTop: 18, maxWidth: 460 }}>{d.lead}</p><ContactLinks /></div><div className="fc"><ContactForm button={d.button} /></div></section>;
+  return <section className="w cg" id={d.anchor || undefined}><div><h2 className="h1" style={{ fontSize: 'clamp(36px,calc(4.2*var(--vw)),60px)' }}>{d.title}</h2><p className="lead" style={{ marginTop: 18, maxWidth: 460 }}>{d.lead}</p><ContactLinks /></div><div className="fc"><ContactForm button={d.button} /></div></section>;
 }
 export function Cta({ d }: { d: Record<string, any> }) {
   return <section className="w ctb"><h2 className="h1">{d.title}</h2><p className="lead">{d.lead}</p><Btn link={d.cta} arrow /></section>;

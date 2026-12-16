@@ -65,7 +65,7 @@ export function rails() {
     r.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') { drag = { x: e.clientX, from: r.scrollLeft }; moved = false; } });
     r.addEventListener('pointermove', (e) => {
       if (!drag) return;
-      const k = e.clientX - drag.x;
+      const k = (e.clientX - drag.x) / (r.getBoundingClientRect().width / r.offsetWidth || 1); // the page is drawn at 80% on desktop
       if (Math.abs(k) > 6) { moved = true; r.style.scrollSnapType = 'none'; r.scrollLeft = drag.from - k; }
     });
     const drop = () => {
