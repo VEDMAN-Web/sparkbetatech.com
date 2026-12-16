@@ -1,5 +1,5 @@
 'use client';
-import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { CallError } from './api';
 import { Dialog } from './Dialog';
 import { formatTime } from '@/lib/admin/format';
@@ -21,6 +21,12 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [question, setQuestion] = useState<Question | null>(null);
   const next = useRef(0);
+  const box = useRef<HTMLDivElement>(null);
+  // Opened again for each message, so it also stands above a window that opened in between.
+  useEffect(() => {
+    box.current?.hidePopover();
+    if (toasts.length) box.current?.showPopover();
+  }, [toasts]);
 
   const push = useCallback((t: Omit<Toast, 'id'>) => {
     const id = next.current++;
@@ -41,7 +47,7 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
   return (
     <Context value={feedback}>
       {children}
-      <div className="toasts" role="status">
+      <div ref={box} popover="manual" className="toasts" role="status">
         {toasts.map((t) => (
           <div key={t.id} className={t.bad ? 'toast bad' : 'toast'}>
             {t.text}

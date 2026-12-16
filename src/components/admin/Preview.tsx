@@ -7,8 +7,8 @@ import { Icon } from './Icon';
 const WIDTH = { desktop: 1280, phone: 390 };
 
 /** The real website page with the changes that are not saved yet. */
-export function Preview({ kind, content }: { kind: 'pages' | 'posts'; content: unknown }) {
-  const [size, setSize] = useState<keyof typeof WIDTH>('desktop');
+export function Preview({ kind, content, start }: { kind: 'pages' | 'posts'; content: unknown; start: keyof typeof WIDTH }) {
+  const [size, setSize] = useState(start);
   const [src, setSrc] = useState('');
   const [problem, setProblem] = useState('');
   const [box, setBox] = useState({ w: 0, h: 0 });

@@ -19,6 +19,7 @@ import { SeoForm } from './SeoForm';
 import { Top } from './Shell';
 import { StatusPill } from './StatusPill';
 import { useDoc, type DocStart } from './useDoc';
+import { useWide } from './useWide';
 
 const RichText = dynamic(() => import('./RichText').then((m) => m.RichText), { ssr: false, loading: () => <div className="rich" style={{ minHeight: 280 }} /> });
 
@@ -28,6 +29,7 @@ type Props = { start: DocStart<PostContent>; authors: { value: string; label: st
 export function PostEditor({ start, authors, categories, siteUrl, naming }: Props) {
   const { content, setContent, meta, dirty, busy, save, discard, unpublish, remove } = useDoc('posts', start);
   const [tab, setTab] = useState<'article' | 'google' | 'preview'>('article');
+  const wide = useWide();
   const [popup, setPopup] = useState<'history' | 'copy' | null>(null);
   const set = (part: Partial<PostContent>) => setContent((c) => ({ ...c, ...part }));
   const checks = useMemo(() => checkPost(content, naming), [content, naming]);
@@ -84,7 +86,7 @@ export function PostEditor({ start, authors, categories, siteUrl, naming }: Prop
           </div>
         )}
         {tab === 'google' && <section className="panel pad" style={{ maxWidth: 760 }}><SeoForm value={content.seo} onChange={(seo) => set({ seo })} path={`/blog/${content.slug}`} siteUrl={siteUrl} naming={naming} fallbackTitle={content.title} /></section>}
-        {tab === 'preview' && <Preview kind="posts" content={content} />}
+        {tab === 'preview' && <Preview kind="posts" content={content} start={wide ? 'desktop' : 'phone'} />}
       </main>
       {popup === 'history' && <History of="posts" id={start.id} onClose={() => setPopup(null)} onOpen={setContent} />}
       {popup === 'copy' && <NewDocDialog kind="posts" copyOf={{ id: start.id, name: content.title }} onClose={() => setPopup(null)} />}

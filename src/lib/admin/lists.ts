@@ -26,7 +26,7 @@ function cleanItem(name: ListName, input: unknown) {
   const item = { ...blankFor(def.fields), ...cleanFields(def.fields, input, def.label) } as Record<string, any>;
   if (name === 'testimonials') item.stars ||= 5;
   if (name === 'technologies') {
-    if (!/^#[0-9a-f]{6}$/i.test(item.colour)) throw new ApiError(400, 'Choose a logo colour, or write it like #61DAFB.');
+    if (!/^#([0-9a-f]{3}){1,2}$/i.test(item.colour)) throw new ApiError(400, 'Choose a logo colour, or write it like #61DAFB.');
     if (!/^[MmLlHhVvCcSsQqTtAaZz0-9eE\s,.+-]*$/.test(item.logo)) throw new ApiError(400, 'The logo drawing code can only be the outline of one drawing. Ask your developer for it.');
   }
   if (name === 'authors') for (const link of item.links) cleanHref(link, 'Profile links');

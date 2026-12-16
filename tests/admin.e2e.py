@@ -210,7 +210,7 @@ def page_rules(page):
     expect(page.get_by_text('Draft', exact=True)).to_be_visible()
     button(page, 'Publish').click()
     toast(page, 'Published')
-    page.get_by_role('tab', name='Name and address').click()
+    page.get_by_role('tab', name='Details').click()
     page.get_by_label('Web address').fill('/industries/better-name')
     button(page, 'Publish').click()
     page.wait_for_timeout(1500)

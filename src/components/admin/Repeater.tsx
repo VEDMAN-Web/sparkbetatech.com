@@ -20,7 +20,7 @@ export function LinesField({ label, help, itemLabel, value, onChange }: { label:
           {(_, { index, grip, arrows }) => (
             <div className="line">
               {grip}
-              <input className="input" aria-label={`${itemLabel} ${index + 1}`} value={value[index]} onChange={(e) => onChange(value.map((x, i) => (i === index ? e.target.value : x)))} />
+              <textarea className="input" rows={1} aria-label={`${itemLabel} ${index + 1}`} value={value[index]} onChange={(e) => onChange(value.map((x, i) => (i === index ? e.target.value.replace(/\n/g, ' ') : x)))} />
               {arrows}
               <button type="button" className="icon-btn danger" aria-label={`Remove ${small(itemLabel)} ${index + 1}`} title="Remove" onClick={() => { rows.remove(index); onChange(value.filter((_x, i) => i !== index)); }}><Icon name="close" size={18} /></button>
             </div>

@@ -1,5 +1,6 @@
 'use client';
 import { useState, type ReactNode } from 'react';
+import { formatTime } from '@/lib/admin/format';
 import type { Marketing as Data, SiteKey } from '@/lib/admin/meta';
 import { BarChart, Legend } from './BarChart';
 import { Help } from './Help';
@@ -30,7 +31,7 @@ export function Marketing() {
   return (
     <>
       <Top title="Marketing" help="Ads and leads of the video site and the jewellery site.">
-        {data && <span className="muted small only-wide">Updated {new Date(data.updated_at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}</span>}
+        {data && <span className="muted small only-wide">Updated {formatTime(data.updated_at)}</span>}
         {!missing && <button type="button" className="btn" disabled={busy} onClick={load}><Icon name="refresh" size={18} />{busy ? 'Loading…' : 'Refresh'}</button>}
       </Top>
       <main className="body">
@@ -80,7 +81,7 @@ function Numbers({ data, range, setRange }: { data: Data; range: string; setRang
       <section className="panel">
         <div className="panel-head"><h2>Each campaign <Help text="Every campaign with SBV (video site) or Jewellery in its name. Per lead = money spent divided by leads." /></h2></div>
         <div className="scroll-x">
-          <table className="table num">
+          <table className="table">
             <thead><tr><th>Campaign</th><th>Status</th><th className="right">Spent</th><th className="right">Views</th><th className="right">Clicks</th><th className="right">Leads</th><th className="right">Per lead</th></tr></thead>
             <tbody>
               {campaigns.map((c, i) => (

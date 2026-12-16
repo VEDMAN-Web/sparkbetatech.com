@@ -1,6 +1,9 @@
 'use client';
 import { useEffect, useId, useRef, useState } from 'react';
 
+// Shown above everything else, also above an open window.
+const show = (el: HTMLElement | null) => el?.showPopover();
+
 /** The small round (i) that opens a plain explanation. */
 export function Help({ text }: { text?: string }) {
   const [at, setAt] = useState<{ left: number; top?: number; bottom?: number } | null>(null);
@@ -31,7 +34,7 @@ export function Help({ text }: { text?: string }) {
   return (
     <>
       <button ref={button} type="button" className="help" aria-label="What is this?" aria-expanded={!!at} aria-describedby={at ? id : undefined} onClick={toggle}>i</button>
-      {at && <span role="tooltip" id={id} className="help-pop" style={at}>{text}</span>}
+      {at && <span ref={show} popover="manual" role="tooltip" id={id} className="help-pop" style={at}>{text}</span>}
     </>
   );
 }

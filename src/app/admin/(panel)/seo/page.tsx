@@ -11,7 +11,7 @@ export const metadata = { title: 'SEO' };
 
 const Length = ({ value, rule }: { value: string; rule: typeof TITLE }) => {
   const { state, text } = lengthNote(value.length, rule);
-  return <span className={`pill ${state} num`} title={text}>{value.length}</span>;
+  return <span className={`pill ${state}`} title={text}>{value.length}</span>;
 };
 
 export default async function SeoPage() {

@@ -26,7 +26,7 @@ export function NotFoundList({ rows }: { rows: Row[] }) {
               {rows.map((r) => (
                 <tr key={r._id}>
                   <td className="full" style={{ overflowWrap: 'anywhere', fontWeight: 600 }}>{r._id}</td>
-                  <td className="right num off-phone">{r.hits}</td>
+                  <td className="right off-phone">{r.hits}</td>
                   <td className="muted small">{formatTime(r.last)}<span className="only-small">, {r.hits} times</span></td>
                   <td className="muted small off-phone" style={{ overflowWrap: 'anywhere' }}>{r.referrer || 'Not known'}</td>
                   <td className="full"><div className="row" style={{ justifyContent: 'flex-end' }}><button type="button" className="btn sm" onClick={() => forget(r._id)}>Ignore</button><button type="button" className="btn sm main" onClick={() => setOpen(r._id)}>Send to…</button></div></td>

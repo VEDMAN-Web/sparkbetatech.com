@@ -8,6 +8,7 @@ export function useUnsaved(dirty: boolean) {
   const { ask } = useFeedback();
   const router = useRouter();
   const on = useRef(dirty);
+  const held = useRef(false);
   on.current = dirty;
 
   useEffect(() => {
@@ -21,13 +22,23 @@ export function useUnsaved(dirty: boolean) {
       e.stopPropagation();
       if (await sure()) { on.current = false; router.push(a.pathname + a.search); }
     };
+    // One extra step in the browser history, so the Back button can be answered with the question first.
+    const hold = () => { history.pushState(null, '', location.href); held.current = true; };
+    const back = async () => {
+      held.current = false;
+      if (!on.current) return;
+      if (await sure()) { on.current = false; history.back(); } else hold();
+    };
+    if (!held.current) hold();
     const discard = () => { on.current = false; };
     window.addEventListener('beforeunload', unload);
     window.addEventListener('discard-changes', discard);
+    window.addEventListener('popstate', back);
     document.addEventListener('click', click, true);
     return () => {
       window.removeEventListener('beforeunload', unload);
       window.removeEventListener('discard-changes', discard);
+      window.removeEventListener('popstate', back);
       document.removeEventListener('click', click, true);
     };
   }, [dirty, ask, router]);

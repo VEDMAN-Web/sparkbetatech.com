@@ -25,6 +25,7 @@ function One({ f, v, change }: { f: FieldDef; v: any; change: Change }) {
   const common = { label: f.label, help: f.help };
   switch (f.kind) {
     case 'text':
+      if (f.key === 'url' || f.key === 'mapUrl') return <TextInput {...common} placeholder="https://" value={v ?? ''} onChange={set} />;
       if (isAddressKey(f.key)) return <Field {...common}>{(id) => <AddressInput id={id} value={v ?? ''} onChange={set} />}</Field>;
       if (f.key === 'colour') return <ColourField {...common} value={v ?? ''} onChange={set} />;
       return <TextInput {...common} max={f.max} value={v ?? ''} onChange={set} />;
@@ -55,10 +56,11 @@ function LinkField({ label, help, value, onChange }: { label: string; help?: str
 }
 
 function ColourField({ label, help, value, onChange }: { label: string; help?: string; value: string; onChange: (v: string) => void }) {
+  const full = value.replace(/^#(.)(.)(.)$/, '#$1$1$2$2$3$3'); // #111 is short for #111111
   return (
     <Field label={label} help={help}>{(id) => (
       <div className="row">
-        <input type="color" className="picked" style={{ padding: 4 }} aria-label="Pick a colour" value={/^#[0-9a-f]{6}$/i.test(value) ? value : '#000000'} onChange={(e) => onChange(e.target.value)} />
+        <input type="color" className="picked" style={{ padding: 4 }} aria-label="Pick a colour" value={/^#[0-9a-f]{6}$/i.test(full) ? full : '#000000'} onChange={(e) => onChange(e.target.value)} />
         <input id={id} className="input" value={value} placeholder="#61DAFB" onChange={(e) => onChange(e.target.value)} />
       </div>
     )}</Field>

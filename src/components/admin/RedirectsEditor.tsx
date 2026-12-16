@@ -40,7 +40,7 @@ export function RedirectsEditor({ rows }: { rows: Row[] }) {
                   <td className="full"><button type="button" className="link-btn" style={{ overflowWrap: 'anywhere' }} onClick={() => setOpen(r)}>{r.from}</button>{r.note && <div className="muted small">{r.note}</div>}</td>
                   <td className="full" style={{ overflowWrap: 'anywhere' }}>{r.to || <span className="muted">Nowhere, the page is gone</span>}</td>
                   <td><span className="pill">{CODES.find((c) => c.value === String(r.code))?.label.split(',')[0]}</span></td>
-                  <td className="right num off-phone">{r.hits ?? 0}</td>
+                  <td className="right off-phone">{r.hits ?? 0}</td>
                   <td className="right"><button type="button" className="icon-btn danger" aria-label={`Delete ${r.from}`} title="Delete" onClick={() => remove(r)}><Icon name="trash" size={18} /></button></td>
                 </tr>
               ))}

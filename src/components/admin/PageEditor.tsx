@@ -55,7 +55,7 @@ export function PageEditor({ start, siteUrl, naming }: { start: DocStart<Content
     setOpenId(s.id);
     setPopup(null);
   };
-  const tabs: [Tab, string][] = [['sections', 'Sections'], ['google', 'Google'], ['page', 'Name and address'], ...(wide ? [] : [['preview', 'Preview'] as [Tab, string]])];
+  const tabs: [Tab, string][] = [['sections', 'Sections'], ['google', 'Google'], ['page', 'Details'], ...(wide ? [] : [['preview', 'Preview'] as [Tab, string]])];
 
   return (
     <>
@@ -111,7 +111,7 @@ export function PageEditor({ start, siteUrl, naming }: { start: DocStart<Content
               </section>
             )}
           </div>
-          {(wide || view === 'preview') && <Preview kind="pages" content={content} />}
+          {(wide || view === 'preview') && <Preview kind="pages" content={content} start={wide ? 'desktop' : 'phone'} />}
         </div>
       </main>
       {popup === 'add' && <AddSection onAdd={addSection} onClose={() => setPopup(null)} />}
