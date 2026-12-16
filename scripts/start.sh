@@ -6,5 +6,5 @@ rm -rf .next/standalone/public .next/standalone/.next/static
 cp -r public .next/standalone/public
 cp -r .next/static .next/standalone/.next/static
 set -a; [ -f .env ] && . ./.env; [ -f .env.local ] && . ./.env.local; set +a
-export NODE_ENV=production HOSTNAME="${HOSTNAME_BIND:-127.0.0.1}" PORT="${PORT:-3400}"
+export NODE_ENV=production HOSTNAME=localhost NODE_OPTIONS=--dns-result-order=ipv4first PORT="${PORT:-3400}"
 exec node .next/standalone/server.js

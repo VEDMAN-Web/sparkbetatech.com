@@ -1,0 +1,18 @@
+# HOSTNAME must be "localhost" (not 127.0.0.1), otherwise Next.js treats its own inside addresses as another site.
+[Unit]
+Description=sparkbetatech.com on port %i
+After=network.target mongod-sbt.service
+Wants=mongod-sbt.service
+[Service]
+User=sbtsite
+WorkingDirectory=/opt/sbt-site/port-%i/.next/standalone
+EnvironmentFile=/etc/sbt-site.env
+Environment=NODE_ENV=production HOSTNAME=localhost PORT=%i "NODE_OPTIONS=--max-old-space-size=768 --dns-result-order=ipv4first"
+ExecStart=/opt/sbt-site/node/bin/node server.js
+Restart=always
+RestartSec=2
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+[Install]
+WantedBy=multi-user.target

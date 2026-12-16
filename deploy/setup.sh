@@ -35,25 +35,7 @@ if [ ! -f $ENVF ]; then
 fi
 chown root:sbtsite $ENVF; chmod 640 $ENVF
 
-cat > /etc/systemd/system/sbt-site@.service <<'U'
-[Unit]
-Description=sparkbetatech.com on port %i
-After=network.target mongod-sbt.service
-Wants=mongod-sbt.service
-[Service]
-User=sbtsite
-WorkingDirectory=/opt/sbt-site/port-%i/.next/standalone
-EnvironmentFile=/etc/sbt-site.env
-Environment=NODE_ENV=production HOSTNAME=127.0.0.1 PORT=%i NODE_OPTIONS=--max-old-space-size=768
-ExecStart=/opt/sbt-site/node/bin/node server.js
-Restart=always
-RestartSec=2
-NoNewPrivileges=true
-ProtectSystem=full
-PrivateTmp=true
-[Install]
-WantedBy=multi-user.target
-U
+cp $BASE/repo/deploy/sbt-site@.service /etc/systemd/system/
 cat > /etc/systemd/system/sbt-deploy.service <<'U'
 [Unit]
 Description=Fetch and publish new versions of sparkbetatech.com

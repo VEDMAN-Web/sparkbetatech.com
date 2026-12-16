@@ -1,4 +1,5 @@
-import { notFound } from 'next/navigation';
+import { plainHtml } from '@/lib/plain-html';
+
 // src/proxy.ts shows this for every address that does not exist, so junk addresses are never stored.
 export const dynamic = 'force-dynamic';
-export default function Missing(): never { notFound(); }
+export const GET = () => plainHtml('/render-missing', 404);

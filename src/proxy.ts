@@ -5,7 +5,7 @@ import { db } from '@/lib/db';
 // addresses, sends old addresses to new ones, and catches addresses that do not exist.
 export const config = { matcher: '/((?!_next/|img/|media/).*)' };
 
-const FILES = new Set(['/favicon.ico', '/icon.svg', '/icon-512.png', '/apple-icon.png', '/robots.txt', '/sitemap.xml', '/rss.xml', '/missing']);
+const FILES = new Set(['/favicon.ico', '/icon.svg', '/icon-512.png', '/apple-icon.png', '/robots.txt', '/sitemap.xml', '/rss.xml', '/site.js']);
 type Rule = { to: string; code: number };
 type Known = { at: number; paths: Set<string>; rules: Map<string, Rule> };
 let known: Known | null = null;
@@ -45,6 +45,8 @@ export async function proxy(req: NextRequest) {
   const onAdmin = host === (process.env.ADMIN_HOST ?? 'admin.sparkbetatech.com');
   const adminPath = /^\/(admin|api\/admin)(\/|$)/.test(pathname);
 
+  // The drawing addresses answer only to the server itself (see lib/plain-html.ts).
+  if (pathname.startsWith('/render')) return req.headers.get('x-inside') && host.startsWith('localhost:') ? NextResponse.next() : to('/missing', req, true);
   if (adminPath) return onAdmin || process.env.NODE_ENV !== 'production' ? NextResponse.next() : to('/missing', req, true);
   if (pathname.startsWith('/api/') || pathname.startsWith('/og/') || FILES.has(pathname)) return NextResponse.next();
   const token = searchParams.get('preview');
@@ -71,10 +73,9 @@ export async function proxy(req: NextRequest) {
 /** The address the visitor typed. Behind nginx the request itself says http and localhost. */
 const base = (req: NextRequest) => `${req.headers.get('x-forwarded-proto') ?? req.nextUrl.protocol.replace(':', '')}://${req.headers.get('host')}`;
 function to(path: string, req: NextRequest, noindex = false) {
-  const url = req.nextUrl.clone(); // keeps the inside address, also when nginx says the visitor uses https
+  const url = req.nextUrl.clone();
   url.pathname = path;
   url.search = '';
-  url.protocol = 'http:';
   const res = NextResponse.rewrite(url);
   if (noindex) res.headers.set('X-Robots-Tag', 'noindex');
   return res;

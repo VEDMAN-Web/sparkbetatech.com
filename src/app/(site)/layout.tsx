@@ -1,8 +1,7 @@
 import type { Viewport } from 'next';
 import localFont from 'next/font/local';
-import Script from 'next/script';
 import { getSettings } from '@/lib/content';
-import { Start } from '@/components/site/start';
+import { siteScript } from '@/lib/site-script';
 import './site.css';
 
 const font = localFont({ src: '../../fonts/schibsted-grotesk-latin-wght-normal.woff2', weight: '400 900', display: 'swap', variable: '--font', preload: true, adjustFontFallback: 'Arial' });
@@ -14,15 +13,21 @@ const PREPARE = JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const { tracking: t } = await getSettings();
   const id = (v?: string) => (v && /^[\w-]+$/.test(v) ? v : '');
+  // Visitor counters wait until the page is ready and quiet, so they never slow it down.
+  const add = (src: string) => `var s=document.createElement('script');s.async=1;s.src='${src}';document.head.append(s);`;
+  const counters = [
+    id(t.ga4) && `window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','${id(t.ga4)}');addEventListener('lead',function(){gtag('event','generate_lead')});${add(`https://www.googletagmanager.com/gtag/js?id=${id(t.ga4)}`)}`,
+    id(t.metaPixel) && `var n=window.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};window._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];fbq('init','${id(t.metaPixel)}');fbq('track','PageView');addEventListener('lead',function(){fbq('track','Lead')});${add('https://connect.facebook.net/en_US/fbevents.js')}`,
+    id(t.clarity) && `window.clarity=window.clarity||function(){(clarity.q=clarity.q||[]).push(arguments)};${add(`https://www.clarity.ms/tag/${id(t.clarity)}`)}`
+  ].filter(Boolean).map((c) => `(function(){${c}})();`).join('');
+  const later = counters && `addEventListener('load',function(){setTimeout(function(){${counters}},2500)});`;
   return (
     <html lang="en" className={font.variable}>
       <body>
         {children}
-        <Start />
+        <script src={await siteScript()} defer />
         <script type="speculationrules" dangerouslySetInnerHTML={{ __html: PREPARE }} />
-        {id(t.ga4) && <><Script src={`https://www.googletagmanager.com/gtag/js?id=${id(t.ga4)}`} strategy="lazyOnload" /><Script id="ga" strategy="lazyOnload">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${id(t.ga4)}');addEventListener('lead',()=>gtag('event','generate_lead'))`}</Script></>}
-        {id(t.metaPixel) && <Script id="px" strategy="lazyOnload">{`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${id(t.metaPixel)}');fbq('track','PageView');addEventListener('lead',()=>fbq('track','Lead'))`}</Script>}
-        {id(t.clarity) && <Script id="cl" strategy="lazyOnload">{`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","${id(t.clarity)}")`}</Script>}
+        {later && <script dangerouslySetInnerHTML={{ __html: later }} />}
       </body>
     </html>
   );

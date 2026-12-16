@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { getPreview } from '@/lib/content';
 import { PageView, PostPage } from '@/components/site/page-view';
 
-// What an editor sees before saving. src/proxy.ts sends `/any-page?preview=token` here.
+// Draws an unsaved page for src/app/preview.
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Preview', robots: { index: false, follow: false } };
 

@@ -4,11 +4,8 @@ import { getAuthors, getPage, getPost, getServices, getSettings } from '@/lib/co
 import { pageMeta, pageSchema, postMeta, postSchema } from '@/lib/seo';
 import { PageView, PostPage } from '@/components/site/page-view';
 
-// Every public page. Built once on the first visit, kept as ready HTML, and
-// built again after something is saved in the admin (see lib/refresh.ts).
-export const revalidate = false;
-export const dynamicParams = true;
-export const generateStaticParams = () => [];
+// Draws a public page. Visitors get the stored copy made by src/app/[[...slug]]/route.ts.
+export const dynamic = 'force-dynamic';
 
 type Props = { params: Promise<{ slug?: string[] }> };
 

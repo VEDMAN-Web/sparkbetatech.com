@@ -1,7 +1,9 @@
+// Drawn for every address that does not exist. See src/app/missing.
 import { PageHero } from '@/components/site/sections';
 import { Footer, Header } from '@/components/site/chrome';
 
 export const metadata = { title: 'Page not found | SparkBeta Tech', robots: { index: false } };
+export const dynamic = 'force-dynamic';
 export default function NotFound() {
   return (
     <div className="p" id="top">

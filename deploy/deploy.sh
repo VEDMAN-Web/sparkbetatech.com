@@ -28,13 +28,14 @@ set -a; . $ENVF; set +a
 HASH=$(sha256sum package-lock.json | cut -c1-16); NM=$DATA/modules/$HASH
 if [ ! -d $NM/node_modules ]; then say "installing packages"; as mkdir -p $NM; as cp package.json package-lock.json $NM/; (cd $NM && as npm ci --no-audit --no-fund >> $LOG 2>&1) || { rm -rf $NM; fail "packages"; }; fi
 as cp -al $NM/node_modules node_modules
-say "building"; as env NEXT_TELEMETRY_DISABLED=1 npx next build >> $LOG 2>&1 || fail "build"
+say "building"; as env NEXT_TELEMETRY_DISABLED=1 npm run -s build >> $LOG 2>&1 || fail "build"
 as rm -rf .next/standalone/public .next/standalone/.next/static; as cp -r public .next/standalone/public; as cp -r .next/static .next/standalone/.next/static
 as ln -sf $ENVF .next/standalone/.env
 say "content check"; as node scripts/seed.mjs >> $LOG 2>&1 || fail "seed"
 
 OLD=$(cat $BASE/port 2>/dev/null || echo 3402); PORT=$([ "$OLD" = 3401 ] && echo 3402 || echo 3401)
 ln -sfn "$REL" $BASE/port-$PORT
+cmp -s deploy/sbt-site@.service /etc/systemd/system/sbt-site@.service || { cp deploy/sbt-site@.service /etc/systemd/system/; systemctl daemon-reload; }
 systemctl restart sbt-site@$PORT
 for i in $(seq 1 30); do sleep 1; [ "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: sparkbetatech.com' http://127.0.0.1:$PORT/)" = 200 ] && break; [ $i = 30 ] && { systemctl stop sbt-site@$PORT; fail "new version did not answer"; }; done
 say "warming pages"; node scripts/warm.mjs http://127.0.0.1:$PORT >> $LOG 2>&1 || { systemctl stop sbt-site@$PORT; fail "a page did not open"; }
