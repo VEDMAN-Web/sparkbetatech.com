@@ -1,3 +1,6 @@
+:root {
+  --ff: var(--font), Arial, sans-serif;
+}
 @keyframes sc {
   0%,
   8% {
@@ -3531,9 +3534,7 @@ html {
   position: relative;
   overflow: clip;
   font:
-    400 17px/1.55 "Schibsted Grotesk",
-    Arial,
-    sans-serif;
+    400 17px/1.55 var(--ff);
 }
 .p *,
 .p ::before {
@@ -3636,9 +3637,7 @@ ul {
   border: 0;
   border-radius: var(--rb);
   font:
-    600 16px "Schibsted Grotesk",
-    Arial,
-    sans-serif;
+    600 16px var(--ff);
   white-space: nowrap;
   cursor: pointer;
 }
@@ -3749,9 +3748,7 @@ ul {
   border: 1px solid #8a8ca6;
   background: #fff;
   font:
-    400 17px "Schibsted Grotesk",
-    Arial,
-    sans-serif;
+    400 17px var(--ff);
   color: #14132b;
   margin-top: 7px;
 }
@@ -4222,9 +4219,7 @@ summary:focus-visible {
   padding: 0 20px;
   color: var(--m);
   font:
-    600 17px "Schibsted Grotesk",
-    Arial,
-    sans-serif;
+    600 17px var(--ff);
   cursor: pointer;
 }
 .tb button:hover {
@@ -5244,9 +5239,7 @@ summary:focus-visible {
 .bar7 em {
   margin-left: 8px;
   font:
-    400 12px/1 "Schibsted Grotesk",
-    Arial,
-    sans-serif;
+    400 12px/1 var(--ff);
   color: #54567a;
 }
 .im7 {
@@ -6154,26 +6147,15 @@ summary:focus-visible {
     scale: 1.32;
   }
 }
-[data-t="0"] .tp0,
-[data-t="1"] .tp1,
-[data-t="2"] .tp2,
-[data-t="3"] .tp3,
-[data-t="4"] .tp4 {
+.tst > .pn.on {
   visibility: visible !important;
   opacity: 1 !important;
 }
-[data-t="0"] .tst > .pn:not(.tp0) *,
-[data-t="1"] .tst > .pn:not(.tp1) *,
-[data-t="2"] .tst > .pn:not(.tp2) *,
-[data-t="3"] .tst > .pn:not(.tp3) *,
-[data-t="4"] .tst > .pn:not(.tp4) * {
+.tst > .pn:not(.on) * {
   animation: none !important;
 }
 .lq b,
-[data-c="0"] .cp0,
-[data-c="1"] .cp1,
-[data-c="2"] .cp2,
-[data-c="3"] .cp3 {
+.cp.on {
   display: block;
 }
 .d0 {
@@ -6280,7 +6262,7 @@ summary:focus-visible {
   border-radius: 22px;
   box-shadow: 0 0 0 9px #fff;
 }
-.ab9 > p,
+.rt9 p,
 .fl9 b {
   margin-top: 18px;
 }
@@ -7232,7 +7214,7 @@ summary:focus-visible {
 .why9 {
   gap: 18px;
 }
-.ab9 > h2,
+.rt9 > h2,
 .why9 .h3 {
   font-size: 25px;
 }
@@ -7363,10 +7345,10 @@ summary:focus-visible {
   font-size: 19px;
   line-height: 1.65;
 }
-.ab9 > h2 {
+.rt9 > h2 {
   margin-top: 40px;
 }
-.ab9 > p.li {
+.rt9 li {
   margin-top: 9px;
   font-weight: 500;
 }
@@ -7470,7 +7452,7 @@ summary:focus-visible {
     grid-template-columns: repeat(9, 26px);
   }
 }
-.ab9 > p,
+.rt9 p,
 .do7 li > span,
 .fq9 details p,
 .lead,
@@ -7487,7 +7469,7 @@ summary:focus-visible {
 .hh .lead {
   text-align-last: center;
 }
-.ab9 > p.li,
+.rt9 li,
 .ah9 .m,
 .cn9 .m.sm,
 .ctc .m,
@@ -8249,4 +8231,77 @@ html {
   .tb.on::before {
     transition: none;
   }
+}
+
+/* text written in the editor: posts and free text */
+.rt9 h2 {
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+}
+.rt9 h3 {
+  margin-top: 28px;
+  font-weight: 600;
+  font-size: 20px;
+}
+.rt9 ol,
+.rt9 ul {
+  margin: 14px 0 0;
+  padding-left: 1.4em;
+}
+.rt9 ol {
+  list-style: decimal;
+}
+.rt9 ul {
+  list-style: disc;
+}
+.rt9 li p {
+  margin: 0;
+  text-align: start;
+}
+.rt9 a {
+  color: #3f3bd1;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.rt9 img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 18px;
+  margin-top: 24px;
+}
+.rt9 blockquote {
+  margin: 24px 0 0;
+  padding-left: 18px;
+  border-left: 3px solid #b9b2fa;
+}
+.skip {
+  position: absolute;
+  left: -999px;
+}
+.skip:focus {
+  left: 16px;
+  top: 90px;
+  z-index: 99;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: #fff;
+}
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.say {
+  min-height: 1.5em;
+  font-weight: 600;
+}
+.say:empty {
+  display: none;
+}
+/* a section after a coloured one sits closer, the colour already makes room */
+.wash + .sec:not(.s-sm) {
+  padding-top: 20px;
 }
