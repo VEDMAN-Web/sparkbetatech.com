@@ -1,5 +1,5 @@
-// Lengths Google usually shows in full.
-export const TITLE = { min: 50, max: 60 };
+// Lengths Google usually shows in full. A short title also reads well in a browser tab.
+export const TITLE = { min: 20, max: 60 };
 export const DESCRIPTION = { min: 120, max: 155 };
 
 export function lengthNote(length: number, { min, max }: { min: number; max: number }) {

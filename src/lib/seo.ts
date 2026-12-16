@@ -1,29 +1,33 @@
 import 'server-only';
 import type { Metadata } from 'next';
+import { pageCard, postCard, shareAddress } from './share-image';
 import type { Author, Page, Post, Service, Settings } from '@/cms/types';
 
 export const SITE = (process.env.SITE_URL || 'https://sparkbetatech.com').replace(/\/$/, '');
 export const url = (path: string) => (/^https?:/.test(path) ? path : SITE + (path === '/' ? '' : path) || SITE);
-const ogImage = (path: string) => `/og${path === '/' ? '/home' : path}`;
 
-function base(s: Settings, o: { path: string; title: string; description: string; image?: string; noindex?: boolean; canonical?: string }): Metadata {
+function base(s: Settings, o: { path: string; made: string; title: string; description: string; image?: string; noindex?: boolean; canonical?: string }): Metadata {
   const description = o.description || s.seo.defaultDescription;
-  const image = url(o.image || s.seo.shareImage || ogImage(o.path));
+  const image = url(o.image || o.made || s.seo.shareImage || '');
   const canonical = o.canonical ? url(o.canonical) : o.path === '/' ? `${SITE}/` : url(o.path);
+  const own = Boolean(o.image); // a picture chosen in the admin can have any size and type
+  // Apps show the site name on its own line, so the shared title is only about the page.
+  const share = o.path === '/' ? o.title : o.title.replace(s.seo.titleSuffix, '').trim();
+  const picture = { url: image, alt: share, ...(own ? {} : { width: 1200, height: 630, type: 'image/jpeg' }) };
   return {
     metadataBase: new URL(SITE), title: o.title, description,
     alternates: { canonical, types: { 'application/rss+xml': `${SITE}/rss.xml` } },
     robots: o.noindex ? { index: false, follow: true } : { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
-    openGraph: { type: 'website', siteName: s.brand.name, locale: 'en_IN', url: canonical, title: o.title, description, images: [{ url: image, width: 1200, height: 630, alt: o.title }] },
-    twitter: { card: 'summary_large_image', title: o.title, description, images: [image] },
+    openGraph: { type: 'website', siteName: s.brand.name, locale: 'en_IN', url: canonical, title: share, description, images: [picture] },
+    twitter: { card: 'summary_large_image', title: share, description, images: [{ url: image, alt: share }] },
     verification: { google: s.seo.googleVerify || undefined, other: s.seo.bingVerify ? { 'msvalidate.01': s.seo.bingVerify } : undefined }
   };
 }
 const withName = (title: string, s: Settings) => (title.includes(s.brand.name) ? title : title + s.seo.titleSuffix);
 
-export const pageMeta = (p: Page, s: Settings) => base(s, { path: p.path, title: withName(p.seo.title || p.name, s), description: p.seo.description, image: p.seo.image, noindex: p.seo.noindex, canonical: p.seo.canonical });
+export const pageMeta = (p: Page, s: Settings) => base(s, { path: p.path, made: shareAddress(p.path, pageCard(p)), title: withName(p.seo.title || p.name, s), description: p.seo.description, image: p.seo.image, noindex: p.seo.noindex, canonical: p.seo.canonical });
 export function postMeta(p: Post, s: Settings, author?: Author): Metadata {
-  const m = base(s, { path: `/blog/${p.slug}`, title: withName(p.seo.title || p.title, s), description: p.seo.description || p.excerpt, image: p.seo.image || p.cover, noindex: p.seo.noindex, canonical: p.seo.canonical });
+  const m = base(s, { path: `/blog/${p.slug}`, made: shareAddress(`/blog/${p.slug}`, postCard(p)), title: withName(p.seo.title || p.title, s), description: p.seo.description || p.excerpt, image: p.seo.image || p.cover, noindex: p.seo.noindex, canonical: p.seo.canonical });
   return { ...m, authors: author ? [{ name: author.name }] : undefined, openGraph: { ...m.openGraph, type: 'article', publishedTime: iso(p.publishedAt), modifiedTime: iso(p.updatedAt), section: p.category } };
 }
 const iso = (d: Date | string | null | undefined) => (d ? new Date(d).toISOString() : undefined);

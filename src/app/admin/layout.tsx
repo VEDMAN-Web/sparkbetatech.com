@@ -8,7 +8,7 @@ const font = localFont({ src: '../../fonts/schibsted-grotesk-latin-wght-normal.w
 export const metadata: Metadata = {
   title: { default: 'SparkBeta Admin', template: '%s | SparkBeta Admin' },
   robots: { index: false, follow: false },
-  icons: { icon: '/admin/mark.svg' }
+  icons: { icon: '/admin/icon.svg' }
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#ffffff' };
 export const dynamic = 'force-dynamic';
