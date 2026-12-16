@@ -20,6 +20,10 @@ export const addressOf = (kind: Kind, c: Content) => (kind === 'pages' ? c.path 
 const nameOf = (kind: Kind, c: Content): string => (kind === 'pages' ? c.name : c.title);
 const draftId = (kind: Kind, id: ObjectId) => `${kind}:${id}`;
 
+/** A scheduled post whose time has come is on the website like any other. */
+export const liveStatus = (doc: Content): 'published' | 'draft' | 'scheduled' =>
+  doc.status === 'scheduled' && new Date(doc.publishedAt).getTime() <= Date.now() ? 'published' : doc.status;
+
 const time = (v: unknown) => (v ? new Date(v as Date).getTime() : 0);
 const versionOf = (doc: Doc, draft: DraftDoc | null) => `${time(doc.updatedAt)}-${time(draft?.updatedAt)}`;
 
@@ -55,13 +59,16 @@ export async function saveDoc({ kind, id, user, base, force, status, content }: 
     const done = await d.collection<Doc>(kind).updateOne({ _id: id, updatedAt: doc.updatedAt }, { $set: { ...content, status, ...stamp } });
     if (!done.matchedCount) throw new ApiError(409, 'This was changed by someone else a moment ago.', { by: 'Someone', at: now });
     await drafts.deleteOne({ _id: draftId(kind, id) });
-    if (wasLive && addressOf(kind, doc) !== addressOf(kind, content)) await moveAddress(addressOf(kind, doc), addressOf(kind, content));
+    const address = addressOf(kind, content);
+    if (liveStatus(doc) === 'published' && addressOf(kind, doc) !== address) await moveAddress(addressOf(kind, doc), address);
+    // A live page always wins over an old redirect from the same address.
+    if (status !== 'draft') await d.collection('redirects').deleteMany({ from: address });
   }
   const action = status === 'draft' ? 'saved a draft of' : status === 'scheduled' ? 'scheduled' : 'published';
   await addRevision(user, { of: kind, ref: String(id), action, title: nameOf(kind, content), data: content });
   if (status !== 'draft') refreshSite();
   const saved = await loadDoc(kind, id);
-  return { version: saved.version, status: saved.doc.status, hasDraft: !!saved.draft, updatedAt: now, publishedAt: saved.doc.publishedAt ?? null };
+  return { version: saved.version, status: liveStatus(saved.doc), hasDraft: !!saved.draft, updatedAt: now, publishedAt: saved.doc.publishedAt ?? null };
 }
 
 /** Throws away changes that are not on the website yet. */

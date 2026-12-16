@@ -1,0 +1,100 @@
+'use client';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { LISTS } from '@/lib/admin/list-defs';
+import { call } from './api';
+import { FeedbackProvider } from './Feedback';
+import { Help } from './Help';
+import { Icon } from './Icon';
+
+type Item = { href: string; label: string; icon: string; sub?: { href: string; label: string }[]; owner?: boolean };
+const CONTENT = Object.entries(LISTS).map(([key, l]) => ({ href: `/admin/content/${key}`, label: l.label }));
+const MENU: Item[] = [
+  { href: '/admin', label: 'Dashboard', icon: 'home' },
+  { href: '/admin/pages', label: 'Pages', icon: 'pages' },
+  { href: '/admin/blog', label: 'Blog', icon: 'pen' },
+  { href: '/admin/content', label: 'Content', icon: 'box', sub: CONTENT },
+  { href: '/admin/media', label: 'Media', icon: 'image' },
+  { href: '/admin/enquiries', label: 'Enquiries', icon: 'mail' },
+  { href: '/admin/seo', label: 'SEO', icon: 'find' },
+  { href: '/admin/marketing', label: 'Marketing', icon: 'up' },
+  { href: '/admin/settings', label: 'Settings', icon: 'sliders' },
+  { href: '/admin/team', label: 'Team', icon: 'team', owner: true }
+];
+
+const OpenMenu = createContext(() => {});
+
+type Props = { user: { name: string; role: string }; newLeads: number; siteUrl: string; startMini: boolean; children: ReactNode };
+
+export function Shell({ user, newLeads, siteUrl, startMini, children }: Props) {
+  const path = usePathname();
+  const [mini, setMini] = useState(startMini);
+  const [open, setOpen] = useState(false);
+  useEffect(() => setOpen(false), [path]);
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('keydown', close);
+    return () => document.removeEventListener('keydown', close);
+  }, [open]);
+
+  const resize = () => {
+    document.cookie = `admin_menu=${mini ? '' : 'mini'}; path=/admin; max-age=31536000; samesite=lax`;
+    setMini(!mini);
+  };
+  const logout = async () => { await call('POST', 'logout').catch(() => {}); location.href = '/admin/login'; };
+  const active = (href: string) => (href === '/admin' ? path === href : path === href || path.startsWith(`${href}/`));
+
+  return (
+    <FeedbackProvider>
+      <div className={`shell ${mini ? 'mini' : ''} ${open ? 'open' : ''}`}>
+        <aside className="menu" id="menu">
+          <div className="menu-head">
+            <Link href="/admin" aria-label="Dashboard"><img src="/admin/logo.svg" alt="SparkBeta Tech" width={125} height={34} /></Link>
+            <button type="button" className="icon-btn" aria-label={mini ? 'Make the menu wide' : 'Make the menu small'} title={mini ? 'Make the menu wide' : 'Make the menu small'} onClick={() => (open ? setOpen(false) : resize())}><Icon name={open ? 'close' : 'side'} /></button>
+          </div>
+          <nav aria-label="Main menu">
+            {MENU.filter((m) => !m.owner || user.role === 'owner').map((m) => (
+              <div key={m.href}>
+                <Link href={m.sub ? m.sub[0].href : m.href} className="menu-item" title={mini ? m.label : undefined} aria-label={m.label} aria-current={active(m.href) && (!m.sub || mini) ? 'page' : undefined}>
+                  <Icon name={m.icon} /><span>{m.label}</span>
+                  {m.label === 'Enquiries' && newLeads > 0 && <span className="badge" aria-label={`${newLeads} new`}>{newLeads}</span>}
+                </Link>
+                {m.sub && active(m.href) && (
+                  <div className="menu-sub">{m.sub.map((s) => <Link key={s.href} href={s.href} className="menu-item" aria-current={active(s.href) ? 'page' : undefined}><span>{s.label}</span></Link>)}</div>
+                )}
+              </div>
+            ))}
+          </nav>
+          <div className="menu-foot">
+            <a className="menu-item" href={siteUrl} target="_blank" rel="noreferrer" title="Open the website" aria-label="Open the website"><Icon name="out" /><span>Open the website</span></a>
+            <Link className="menu-item" href="/admin/account" title="My login" aria-label="My login" aria-current={active('/admin/account') ? 'page' : undefined}><Icon name="lock" /><span className="cut">{user.name}</span></Link>
+            <button type="button" className="menu-item" onClick={logout} title="Log out" aria-label="Log out"><Icon name="exit" /><span>Log out</span></button>
+          </div>
+        </aside>
+        <button type="button" className="menu-cover" aria-label="Close the menu" onClick={() => setOpen(false)} />
+        <div className="screen"><OpenMenu value={() => setOpen(true)}>{children}</OpenMenu></div>
+      </div>
+    </FeedbackProvider>
+  );
+}
+
+type TopProps = { title: string; help?: string; back?: { href: string; label: string }; badge?: ReactNode; many?: boolean; children?: ReactNode };
+
+/** The bar on top of each screen: where you are on the left, buttons such as Save on the right. */
+export function Top({ title, help, back, badge, many, children }: TopProps) {
+  const open = useContext(OpenMenu);
+  return (
+    <header className="top">
+      <div className="top-title">
+        <button type="button" className="icon-btn lg open-menu" aria-label="Open the menu" onClick={open}><Icon name="menu" /></button>
+        {back && <Link href={back.href} className="icon-btn" aria-label={back.label} title={back.label}><Icon name="back" /></Link>}
+        <h1 className="cut">{title}</h1>
+        <Help text={help} />
+        {badge}
+      </div>
+      {children && <div className={many ? 'top-actions many' : 'top-actions'}>{children}</div>}
+    </header>
+  );
+}

@@ -1,9 +1,10 @@
 import 'server-only';
 import { ICONS } from '@/cms/icons';
 import { str } from './api';
-import { cleanHref, cleanImage, cleanSeo, slugify } from './clean';
+import { cleanHref, cleanImage, cleanSeo } from './clean';
 import { cleanHtml } from './clean-html';
 import { ApiError } from './errors';
+import { slugify } from './slug';
 
 export function cleanPost(input: any) {
   const title = str(input?.title, 240);

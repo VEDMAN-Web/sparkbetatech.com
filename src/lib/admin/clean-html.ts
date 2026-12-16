@@ -20,7 +20,7 @@ export function cleanHtml(html: string) {
     transformTags: {
       b: 'strong',
       i: 'em',
-      a: (tagName, { href = '' }) => ({ tagName, attribs: isOtherSite(href) && /^https?:/i.test(href) ? { href, rel: 'noopener' } : { href } }),
+      a: (tagName, { href = '' }) => ({ tagName, attribs: { href, ...(/^https?:/i.test(href) && isOtherSite(href) && { rel: 'noopener' }) } as sanitizeHtml.Attributes }),
       img: (tagName, attribs) => ({ tagName, attribs: { ...attribs, loading: 'lazy' } })
     },
     exclusiveFilter: (frame) => frame.tag === 'img' && !frame.attribs.src

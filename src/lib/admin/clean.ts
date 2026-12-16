@@ -55,7 +55,7 @@ export function cleanFields(fields: Field[], data: unknown, where: string) {
   const input = isObject(data) ? data : {};
   const out: Record<string, unknown> = {};
   for (const f of fields) {
-    if (input[f.key] === undefined) continue;
+    if (input[f.key] === undefined || (f.kind === 'number' && (input[f.key] === '' || input[f.key] === null))) continue;
     out[f.key] = cleanValue(f, input[f.key], `${where}: ${f.label}`);
     if ('required' in f && f.required && !out[f.key]) throw new ApiError(400, `Fill in "${f.label}" in "${where}".`);
   }
@@ -100,4 +100,3 @@ export function cleanPath(v: unknown, home = false) {
   return path;
 }
 
-export const slugify = (s: string) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80).replace(/-+$/, '');
