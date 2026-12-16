@@ -5,6 +5,7 @@ import { adminDb, oid, plain } from '@/lib/admin/db';
 import { contentOf, liveStatus, loadDoc } from '@/lib/admin/docs';
 import { ApiError } from '@/lib/admin/errors';
 import { getList } from '@/lib/admin/lists';
+import { loadNaming } from '@/lib/admin/settings';
 
 export const metadata = { title: 'Edit post' };
 
@@ -16,7 +17,7 @@ export default async function EditPostPage({ params }: { params: Promise<{ id: s
   return (
     <PostEditor
       start={{ id, version, status: liveStatus(doc), hasDraft: !!draft, content: plain(draft?.content ?? contentOf('posts', doc)) }}
-      authors={authors.map((a) => ({ value: a.slug!, label: a.name }))} categories={categories.filter(Boolean)} siteUrl={process.env.SITE_URL || ''}
+      authors={authors.map((a) => ({ value: a.slug!, label: a.name }))} categories={categories.filter(Boolean)} siteUrl={process.env.SITE_URL || ''} naming={await loadNaming()}
     />
   );
 }

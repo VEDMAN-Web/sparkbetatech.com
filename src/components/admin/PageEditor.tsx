@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { blankFor, SECTIONS } from '@/cms/sections';
 import type { Page, Section } from '@/cms/types';
 import { PAGE_KINDS } from '@/lib/admin/page-kinds';
+import type { Naming } from '@/lib/admin/seo-rules';
 import { Fields } from './Fields';
 import { useFeedback } from './Feedback';
 import { Help } from './Help';
@@ -28,7 +29,7 @@ const SHARED: Record<string, { label: string; href: string }> = {
   technologies: { label: 'Technologies', href: '/admin/content/technologies' }, posts: { label: 'Blog', href: '/admin/blog' }, settings: { label: 'Settings', href: '/admin/settings' }
 };
 
-export function PageEditor({ start, siteUrl }: { start: DocStart<Content>; siteUrl: string }) {
+export function PageEditor({ start, siteUrl, naming }: { start: DocStart<Content>; siteUrl: string; naming: Naming }) {
   const { say } = useFeedback();
   const { content, setContent, meta, dirty, busy, save, discard, unpublish, remove } = useDoc('pages', start);
   const [tab, setTab] = useState<Tab>('sections');
@@ -98,7 +99,7 @@ export function PageEditor({ start, siteUrl }: { start: DocStart<Content>; siteU
               </section>
             )}
 
-            {view === 'google' && <section className="panel pad"><SeoForm value={content.seo} onChange={(seo) => set({ seo })} path={content.path} siteUrl={siteUrl} fallbackTitle={content.name} /></section>}
+            {view === 'google' && <section className="panel pad"><SeoForm value={content.seo} onChange={(seo) => set({ seo })} path={content.path} siteUrl={siteUrl} naming={naming} fallbackTitle={content.name} /></section>}
 
             {view === 'page' && (
               <section className="panel pad stack">

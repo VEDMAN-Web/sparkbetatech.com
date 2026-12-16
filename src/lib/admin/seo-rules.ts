@@ -9,3 +9,7 @@ export function lengthNote(length: number, { min, max }: { min: number; max: num
   if (length < min) return { state: 'warn', text: 'Could be longer' } as const;
   return { state: 'good', text: 'Good length' } as const;
 }
+
+export type Naming = { brand: string; suffix: string };
+/** The title visitors see. The company name is added when it is not in there yet, the same way the website does it. */
+export const fullTitle = (title: string, { brand, suffix }: Naming) => (title.includes(brand) ? title : title + suffix);

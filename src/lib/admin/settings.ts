@@ -22,6 +22,12 @@ export async function loadSettings() {
   return { doc: doc ?? ({ _id: 'site' } as SettingsDoc), version: doc?.updatedAt ? new Date(doc.updatedAt).getTime() : 0 };
 }
 
+/** Company name and the words added after titles. */
+export async function loadNaming() {
+  const { doc } = await loadSettings();
+  return { brand: doc.brand?.name ?? '', suffix: doc.seo?.titleSuffix ?? '' };
+}
+
 const TRACKING = [['ga4', 'Google Analytics', /^G-[A-Z0-9]+$/i], ['metaPixel', 'Meta pixel', /^\d+$/], ['clarity', 'Clarity', /^[a-z0-9]+$/i]] as const;
 
 export async function saveSettings(body: Record<string, any>, user: User) {

@@ -4,6 +4,7 @@ import { requireUser } from '@/lib/admin/auth';
 import { oid, plain } from '@/lib/admin/db';
 import { contentOf, liveStatus, loadDoc } from '@/lib/admin/docs';
 import { ApiError } from '@/lib/admin/errors';
+import { loadNaming } from '@/lib/admin/settings';
 
 export const metadata = { title: 'Edit page' };
 
@@ -11,7 +12,7 @@ export default async function EditPage({ params }: { params: Promise<{ id: strin
   await requireUser();
   const { id } = await params;
   const { doc, draft, version } = await load(id);
-  return <PageEditor start={{ id, version, status: liveStatus(doc), hasDraft: !!draft, content: plain(draft?.content ?? contentOf('pages', doc)) }} siteUrl={process.env.SITE_URL || ''} />;
+  return <PageEditor start={{ id, version, status: liveStatus(doc), hasDraft: !!draft, content: plain(draft?.content ?? contentOf('pages', doc)) }} siteUrl={process.env.SITE_URL || ''} naming={await loadNaming()} />;
 }
 
 const load = async (id: string) => {

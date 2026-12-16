@@ -1,6 +1,7 @@
 'use client';
 import { SECTION_LIST, SECTIONS } from '@/cms/sections';
 import type { Section } from '@/cms/types';
+import { isTop } from '@/lib/admin/page-kinds';
 import { Dialog } from './Dialog';
 import { Icon } from './Icon';
 import { moved, Sortable } from './Sortable';
@@ -22,6 +23,7 @@ export function SectionList({ sections, onChange, onOpen, onRemove }: Props) {
     onChange(sections.toSpliced(index + 1, 0, twin));
   };
   const toggle = (index: number) => onChange(sections.map(({ hidden, ...s }, i) => (i === index ? (hidden ? s : { ...s, hidden: true }) : hidden ? { ...s, hidden } : s)));
+  const first = sections.find((s) => !s.hidden)?.id;
   return (
     <div className="items">
       <Sortable ids={sections.map((s) => s.id)} names={sections.map((s) => SECTIONS[s.type].label)} onMove={(a, b) => onChange(moved(sections, a, b))}>
@@ -34,7 +36,7 @@ export function SectionList({ sections, onChange, onOpen, onRemove }: Props) {
                 {grip}
                 <button type="button" className="item-open" onClick={() => onOpen(id)}>
                   <span className="item-name cut">{label}{s.hidden && ' (hidden)'}</span>
-                  <span className="item-text cut">{summary(s)}</span>
+                  {isTop(s.type) && !s.hidden && id !== first ? <span className="item-text alert">Not shown. Move it to the first place.</span> : <span className="item-text cut">{summary(s)}</span>}
                 </button>
                 <div className="section-tools">
                   {arrows}

@@ -1,8 +1,9 @@
 import 'server-only';
-import { SECTIONS } from '@/cms/sections';
 import { adminDb } from './db';
 import { liveStatus } from './docs';
-import { DESCRIPTION, TITLE, lengthNote } from './seo-rules';
+import { loadNaming } from './settings';
+import { isTop } from './page-kinds';
+import { DESCRIPTION, TITLE, fullTitle, lengthNote } from './seo-rules';
 
 export type SeoRow = {
   id: string; kind: 'pages' | 'posts'; name: string; path: string; status: string;
@@ -26,24 +27,25 @@ function linksIn(value: unknown, out = new Set<string>()): Set<string> {
   return out;
 }
 
-// The main heading comes from the first section in the "Top of page" group, or the contact page top.
-const h1Of = (sections: any[]) => {
-  const top = sections.find((s) => !s.hidden && (SECTIONS[s.type]?.group === 'Top of page' || s.type === 'contactHero'));
-  return String(top?.data?.title ?? '');
+// The main heading comes from a page top in the first place. Without one, the website shows the page name.
+const h1Of = (page: any) => {
+  const first = page.sections.find((s: any) => !s.hidden);
+  return String((first && isTop(first.type) ? first.data.title : page.name) ?? '');
 };
 
 /** One row for each page and post, with everything that should be fixed. */
 export async function seoOverview(): Promise<SeoRow[]> {
   const d = await adminDb();
-  const [pages, posts, settings, services, media] = await Promise.all([
+  const [pages, posts, settings, services, media, naming] = await Promise.all([
     d.collection('pages').find().sort({ path: 1 }).toArray(),
     d.collection('posts').find().sort({ publishedAt: -1 }).toArray(),
     d.collection<{ _id: string; nav?: unknown; navButton?: unknown; footer?: unknown }>('settings').findOne({ _id: 'site' }),
     d.collection('services').find({ hidden: { $ne: true } }).toArray(),
-    d.collection('media').find({ alt: '' }, { projection: { file: 1 } }).toArray()
+    d.collection('media').find({ alt: '' }, { projection: { file: 1 } }).toArray(),
+    loadNaming()
   ]);
   const docs = [
-    ...pages.map((p) => ({ kind: 'pages' as const, doc: p, name: String(p.name), path: String(p.path), h1: h1Of(p.sections), body: p.sections.filter((s: any) => !s.hidden) })),
+    ...pages.map((p) => ({ kind: 'pages' as const, doc: p, name: String(p.name), path: String(p.path), h1: h1Of(p), body: p.sections.filter((s: any) => !s.hidden) })),
     ...posts.map((p) => ({ kind: 'posts' as const, doc: p, name: String(p.title), path: `/blog/${p.slug}`, h1: String(p.title), body: [p.html, p.service, p.cover] }))
   ].map((x) => ({ ...x, status: liveStatus(x.doc) }));
 
@@ -66,15 +68,16 @@ export async function seoOverview(): Promise<SeoRow[]> {
   const descriptions = count('description');
 
   return docs.map(({ kind, doc, name, path, status, h1, body }) => {
-    const title = String(doc.seo?.title ?? '').trim();
+    const own = String(doc.seo?.title ?? '').trim();
+    const title = fullTitle(own || name, naming);
     const description = String(doc.seo?.description ?? '').trim();
     const noindex = !!doc.seo?.noindex;
     const problems: string[] = [];
     if (status === 'published') {
       if (!noindex) {
-        if (!title) problems.push('No Google title');
+        if (!own) problems.push('No Google title');
         else if (lengthNote(title.length, TITLE).state === 'bad') problems.push('Google title too long');
-        if ((titles.get(title.toLowerCase()) ?? 0) > 1) problems.push('Same Google title as another page');
+        if ((titles.get(own.toLowerCase()) ?? 0) > 1) problems.push('Same Google title as another page');
         if (!description) problems.push('No Google description');
         else if (lengthNote(description.length, DESCRIPTION).state === 'bad') problems.push('Google description too long');
         if ((descriptions.get(description.toLowerCase()) ?? 0) > 1) problems.push('Same description as another page');

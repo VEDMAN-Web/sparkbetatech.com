@@ -1,12 +1,12 @@
-import { DESCRIPTION, lengthNote, TITLE } from '@/lib/admin/seo-rules';
+import { DESCRIPTION, fullTitle, lengthNote, TITLE, type Naming } from '@/lib/admin/seo-rules';
 import type { PostContent } from './PostEditor';
 
 /** The list beside the article: what a good post has, and what is still missing. */
-export function checkPost(p: PostContent) {
+export function checkPost(p: PostContent, naming: Naming) {
   const words = p.html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
   const headings = p.html.split('<h2').length - 1;
   const noAlt = (p.html.match(/<img\b[^>]*>/g) ?? []).filter((tag) => !/\balt="[^"]+"/.test(tag)).length + (p.cover && !p.coverAlt ? 1 : 0);
-  const title = p.seo.title.length;
+  const title = fullTitle(p.seo.title || p.title, naming).length;
   const description = p.seo.description.length;
   return [
     { ok: words >= 600, text: `At least 600 words (now ${words})` },

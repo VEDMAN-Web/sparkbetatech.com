@@ -327,3 +327,4 @@ a.stat:hover { border-color: #b5b2e8; }
   .section-tools { flex: 1 0 100%; justify-content: space-between; padding-left: 34px; }
 }
 .thumb.mark { width: 40px; height: 40px; border-radius: 10px; }
+.alert { color: var(--bad); }

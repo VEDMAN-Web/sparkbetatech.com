@@ -3,6 +3,7 @@ import dynamic from 'next/dynamic';
 import { useMemo, useState } from 'react';
 import type { Post } from '@/cms/types';
 import { fromLocalInput, toLocalInput } from '@/lib/admin/format';
+import type { Naming } from '@/lib/admin/seo-rules';
 import { AddressInput } from './AddressInput';
 import { History } from './History';
 import { Icon } from './Icon';
@@ -22,14 +23,14 @@ import { useDoc, type DocStart } from './useDoc';
 const RichText = dynamic(() => import('./RichText').then((m) => m.RichText), { ssr: false, loading: () => <div className="rich" style={{ minHeight: 280 }} /> });
 
 export type PostContent = Pick<Post, 'slug' | 'title' | 'excerpt' | 'category' | 'tone' | 'icon' | 'cover' | 'coverAlt' | 'takeaways' | 'html' | 'author' | 'service' | 'seo'> & { publishedAt: string | null };
-type Props = { start: DocStart<PostContent>; authors: { value: string; label: string }[]; categories: string[]; siteUrl: string };
+type Props = { start: DocStart<PostContent>; authors: { value: string; label: string }[]; categories: string[]; siteUrl: string; naming: Naming };
 
-export function PostEditor({ start, authors, categories, siteUrl }: Props) {
+export function PostEditor({ start, authors, categories, siteUrl, naming }: Props) {
   const { content, setContent, meta, dirty, busy, save, discard, unpublish, remove } = useDoc('posts', start);
   const [tab, setTab] = useState<'article' | 'google' | 'preview'>('article');
   const [popup, setPopup] = useState<'history' | 'copy' | null>(null);
   const set = (part: Partial<PostContent>) => setContent((c) => ({ ...c, ...part }));
-  const checks = useMemo(() => checkPost(content), [content]);
+  const checks = useMemo(() => checkPost(content, naming), [content, naming]);
   const later = !!content.publishedAt && new Date(content.publishedAt).getTime() > Date.now();
 
   return (
@@ -82,7 +83,7 @@ export function PostEditor({ start, authors, categories, siteUrl }: Props) {
             </div>
           </div>
         )}
-        {tab === 'google' && <section className="panel pad" style={{ maxWidth: 760 }}><SeoForm value={content.seo} onChange={(seo) => set({ seo })} path={`/blog/${content.slug}`} siteUrl={siteUrl} fallbackTitle={content.title} /></section>}
+        {tab === 'google' && <section className="panel pad" style={{ maxWidth: 760 }}><SeoForm value={content.seo} onChange={(seo) => set({ seo })} path={`/blog/${content.slug}`} siteUrl={siteUrl} naming={naming} fallbackTitle={content.title} /></section>}
         {tab === 'preview' && <Preview kind="posts" content={content} />}
       </main>
       {popup === 'history' && <History of="posts" id={start.id} onClose={() => setPopup(null)} onOpen={setContent} />}
