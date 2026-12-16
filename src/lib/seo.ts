@@ -1,7 +1,7 @@
 import 'server-only';
 import type { Metadata } from 'next';
-import { pageCard, postCard, shareAddress } from './share-image';
-import type { Author, Page, Post, Service, Settings } from '@/cms/types';
+import { jobCard, pageCard, postCard, shareAddress } from './share-image';
+import type { Author, Job, Page, Post, Service, Settings } from '@/cms/types';
 
 export const SITE = (process.env.SITE_URL || 'https://sparkbetatech.com').replace(/\/$/, '');
 export const url = (path: string) => (/^https?:/.test(path) ? path : SITE + (path === '/' ? '' : path) || SITE);
@@ -27,9 +27,13 @@ const withName = (title: string, s: Settings) => (title.includes(s.brand.name) ?
 
 export const pageMeta = (p: Page, s: Settings) => base(s, { path: p.path, made: shareAddress(p.path, pageCard(p)), title: withName(p.seo.title || p.name, s), description: p.seo.description, image: p.seo.image, noindex: p.seo.noindex, canonical: p.seo.canonical });
 export function postMeta(p: Post, s: Settings, author?: Author): Metadata {
-  const m = base(s, { path: `/blog/${p.slug}`, made: shareAddress(`/blog/${p.slug}`, postCard(p)), title: withName(p.seo.title || p.title, s), description: p.seo.description || p.excerpt, image: p.seo.image || p.cover, noindex: p.seo.noindex, canonical: p.seo.canonical });
+  const m = base(s, { path: `/blog/${p.slug}`, made: shareAddress(`/blog/${p.slug}`, postCard(p)), title: withName(p.seo.title || p.title, s), description: p.seo.description || p.excerpt, image: p.seo.image, noindex: p.seo.noindex, canonical: p.seo.canonical });
   return { ...m, authors: author ? [{ name: author.name }] : undefined, openGraph: { ...m.openGraph, type: 'article', publishedTime: iso(p.publishedAt), modifiedTime: iso(p.updatedAt), section: p.category } };
 }
+const KIND = { full: 'FULL_TIME', part: 'PART_TIME', intern: 'INTERN', contract: 'CONTRACTOR' } as const;
+/** Google shows about 155 letters, so the text stops at the last whole word before that. */
+const short = (t: string) => (t.length <= 155 ? t : `${t.slice(0, 154).replace(/\s+\S*$/, '').replace(/[,;.]$/, '')}…`);
+export const jobMeta = (j: Job, s: Settings) => base(s, { path: `/careers/${j.slug}`, made: shareAddress(`/careers/${j.slug}`, jobCard(j)), title: `${j.title} job${j.city ? ` in ${j.city}` : ''}${s.seo.titleSuffix}`, description: short(`${j.title}${j.city ? ` in ${j.city}` : ''} at ${s.brand.name}. ${j.text.replace(/\s+/g, ' ')} Apply online with your CV.`) });
 const iso = (d: Date | string | null | undefined) => (d ? new Date(d).toISOString() : undefined);
 
 /* ---------- structured data, only facts that are visible on the site ---------- */
@@ -66,6 +70,19 @@ export function pageSchema(p: Page, s: Settings, services: Service[]) {
   if (p.kind === 'service') nodes.push({ '@type': 'Service', '@id': `${here}#service`, name: p.name, serviceType: p.name, description: p.seo.description, url: here, provider: ref, areaServed: 'Worldwide' });
   return graph(...nodes);
 }
+
+export function jobSchema(j: Job, s: Settings, services: Service[]) {
+  const here = url(`/careers/${j.slug}`), a = s.contact.address;
+  const list = (title: string, items: string[]) => (items?.length ? `<p><b>${title}</b></p><ul>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
+  return graph(company(s, services),
+    { '@type': 'JobPosting', '@id': `${here}#job`, url: here, title: j.title, description: `<p>${esc(j.text)}</p>${list('What you will do', j.duties)}${list('What we look for', j.needs)}${list('Good to have', j.plus)}`,
+      datePosted: iso(j.createdAt ?? j.updatedAt)?.slice(0, 10), validThrough: j.closes ? `${j.closes}T23:59:59+05:30` : undefined, employmentType: KIND[j.kind], totalJobOpenings: j.openings || undefined,
+      hiringOrganization: { '@type': 'Organization', name: s.brand.name, sameAs: `${SITE}/`, logo: `${SITE}/icon-512.png` }, directApply: true, occupationalCategory: j.department || undefined,
+      jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', streetAddress: a.street, addressLocality: a.city, addressRegion: a.region, postalCode: a.postcode, addressCountry: 'IN' } },
+      ...(j.place === 'remote' ? { jobLocationType: 'TELECOMMUTE', applicantLocationRequirements: { '@type': 'Country', name: 'India' } } : {}) },
+    crumbs([['Home', '/'], ['Careers', '/careers'], [j.title, `/careers/${j.slug}`]]));
+}
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 export function postSchema(p: Post, s: Settings, services: Service[], author?: Author) {
   const here = url(`/blog/${p.slug}`);

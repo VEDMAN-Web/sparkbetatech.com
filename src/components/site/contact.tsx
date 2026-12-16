@@ -38,6 +38,7 @@ export async function ContactForm({ button, full }: { button?: string; full?: bo
       <label className="hp" aria-hidden="true">Leave this empty<input name="website" tabIndex={-1} autoComplete="off" /></label>
       <button className="b b1" type="submit" style={{ width: '100%' }}>{button || 'Send'}<Arrow /></button>
       <p className="say" role="status" />
+      <p className="m sm nt">By sending this you agree to our <a href="/privacy-policy">Privacy Policy</a>.</p>
     </form>
   );
 }

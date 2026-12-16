@@ -13,6 +13,9 @@ const INDEXES: Record<string, IndexDescription[]> = {
   pages: [{ key: { path: 1 }, unique: true }],
   posts: [{ key: { slug: 1 }, unique: true }],
   leads: [{ key: { status: 1, createdAt: -1 } }],
+  applications: [{ key: { status: 1, createdAt: -1 } }],
+  visits: [{ key: { day: 1 } }, { key: { at: 1 }, expireAfterSeconds: 400 * 86400 }],
+  jobs: [{ key: { slug: 1 }, unique: true }],
   media: [{ key: { createdAt: -1 } }]
 };
 

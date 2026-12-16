@@ -9,23 +9,35 @@ const FILES = new Set(['/favicon.ico', '/icon.svg', '/icon-512.png', '/apple-ico
 type Rule = { to: string; code: number };
 type Known = { at: number; paths: Set<string>; rules: Map<string, Rule> };
 let known: Known | null = null;
+// src/lib/refresh.ts raises this number when something is saved, so the list below is read again at once.
+const changes = globalThis as unknown as { __siteChanges?: number };
+let seen = 0;
 let loading: Promise<Known> | null = null;
 
 async function load(): Promise<Known> {
   const d = await db();
   const live = { $or: [{ status: 'published' }, { status: 'scheduled' }], publishedAt: { $lte: new Date() } };
-  const [pages, posts, rules] = await Promise.all([
+  const today = new Date(Date.now() + 330 * 60_000).toISOString().slice(0, 10);
+  const [pages, posts, rules, jobs] = await Promise.all([
     d.collection('pages').find({ status: 'published' }, { projection: { path: 1 } }).toArray(),
     d.collection('posts').find(live, { projection: { slug: 1 } }).toArray(),
-    d.collection('redirects').find().toArray()
+    d.collection('redirects').find().toArray(),
+    d.collection('jobs').find({}, { projection: { slug: 1, hidden: 1, closes: 1 } }).toArray()
   ]);
-  return { at: Date.now(), paths: new Set([...pages.map((p) => p.path as string), ...posts.map((p) => `/blog/${p.slug}`)]), rules: new Map(rules.map((r) => [r.from as string, { to: r.to as string, code: r.code as number }])) };
+  const open = (j: Record<string, unknown>) => !j.hidden && (!j.closes || String(j.closes) >= today);
+  return {
+    at: Date.now(),
+    paths: new Set([...pages.map((p) => p.path as string), ...posts.map((p) => `/blog/${p.slug}`), ...jobs.filter(open).map((j) => `/careers/${j.slug}`)]),
+    // A closed vacancy sends people to the list of open ones.
+    rules: new Map([...jobs.filter((j) => !open(j)).map((j) => [`/careers/${j.slug}`, { to: '/careers', code: 302 }] as [string, Rule]), ...rules.map((r) => [r.from as string, { to: r.to as string, code: r.code as number }] as [string, Rule])])
+  };
 }
 const refresh = () => (loading ??= load().then((k) => (known = k)).finally(() => { loading = null; }));
 
 /** The list is at most 30 seconds old. An address that is not on it is checked again, so a new page works at once. */
 async function lookup(path: string): Promise<{ live: boolean; rule?: Rule }> {
-  if (!known) await refresh();
+  const latest = changes.__siteChanges ?? 0;
+  if (!known || latest !== seen) { seen = latest; loading = null; await refresh(); }
   else if (Date.now() - known.at > 30_000) void refresh().catch(() => {});
   if (!known!.paths.has(path) && !known!.rules.has(path) && Date.now() - known!.at > 1500) await refresh();
   return { live: known!.paths.has(path), rule: known!.rules.get(path) };

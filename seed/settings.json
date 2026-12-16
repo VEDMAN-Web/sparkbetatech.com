@@ -34,6 +34,10 @@
   {
    "label": "Blog",
    "href": "/blog"
+  },
+  {
+   "label": "Careers",
+   "href": "/careers"
   }
  ],
  "navButton": {
@@ -55,6 +59,10 @@
     {
      "label": "Blog",
      "href": "/blog"
+    },
+    {
+     "label": "Careers",
+     "href": "/careers"
     },
     {
      "label": "Contact",

@@ -8,8 +8,8 @@ import { FeedbackProvider } from './Feedback';
 import { Help } from './Help';
 import { Icon } from './Icon';
 
-type Item = { href: string; label: string; icon: string; sub?: { href: string; label: string }[]; owner?: boolean };
-const CONTENT = Object.entries(LISTS).map(([key, l]) => ({ href: `/admin/content/${key}`, label: l.label }));
+type Item = { href: string; label: string; icon: string; sub?: { href: string; label: string }[]; owner?: boolean; hiring?: boolean };
+const CONTENT = Object.entries(LISTS).filter(([, l]) => !l.careers).map(([key, l]) => ({ href: `/admin/content/${key}`, label: l.label }));
 const MENU: Item[] = [
   { href: '/admin', label: 'Dashboard', icon: 'home' },
   { href: '/admin/pages', label: 'Pages', icon: 'pages' },
@@ -17,6 +17,8 @@ const MENU: Item[] = [
   { href: '/admin/content', label: 'Content', icon: 'box', sub: CONTENT },
   { href: '/admin/media', label: 'Media', icon: 'image' },
   { href: '/admin/enquiries', label: 'Enquiries', icon: 'mail' },
+  { href: '/admin/careers', label: 'Careers', icon: 'id', hiring: true, sub: [{ href: '/admin/careers/applications', label: 'Applications' }, { href: '/admin/careers/vacancies', label: 'Vacancies' }] },
+  { href: '/admin/visitors', label: 'Visitors', icon: 'eye' },
   { href: '/admin/seo', label: 'SEO', icon: 'find' },
   { href: '/admin/marketing', label: 'Marketing', icon: 'up' },
   { href: '/admin/settings', label: 'Settings', icon: 'sliders' },
@@ -25,9 +27,9 @@ const MENU: Item[] = [
 
 const OpenMenu = createContext(() => {});
 
-type Props = { user: { name: string; role: string }; newLeads: number; siteUrl: string; startMini: boolean; children: ReactNode };
+type Props = { user: { name: string; role: string }; news: Record<string, number>; siteUrl: string; startMini: boolean; children: ReactNode };
 
-export function Shell({ user, newLeads, siteUrl, startMini, children }: Props) {
+export function Shell({ user, news, siteUrl, startMini, children }: Props) {
   const path = usePathname();
   const [mini, setMini] = useState(startMini);
   const [open, setOpen] = useState(false);
@@ -58,11 +60,11 @@ export function Shell({ user, newLeads, siteUrl, startMini, children }: Props) {
             <button type="button" className="icon-btn" aria-label={mini ? 'Make the menu wide' : 'Make the menu small'} title={mini ? 'Make the menu wide' : 'Make the menu small'} onClick={() => (open ? setOpen(false) : resize())}><Icon name={open ? 'close' : 'side'} /></button>
           </div>
           <nav aria-label="Main menu">
-            {MENU.filter((m) => !m.owner || user.role === 'owner').map((m) => (
+            {MENU.filter((m) => user.role === 'owner' || (user.role === 'hr' ? m.hiring : !m.owner && !m.hiring)).map((m) => (
               <div key={m.href}>
                 <Link href={m.sub ? m.sub[0].href : m.href} className="menu-item" title={mini ? m.label : undefined} aria-label={m.label} aria-current={active(m.href) && (!m.sub || mini) ? 'page' : undefined}>
                   <Icon name={m.icon} /><span>{m.label}</span>
-                  {m.label === 'Enquiries' && newLeads > 0 && <span className="badge" aria-label={`${newLeads} new`}>{newLeads}</span>}
+                  {news[m.label] > 0 && <span className="badge" aria-label={`${news[m.label]} new`}>{news[m.label]}</span>}
                 </Link>
                 {m.sub && active(m.href) && (
                   <div className="menu-sub">{m.sub.map((s) => <Link key={s.href} href={s.href} className="menu-item" aria-current={active(s.href) ? 'page' : undefined}><span>{s.label}</span></Link>)}</div>

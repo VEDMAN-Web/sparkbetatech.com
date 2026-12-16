@@ -18,7 +18,9 @@
    "title": "Where to Use Your First AI Agent | SparkBeta Tech",
    "description": "Choosing the first job for an AI agent matters more than the technology. Four checks to pick work that repeats, has a right answer and is worth it.",
    "keyword": "first AI agent for business"
-  }
+  },
+  "cover": "/img/blog/first-ai-agent.webp",
+  "coverAlt": "Support team member with a headset at her laptop"
  },
  {
   "slug": "jobs-to-automate",
@@ -39,7 +41,9 @@
    "title": "Seven Jobs to Automate Before You Hire | SparkBeta Tech",
    "description": "Before you post the next job, look at these seven tasks. Most can be automated, and the new role becomes a better one. A checklist for owners.",
    "keyword": "tasks to automate in a small business"
-  }
+  },
+  "cover": "/img/blog/jobs-to-automate.webp",
+  "coverAlt": "Team around a table covered with reports and paperwork"
  },
  {
   "slug": "paying-for-results",
@@ -60,7 +64,9 @@
    "title": "Outcome-Based Pricing for Software, Explained | SparkBeta Tech",
    "description": "How paying for results works in practice: choose a number both sides can count, measure the start, agree on the rules and share the responsibility.",
    "keyword": "outcome-based pricing software development"
-  }
+  },
+  "cover": "/img/blog/paying-for-results.webp",
+  "coverAlt": "Pen pointing at a bar chart on a printed report"
  },
  {
   "slug": "native-or-shared",
@@ -81,7 +87,9 @@
    "title": "Native or Cross-Platform App? Quick Tests | SparkBeta Tech",
    "description": "Should your app use native or shared code? Three plain questions settle it for most companies: what it does, who maintains it and how it differs.",
    "keyword": "native vs cross-platform app"
-  }
+  },
+  "cover": "/img/blog/native-or-shared.webp",
+  "coverAlt": "Notebook with app screen sketches beside a phone"
  },
  {
   "slug": "website-after-hours",
@@ -102,7 +110,9 @@
    "title": "What Your Website Should Do After Hours | SparkBeta Tech",
    "description": "Many visitors arrive when the office is closed. How a website can answer, book and sell at night, and hand everything over in the morning.",
    "keyword": "website that works after hours"
-  }
+  },
+  "cover": "/img/blog/website-after-hours.webp",
+  "coverAlt": "Hands on a laptop with a website open on the screen"
  },
  {
   "slug": "how-ai-ads-are-made",
@@ -123,6 +133,8 @@
    "title": "How AI Video Ads Are Made, Step by Step | SparkBeta Tech",
    "description": "From a product photo to a finished ad: the promise, the scenes, the voice, the edit and the test. What AI does well and where an editor still decides.",
    "keyword": "how AI video ads are made"
-  }
+  },
+  "cover": "/img/blog/how-ai-ads-are-made.webp",
+  "coverAlt": "Editor cutting a vertical video on a laptop"
  }
 ]

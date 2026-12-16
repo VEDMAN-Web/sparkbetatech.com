@@ -104,7 +104,7 @@ export function threads() {
         g.beginPath();
         g.moveTo(q[0], q[1]);
         for (let i = 2; i < n; i += 6) g.bezierCurveTo(q[i], q[i + 1], q[i + 2], q[i + 3], q[i + 4], q[i + 5]);
-        if (l.w > 1.5) { g.strokeStyle = glow[l.c]; g.lineWidth = 9 * px; g.stroke(); }
+        if (!down && l.w > 1.5) { g.strokeStyle = glow[l.c]; g.lineWidth = 9 * px; g.stroke(); }
         g.strokeStyle = paint[l.c];
         g.lineWidth = Math.max(1, l.w * px * 1.1);
         g.stroke();
@@ -128,7 +128,7 @@ export function threads() {
       }
     }
 
-    let before = 0, clock = 4, cost = 0, half = false, skip = false;
+    let before = 0, clock = 4, cost = 0, pace = 16, half = false, skip = false;
     const tick = (now: number) => {
       if (!live) { watch.disconnect(); return; }
       requestAnimationFrame(tick);
@@ -139,7 +139,8 @@ export function threads() {
       const from = performance.now();
       draw(clock);
       cost = cost * 0.95 + (performance.now() - from) * 0.05;
-      if (cost > 9) half = true;
+      pace = pace * 0.97 + gap * 0.03;
+      if (cost > 9 || pace > 26) half = true;
     };
     requestAnimationFrame((now) => {
       if (!W) { const r = box.getBoundingClientRect(); fit(r.width * devicePixelRatio, r.height * devicePixelRatio); }

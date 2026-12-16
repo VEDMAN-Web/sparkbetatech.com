@@ -18,4 +18,4 @@ export const POST = route(async ({ req, user }) => {
   await clearAttempts(clientIp(req), user.email);
   await d.collection('sessions').deleteMany({ userId: _id });
   await startSession(_id);
-});
+}, { area: 'any' });

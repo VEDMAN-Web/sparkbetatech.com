@@ -1,15 +1,18 @@
 import type { Field } from '@/cms/fields';
 import { SECTIONS } from '@/cms/sections';
+import { JOB_KIND, JOB_PLACE } from '@/cms/jobs';
 
 // The shared lists under "Content". Shape of each item: src/cms/types.ts.
 
-export type ListName = 'services' | 'projects' | 'testimonials' | 'technologies' | 'authors';
+export type ListName = 'services' | 'projects' | 'testimonials' | 'technologies' | 'authors' | 'jobs';
 export type ListDef = {
   label: string; item: string; help: string;
   titleKey: string; textKey: string;
   /** Has a short name that other content points at. Made once from the title. */
   slug?: boolean;
   canHide: boolean;
+  /** Shown under Careers in the menu, for the owner and HR only. */
+  careers?: boolean;
   fields: Field[];
 };
 
@@ -73,6 +76,27 @@ export const LISTS: Record<ListName, ListDef> = {
       { key: 'bio', label: 'About them', kind: 'textarea', max: 400 },
       { key: 'image', label: 'Photo', kind: 'image' },
       { key: 'links', label: 'Profile links', kind: 'lines', itemLabel: 'Link', help: 'Full addresses, such as a LinkedIn profile.' }
+    ]
+  },
+  jobs: {
+    label: 'Vacancies', item: 'vacancy', titleKey: 'title', textKey: 'department', slug: true, canHide: true, careers: true,
+    help: 'Jobs people can apply for. Each open vacancy gets its own page with a form, and Google can show it in job search. Close it when you have found someone.',
+    fields: [
+      { key: 'title', label: 'Job title', kind: 'text', max: 60, required: true, help: 'The words people search for, such as "Flutter Developer". The web address is made from it.' },
+      { key: 'department', label: 'Department', kind: 'text', max: 40, help: 'For example Software, Video and animation, Marketing or HR.' },
+      { key: 'kind', label: 'Kind of job', kind: 'select', options: Object.entries(JOB_KIND).map(([value, label]) => ({ value, label })) },
+      { key: 'place', label: 'Where they work', kind: 'select', options: Object.entries(JOB_PLACE).map(([value, label]) => ({ value, label })) },
+      { key: 'city', label: 'City', kind: 'text', max: 40 },
+      { key: 'experience', label: 'Experience', kind: 'text', max: 40, help: 'For example "2 to 4 years" or "Students and freshers".' },
+      { key: 'openings', label: 'How many people', kind: 'number', min: 1, max: 99 },
+      { key: 'salary', label: 'Pay (optional)', kind: 'text', max: 60, help: 'Shown on the page as you write it. Leave it empty to show nothing.' },
+      { key: 'closes', label: 'Last day to apply (optional)', kind: 'date', help: 'After this day the vacancy closes by itself.' },
+      { key: 'text', label: 'About the job', kind: 'textarea', max: 600, required: true, help: 'Two to four sentences in plain words.' },
+      { key: 'duties', label: 'What they will do', kind: 'lines', itemLabel: 'Point' },
+      { key: 'needs', label: 'What you look for', kind: 'lines', itemLabel: 'Point' },
+      { key: 'plus', label: 'Good to have (optional)', kind: 'lines', itemLabel: 'Point' },
+      tone,
+      { key: 'icon', label: 'Icon', kind: 'icon' }
     ]
   }
 };

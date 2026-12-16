@@ -345,7 +345,7 @@ def settings_and_marketing(page):
     button(page, 'Save').click()
     toast(page, 'Saved')
     s = mongo("d.collection('settings').findOne()")
-    check('settings are saved and the rest stays', s['brand']['tagline'] == 'New tagline' and s['tracking']['ga4'] == 'G-TEST123' and s['seo']['titleSuffix'] == ' | SparkBeta Tech' and len(s['nav']) == 3)
+    check('settings are saved and the rest stays', s['brand']['tagline'] == 'New tagline' and s['tracking']['ga4'] == 'G-TEST123' and s['seo']['titleSuffix'] == ' | SparkBeta Tech' and len(s['nav']) == 4)
     page.goto(f'{BASE}/admin/marketing', wait_until='networkidle')
     check('marketing without a key shows a plain message', page.get_by_text('Ad numbers are not connected yet').is_visible())
 
@@ -384,10 +384,132 @@ def roles(page, browser, lead):
     check('owner can delete an enquiry', api(page, 'DELETE', f'leads/{lead}')[0] == 200)
 
 
+HR = {'name': 'Hema HR', 'email': 'hr@example.test', 'password': 'hr test password 1'}
+PDF = b'%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 300 300]>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n'
+
+
+def careers(page, browser):
+    """HR gets a login, adds a vacancy, a student applies with a CV, HR moves the application on."""
+    check('HR login can be added', api(page, 'POST', 'users', {**HR, 'role': 'hr'})[0] == 200)
+    hr = browser.new_context(viewport={'width': 1440, 'height': 900}).new_page()
+    hr.set_default_timeout(15000)
+    login(hr, HR)
+    hr.wait_for_url('**/admin/careers/applications')
+    expect(hr.locator('.menu nav')).not_to_contain_text('Pages')
+    check('HR lands on Careers and sees nothing else', True)
+    hr.goto(f'{BASE}/admin/pages')
+    hr.wait_for_url('**/admin/careers/applications')
+    refused = [api(hr, 'GET', x)[0] for x in ('media', 'leads/export', 'links')] + [api(hr, 'POST', 'lists/services', {'item': {'name': 'X'}})[0]]
+    check('HR is refused everywhere else by the server too', set(refused) == {403})
+
+    hr.goto(f'{BASE}/admin/careers/vacancies', wait_until='networkidle')
+    button(hr, 'Add vacancy').click()
+    hr.get_by_label('Job title').fill('Motion Designer')
+    hr.get_by_label('Department').fill('Video and animation')
+    hr.get_by_label('About the job').fill('You will make motion graphics for product videos and ads.')
+    button(hr, 'Save').click()
+    toast(hr, 'Saved')
+    job = mongo("d.collection('jobs').findOne({slug:'motion-designer'})")
+    check('HR adds a vacancy', job and job['openings'] == 1 and job['city'] == 'Surat')
+
+    public = browser.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True).new_page()
+    public.goto(f'{BASE}/careers', wait_until='networkidle')
+    public.get_by_role('link', name=re.compile('Motion Designer')).click()
+    public.wait_for_url(f'{BASE}/careers/motion-designer')
+    data = public.locator('script[type="application/ld+json"]').inner_text()
+    check('the vacancy has its own page and data for Google', '"JobPosting"' in data and public.title() == 'Motion Designer job in Surat | SparkBeta Tech')
+    public.get_by_label('Your name').fill('Asha Student')
+    public.get_by_label('Phone or WhatsApp').fill('9876543210')
+    public.get_by_label('Email').fill('asha@example.test')
+    public.get_by_label('Experience').select_option('I am a student')
+    public.get_by_label(re.compile('Your CV')).set_input_files({'name': 'cv.pdf', 'mimeType': 'application/pdf', 'buffer': b'<script>alert(1)</script>' * 10})
+    button(public, 'Send application').click()
+    expect(public.locator('.say')).to_contain_text('PDF and Word')
+    check('a file that is not a real CV is refused', mongo("d.collection('applications').countDocuments()") == 0)
+    public.get_by_label(re.compile('Your CV')).set_input_files({'name': "Asha's CV.pdf", 'mimeType': 'application/pdf', 'buffer': PDF})
+    public.wait_for_timeout(2000)
+    button(public, 'Send application').click()
+    expect(public.locator('.say')).to_contain_text('reached our hiring team')
+    a = mongo("d.collection('applications').findOne()")
+    check('a student applies from a phone', a['job'] == 'motion-designer' and a['status'] == 'new' and a['level'] == 'I am a student')
+
+    hr.goto(f"{BASE}/admin/careers/applications", wait_until='networkidle')
+    expect(hr.locator('.menu .badge')).to_have_text('1')
+    hr.get_by_role('link', name='Asha Student').click()
+    hr.wait_for_url(f"**/applications/{a['_id']}")
+    hr.get_by_label('Which step').select_option('interview')
+    toast(hr, 'Status saved')
+    hr.get_by_label('New note').fill('Call on Monday')
+    button(hr, 'Add note').click()
+    toast(hr, 'Note added')
+    a = mongo("d.collection('applications').findOne()")
+    check('HR moves the application on and adds a note', a['status'] == 'interview' and a['notes'][0]['text'] == 'Call on Monday')
+    cv = f"{BASE}/api/admin/applications/{a['_id']}/cv"
+    got = hr.request.get(cv)
+    check('HR opens the CV', got.ok and got.body() == PDF and got.headers['content-type'] == 'application/pdf')
+    check('nobody else can open the CV', public.request.get(cv).status == 401 and public.request.get(f"{BASE}/media/cv/{a['cv']['file']}").status == 404 and public.request.get(f"{BASE}/media/{a['cv']['file']}").status == 404)
+    editor = browser.new_context().new_page()
+    second = {**EDITOR, 'email': 'editor2@example.test'}
+    api(page, 'POST', 'users', {**second, 'role': 'editor'})
+    login(editor, second)
+    editor.wait_for_url('**/admin')
+    check('an editor cannot see applications', editor.request.get(cv).status == 403 and api(editor, 'PATCH', f"lists/jobs/{job['_id']}", {'hidden': True})[0] == 403 and editor.get_by_role('link', name='Careers').count() == 0)
+    check('downloaded application list', 'Asha Student' in api(hr, 'GET', 'applications/export')[1])
+
+    hr.goto(f'{BASE}/admin/careers/vacancies', wait_until='networkidle')
+    expect(hr.get_by_role('link', name='1 application')).to_be_visible()
+    button(hr, 'Close Motion Designer').click()
+    toast(hr, 'Closed')
+    public.goto(f'{BASE}/careers/motion-designer')
+    check('a closed vacancy leaves the website', public.url == f'{BASE}/careers' and public.get_by_role('link', name=re.compile('Motion Designer')).count() == 0 and 'motion-designer' not in public.request.get(f'{BASE}/sitemap.xml').text())
+    mongo("d.collection('jobs').updateOne({slug:'motion-designer'},{$set:{hidden:false,closes:'2020-01-01'}})")
+    r = urllib.request.Request(f'{BASE}/api/admin/publish-due', method='POST', headers={'Authorization': 'Bearer e2e-cron'})
+    urllib.request.urlopen(r)
+    check('a vacancy closes after its last day', mongo("d.collection('jobs').findOne({slug:'motion-designer'})")['hidden'] is True)
+    button(hr, 'Delete Motion Designer').click()
+    hr.get_by_role('dialog').get_by_role('button', name='Delete').click()
+    toast(hr, 'Deleted')
+    hr.goto(f"{BASE}/admin/careers/applications/{a['_id']}", wait_until='networkidle')
+    button(hr, 'Delete this application').click()
+    hr.get_by_role('dialog').get_by_role('button', name='Delete').click()
+    hr.wait_for_url('**/admin/careers/applications')
+    check('deleting an application removes the CV file', mongo("d.collection('applications').countDocuments()") == 0 and not list((Path(ENV['UPLOAD_DIR']) / 'cv').iterdir()))
+
+
+def visitors(page, browser):
+    """People are counted once, robots are not, and the numbers show in the admin."""
+    mongo("d.collection('visits').deleteMany({})")
+    person = browser.new_context(user_agent='Mozilla/5.0 (Windows NT 10.0) Chrome/140 Safari/537.36')
+    person.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>false})")
+    p = person.new_page()
+    for path in ('/?utm_source=instagram', '/about', '/about'):
+        p.goto(f'{BASE}{path}', wait_until='networkidle')
+        p.wait_for_timeout(400)
+    phone = browser.new_context(user_agent='Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Mobile/15E148 Safari/604.1')
+    phone.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>false})")
+    q = phone.new_page()
+    q.goto(f'{BASE}/careers', wait_until='networkidle')
+    q.wait_for_timeout(400)
+    robot = browser.new_context(user_agent='Googlebot/2.1').new_page()
+    robot.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>false})")
+    robot.goto(f'{BASE}/', wait_until='networkidle')
+    seen = mongo("d.collection('visits').find().toArray()")
+    check(f"visits are counted, robots are not {[(v['path'], v['device'], v['who'][:4]) for v in seen]}", len(seen) == 4 and len({v['who'] for v in seen}) == 2)
+    check('no network address is saved', '127.0.0.1' not in json.dumps(seen) and '::1' not in json.dumps(seen) and not person.cookies())
+    check('a visit sent from another website is ignored', page.request.post(f'{BASE}/api/visit', headers={'Origin': 'https://evil.example', 'User-Agent': 'Mozilla/5.0 Chrome/140'}, data={'path': '/x'}).status == 204 and mongo("d.collection('visits').countDocuments()") == 4)
+    page.goto(f'{BASE}/admin/visitors', wait_until='networkidle')
+    stats = page.locator('.stats .stat').all_inner_texts()
+    check(f'the Visitors screen shows the numbers {stats}', '2' in stats[0].split() and '4' in stats[1].split())
+    check('it shows pages, sources and devices', all(page.locator('.bars').filter(has_text=x).count() for x in ('Homepage', 'Instagram', 'Phone')))
+    page.goto(f'{BASE}/admin', wait_until='networkidle')
+    expect(page.locator('.kpis.five')).to_contain_text('Last 7 days')
+    check('the dashboard shows visitors', True)
+
+
 def screens(page):
     """Opens every screen on a computer and a phone: nothing may stick out, nothing may fail."""
     ids = {k: mongo(f"d.collection('{k}').findOne()")['_id'] for k in ('pages', 'posts')}
-    paths = ['', '/pages', f"/pages/{ids['pages']}", '/blog', f"/blog/{ids['posts']}", '/media', '/enquiries', '/seo', '/seo/redirects', '/seo/not-found', '/marketing', '/settings', '/team', '/account',
+    paths = ['', '/pages', f"/pages/{ids['pages']}", '/blog', f"/blog/{ids['posts']}", '/media', '/enquiries', '/seo', '/seo/redirects', '/seo/not-found', '/marketing', '/settings', '/team', '/account', '/visitors', '/visitors?days=90', '/careers/applications', '/careers/vacancies',
              *(f'/content/{x}' for x in ('services', 'projects', 'testimonials', 'technologies', 'authors'))]
     problems = []
     page.on('pageerror', lambda e: problems.append(f'{page.url}: {e}'))
@@ -432,6 +554,8 @@ def main():
             lead = redirects_and_leads(page)
             settings_and_marketing(page)
             roles(page, browser, lead)
+            careers(page, browser)
+            visitors(page, browser)
             screens(page)
             browser.close()
         print(f'\n{len(done)} checks passed')

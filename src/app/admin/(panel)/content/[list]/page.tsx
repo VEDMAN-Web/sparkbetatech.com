@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function ContentListPage({ params }: Props) {
   await requireUser();
   const { list } = await params;
-  if (!isListName(list)) notFound();
+  if (!isListName(list) || LISTS[list].careers) notFound();
   const items = (await getList(list)).map((x) => ({ ...x, base: x.updatedAt?.getTime() ?? 0 }));
   return <ListEditor key={list} name={list} items={plain(items)} />;
 }

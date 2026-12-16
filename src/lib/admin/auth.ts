@@ -6,7 +6,11 @@ import { redirect } from 'next/navigation';
 import type { ObjectId } from 'mongodb';
 import { adminDb } from './db';
 
-export type Role = 'owner' | 'editor';
+export type Role = 'owner' | 'editor' | 'hr';
+export const ROLE_NAME: Record<Role, string> = { owner: 'Owner', editor: 'Editor', hr: 'HR' };
+/** Vacancies and applicants hold personal data: only the owner and HR see them. HR sees nothing else. */
+export type Area = 'website' | 'careers' | 'any';
+export const mayOpen = (role: Role, area: Area) => area === 'any' || role === 'owner' || (area === 'careers') === (role === 'hr');
 export type UserDoc = { _id: ObjectId; name: string; email: string; role: Role; password: string; disabled?: boolean; createdAt: Date; lastLogin?: Date };
 export type User = { id: string; name: string; email: string; role: Role };
 type SessionDoc = { _id: string; userId: ObjectId; createdAt: Date; expiresAt: Date };
@@ -47,8 +51,9 @@ export const getUser = cache(async (): Promise<User | null> => {
 });
 
 /** For every admin page: sends people who are not logged in to the login screen. */
-export async function requireUser(): Promise<User> {
+export async function requireUser(area: Area = 'website'): Promise<User> {
   const user = await getUser();
   if (!user) redirect('/admin/login');
+  if (!mayOpen(user.role, area)) redirect(user.role === 'hr' ? '/admin/careers/applications' : '/admin');
   return user;
 }

@@ -91,23 +91,33 @@ export function menu() {
 }
 
 export function forms() {
-  $$<HTMLFormElement>('form[data-lead]').forEach((f) => {
-    const started = Date.now(), say = f.querySelector<HTMLElement>('.say')!, button = f.querySelector('button')!;
+  $$<HTMLFormElement>('form[data-lead],form[data-apply]').forEach((f) => {
+    const started = Date.now(), say = f.querySelector<HTMLElement>('.say')!, button = f.querySelector('button')!, hiring = f.matches('[data-apply]');
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const data = new FormData(f), cv = data.get('cv');
+      if (cv instanceof File && cv.size > 5 * 1024 * 1024) { say.textContent = 'Your CV is larger than 5 MB. Please choose a smaller file.'; return; }
       button.disabled = true;
-      say.textContent = 'Sending…';
+      say.textContent = hiring ? 'Sending your CV…' : 'Sending…';
+      data.set('took', String(Date.now() - started));
       const utm = Object.fromEntries([...new URLSearchParams(location.search)].filter(([k]) => /^(utm_|gclid$|fbclid$)/.test(k)));
-      const body = { ...Object.fromEntries(new FormData(f)), page: location.pathname, referrer: document.referrer, took: Date.now() - started, utm };
+      const json = () => JSON.stringify({ ...Object.fromEntries(data), page: location.pathname, referrer: document.referrer, utm });
       try {
-        const res = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const res = await fetch(hiring ? '/api/apply' : '/api/lead', { method: 'POST', headers: { Accept: 'application/json', ...(hiring ? {} : { 'Content-Type': 'application/json' }) }, body: hiring ? data : json() });
         const out = await res.json();
         say.textContent = out.message;
-        if (res.ok) { f.reset(); dispatchEvent(new CustomEvent('lead')); }
+        if (res.ok) { f.reset(); if (!hiring) dispatchEvent(new CustomEvent('lead')); }
       } catch {
-        say.textContent = 'That did not go through. Please try again, or call us.';
+        say.textContent = hiring ? 'That did not go through. Please try again, or send your CV by email.' : 'That did not go through. Please try again, or call us.';
       }
       button.disabled = false;
     });
   });
+}
+
+/** Tells our own server that a page was opened. No cookie, nothing is stored on the visitor's device. */
+export function countVisit() {
+  if (document.querySelector('meta[name=robots][content*=noindex]') || navigator.webdriver) return;
+  const body = JSON.stringify({ path: location.pathname, from: document.referrer, utm: new URLSearchParams(location.search).get('utm_source') ?? '' });
+  navigator.sendBeacon('/api/visit', new Blob([body], { type: 'application/json' }));
 }

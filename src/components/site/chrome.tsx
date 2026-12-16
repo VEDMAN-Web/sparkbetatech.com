@@ -1,4 +1,4 @@
-import { getServices, getSettings } from '@/lib/content';
+import { getPage, getServices, getSettings } from '@/lib/content';
 import { A, Chevron, IconBox } from './ui';
 import { fullAddress, telHref } from './contact';
 
@@ -23,7 +23,7 @@ export async function Header() {
 }
 
 export async function Footer() {
-  const [s, services] = await Promise.all([getSettings(), getServices()]);
+  const [s, services, ...legal] = await Promise.all([getSettings(), getServices(), getPage('/privacy-policy'), getPage('/terms')]);
   const c = s.contact;
   return (
     <footer className="foot"><div className="w"><div className="fg">
@@ -32,7 +32,7 @@ export async function Footer() {
       {s.footer.map((col) => <div key={col.title}><p className="ft">{col.title}</p>{col.links.map((l) => <A key={l.href} href={l.href}>{l.label}</A>)}</div>)}
       <div><p className="ft">Contact</p><a href={telHref(c.phone)}>{c.phone}</a><a href={`mailto:${c.email}`}>{c.email}</a><p className="m" style={{ marginTop: 8, maxWidth: 230 }}>{fullAddress(c)}</p>
         {s.social.filter((l) => l.href).map((l) => <A key={l.href} href={l.href}>{l.label}</A>)}</div>
-    </div><div className="fb m"><span>© {new Date().getFullYear()} {s.brand.legalName}</span>{c.footerHours && <span>{c.footerHours}</span>}</div></div></footer>
+    </div><div className="fb m"><span>© {new Date().getFullYear()} {s.brand.legalName}. All rights reserved.</span><span className="lgl">{legal.map((p) => p && <a key={p.path} href={p.path}>{p.name}</a>)}</span>{c.footerHours && <span>{c.footerHours}</span>}</div></div></footer>
   );
 }
 

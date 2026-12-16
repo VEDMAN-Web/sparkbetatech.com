@@ -253,6 +253,11 @@ dialog::backdrop { background: rgba(22, 20, 58, .32); backdrop-filter: blur(3px)
 a.stat:hover { border-color: #b5b2e8; }
 .stat b { font-size: 26px; line-height: 1.25; font-weight: 700; letter-spacing: -.02em; }
 .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.kpis.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.bars { padding: 8px 12px 12px; }
+.bars li { position: relative; display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 0 12px; margin-top: 4px; font-size: 14px; }
+.bars i { position: absolute; inset: 0 auto 0 0; border-radius: 9px; background: #eeecff; }
+.bars span, .bars b { position: relative; }
 .kpis.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .kpi dt { display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 1.35; color: var(--muted); }
 .kpi dd { font-size: 20px; font-weight: 700; line-height: 1.4; letter-spacing: -.01em; }
@@ -305,7 +310,7 @@ a.stat:hover { border-color: #b5b2e8; }
   .search { max-width: none; }
   .preview { position: static; height: calc(var(--full) - 190px); }
   .add-grid { grid-template-columns: minmax(0, 1fr); }
-  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpis, .kpis.five { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .media { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
   .table.fold thead { display: none; }
   .table.fold, .table.fold tbody { display: block; }

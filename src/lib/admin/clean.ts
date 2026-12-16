@@ -38,6 +38,7 @@ function cleanValue(f: Field, v: unknown, where: string): unknown {
       return Math.min(f.max ?? Infinity, Math.max(f.min ?? -Infinity, Number.isFinite(n) ? n : 0));
     }
     case 'toggle': return v === true;
+    case 'date': return /^\d{4}-\d\d-\d\d$/.test(String(v)) ? v : '';
     case 'select': return f.options.some((o) => o.value === v) ? v : f.options[0].value;
     case 'tone': return [0, 1, 2, 3, 4, 5].includes(v as number) ? v : 0;
     case 'icon': return typeof v === 'string' && Object.hasOwn(ICONS, v) ? v : '';
@@ -90,13 +91,13 @@ export function cleanSeo(input: unknown): Seo {
   };
 }
 
-const RESERVED = /^\/(admin|api|media|img|_next|blog)(\/|$)/;
+const RESERVED = /^\/(admin|api|media|img|_next|blog|careers)(\/|$)/;
 
 export function cleanPath(v: unknown, home = false) {
   if (home) return '/';
   const path = '/' + oneLine(v, 200).toLowerCase().replace(/^\/+|\/+$/g, '');
   if (!/^(\/[a-z0-9]+(-[a-z0-9]+)*)+$/.test(path)) throw new ApiError(400, 'Use only small letters, numbers and dashes in the web address, for example /services/ai-agents.');
-  if (RESERVED.test(path) && path !== '/blog') throw new ApiError(400, 'This web address is used by the system. Choose another one.');
+  if (RESERVED.test(path) && !['/blog', '/careers'].includes(path)) throw new ApiError(400, 'This web address is used by the system. Choose another one.');
   return path;
 }
 

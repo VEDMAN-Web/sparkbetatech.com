@@ -1,5 +1,4 @@
 'use client';
-import { useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import type { Lead } from '@/cms/types';
 import { formatTime } from '@/lib/admin/format';
@@ -9,22 +8,13 @@ import { useFeedback } from './Feedback';
 import { Icon } from './Icon';
 import { LeadPill } from './LeadPill';
 import { Top } from './Shell';
-
-const digits = (phone: string) => {
-  const d = phone.replace(/\D/g, '').replace(/^00/, '');
-  return d.length === 10 ? `91${d}` : d; // a number without a country code is an Indian number
-};
+import { digits, FactRow, TeamNotes } from './TeamNotes';
 
 export function LeadDetail({ lead, canDelete }: { lead: Lead & { _id: string }; canDelete: boolean }) {
   const router = useRouter();
   const { say, fail, ask } = useFeedback();
-  const [note, setNote] = useState('');
   const update = async (body: object, done: string) => {
     try { await call('PATCH', `leads/${lead._id}`, body); say(done); router.refresh(); return true; } catch (err) { fail(err); return false; }
-  };
-  const addNote = async (e: FormEvent) => {
-    e.preventDefault();
-    if (note.trim() && (await update({ note }, 'Note added.'))) setNote('');
   };
   const remove = async () => {
     if (!(await ask('Delete this enquiry?', `Everything from ${lead.name} is removed. This cannot be undone.`, [{ label: 'Delete', value: true, kind: 'danger' }]))) return;
@@ -57,21 +47,10 @@ export function LeadDetail({ lead, canDelete }: { lead: Lead & { _id: string }; 
                 <select id="lead-status" className="input" value={lead.status} onChange={(e) => update({ status: e.target.value }, 'Status saved.')}>{Object.entries(LEAD_STATUS).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
               </div>
             </section>
-            <section className="panel">
-              <div className="panel-head"><h2>Notes for the team</h2></div>
-              <div className="pad stack">
-                <form className="stack" style={{ gap: 8 }} onSubmit={addNote}>
-                  <textarea className="input" rows={3} aria-label="New note" placeholder="What was agreed, what happens next" value={note} onChange={(e) => setNote(e.target.value)} />
-                  <button className="btn" style={{ alignSelf: 'flex-end' }} disabled={!note.trim()}>Add note</button>
-                </form>
-                {[...(lead.notes ?? [])].reverse().map((n, i) => <div key={i} className="group" style={{ gap: 4 }}><p style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{n.text}</p><span className="muted small">{n.by}, {formatTime(n.at)}</span></div>)}
-              </div>
-            </section>
+            <TeamNotes notes={lead.notes} onAdd={(note) => update({ note }, 'Note added.')} />
           </div>
         </div>
       </main>
     </>
   );
 }
-
-const FactRow = ({ label, value }: { label: string; value: string }) => <><dt>{label}</dt><dd>{value}</dd></>;

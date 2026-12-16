@@ -1,0 +1,84 @@
+[
+ {
+  "slug": "full-stack-developer",
+  "title": "Full Stack Developer",
+  "department": "Software",
+  "kind": "full",
+  "place": "office",
+  "city": "Surat",
+  "experience": "2 years or more",
+  "openings": 1,
+  "salary": "",
+  "closes": "",
+  "text": "You will build and run web platforms for our clients, from the database to the screen, together with a designer and a project manager.",
+  "duties": [
+   "Build new features with React, Next.js and Node.js",
+   "Design databases and connect outside services",
+   "Test your work and help others with theirs"
+  ],
+  "needs": [
+   "Good knowledge of JavaScript or TypeScript",
+   "Projects you can show and explain",
+   "Clear written English"
+  ],
+  "plus": [
+   "Experience with AI tools or cloud servers"
+  ],
+  "tone": 0,
+  "icon": "srv",
+  "hidden": true
+ },
+ {
+  "slug": "video-editor",
+  "title": "Video Editor",
+  "department": "Video and animation",
+  "kind": "full",
+  "place": "office",
+  "city": "Surat",
+  "experience": "1 year or more",
+  "openings": 1,
+  "salary": "",
+  "closes": "",
+  "text": "You will edit ads, reels and product videos for brands and creators in India and abroad.",
+  "duties": [
+   "Cut short and long videos from raw footage",
+   "Add captions, sound and motion graphics",
+   "Work with comments from clients"
+  ],
+  "needs": [
+   "Premiere Pro or DaVinci Resolve, and After Effects",
+   "A showreel or links to your edits"
+  ],
+  "plus": [
+   "Experience with AI video tools"
+  ],
+  "tone": 3,
+  "icon": "play",
+  "hidden": true
+ },
+ {
+  "slug": "software-intern",
+  "title": "Software Intern",
+  "department": "Software",
+  "kind": "intern",
+  "place": "office",
+  "city": "Surat",
+  "experience": "Students and freshers",
+  "openings": 1,
+  "salary": "",
+  "closes": "",
+  "text": "You will learn how real projects are built by working beside our developers on small, useful tasks.",
+  "duties": [
+   "Fix small problems and build small features",
+   "Test websites and apps before they go live"
+  ],
+  "needs": [
+   "You study or have studied computers or IT",
+   "You have made at least one small project"
+  ],
+  "plus": [],
+  "tone": 5,
+  "icon": "web",
+  "hidden": true
+ }
+]

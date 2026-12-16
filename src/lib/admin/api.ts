@@ -1,6 +1,6 @@
 import 'server-only';
 import { ApiError } from './errors';
-import { getUser, type User } from './auth';
+import { getUser, mayOpen, type Area, type User } from './auth';
 
 type Params = Record<string, string>;
 type Context = { params: Promise<any> };
@@ -25,12 +25,13 @@ async function answer(run: () => Promise<unknown>) {
 }
 
 /** Wraps every /api/admin route: checks where the request came from, who is asking, and turns errors into plain messages. */
-export const route = (handler: Handler<User>, { owner = false } = {}) => (req: Request, ctx: Context) =>
+export const route = (handler: Handler<User>, { owner = false, area = 'website' as Area } = {}) => (req: Request, ctx: Context) =>
   answer(async () => {
     checkOrigin(req);
     const user = await getUser();
     if (!user) throw new ApiError(401, 'Please log in again.');
     if (owner && user.role !== 'owner') throw new ApiError(403, 'Only the owner can do this.');
+    if (!mayOpen(user.role, area)) throw new ApiError(403, 'Your login does not include this.');
     return handler({ req, params: await ctx.params, user });
   });
 

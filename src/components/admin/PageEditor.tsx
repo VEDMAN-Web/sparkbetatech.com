@@ -26,7 +26,7 @@ type Tab = 'sections' | 'google' | 'page' | 'preview';
 
 const SHARED: Record<string, { label: string; href: string }> = {
   services: { label: 'Services', href: '/admin/content/services' }, projects: { label: 'Projects', href: '/admin/content/projects' }, testimonials: { label: 'Reviews', href: '/admin/content/testimonials' },
-  technologies: { label: 'Technologies', href: '/admin/content/technologies' }, posts: { label: 'Blog', href: '/admin/blog' }, settings: { label: 'Settings', href: '/admin/settings' }
+  technologies: { label: 'Technologies', href: '/admin/content/technologies' }, posts: { label: 'Blog', href: '/admin/blog' }, settings: { label: 'Settings', href: '/admin/settings' }, jobs: { label: 'Vacancies', href: '/admin/careers/vacancies' }
 };
 
 export function PageEditor({ start, siteUrl, naming }: { start: DocStart<Content>; siteUrl: string; naming: Naming }) {

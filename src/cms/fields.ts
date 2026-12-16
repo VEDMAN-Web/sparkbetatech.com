@@ -7,6 +7,7 @@ export type Field =
   | { key: string; label: string; help?: string; kind: 'html' }
   | { key: string; label: string; help?: string; kind: 'number'; min?: number; max?: number }
   | { key: string; label: string; help?: string; kind: 'toggle' }
+  | { key: string; label: string; help?: string; kind: 'date' }
   | { key: string; label: string; help?: string; kind: 'select'; options: readonly { value: string; label: string }[] }
   | { key: string; label: string; help?: string; kind: 'tone' }
   | { key: string; label: string; help?: string; kind: 'icon' }

@@ -1,6 +1,7 @@
 import 'server-only';
 import { ObjectId } from 'mongodb';
 import { str, validEmail } from './api';
+import { ROLE_NAME } from './auth';
 import type { Role, User, UserDoc } from './auth';
 import { adminDb } from './db';
 import { ApiError } from './errors';
@@ -17,7 +18,7 @@ function validName(v: unknown) {
 }
 
 const validRole = (v: unknown): Role => {
-  if (v !== 'owner' && v !== 'editor') throw new ApiError(400, 'Choose owner or editor.');
+  if (v !== 'owner' && v !== 'editor' && v !== 'hr') throw new ApiError(400, 'Choose owner, editor or HR.');
   return v;
 };
 
@@ -40,7 +41,7 @@ export async function updateMember(id: ObjectId, body: Record<string, any>, by: 
   if (!member) throw new ApiError(404, 'This person was not found.');
   const set: Partial<UserDoc> = {};
   const done: string[] = [];
-  if (body.role !== undefined && body.role !== member.role) { set.role = validRole(body.role); done.push(`made ${set.role}`); }
+  if (body.role !== undefined && body.role !== member.role) { set.role = validRole(body.role); done.push(`gave the role ${ROLE_NAME[set.role]} to`); }
   if (typeof body.disabled === 'boolean' && body.disabled !== !!member.disabled) { set.disabled = body.disabled; done.push(body.disabled ? 'switched off the login of' : 'switched on the login of'); }
   if (body.password !== undefined) { set.password = await hashPassword(validPassword(body.password)); done.push('set a new password for'); }
   if (!done.length) return;

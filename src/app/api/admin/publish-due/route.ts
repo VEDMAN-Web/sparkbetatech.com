@@ -7,6 +7,9 @@ export async function POST(req: Request) {
   const secret = process.env.CRON_SECRET || '';
   if (!secret || !sameText(req.headers.get('authorization') ?? '', `Bearer ${secret}`)) return Response.json({ error: 'Not allowed.' }, { status: 401 });
   const { modifiedCount } = await (await adminDb()).collection('posts').updateMany({ status: 'scheduled', publishedAt: { $lte: new Date() } }, { $set: { status: 'published' } });
-  if (modifiedCount) refreshSite();
+  // A vacancy closes by itself the day after its last day (India time).
+  const today = new Date(Date.now() + 330 * 60_000).toISOString().slice(0, 10);
+  const closed = await (await adminDb()).collection('jobs').updateMany({ hidden: { $ne: true }, closes: { $gt: '', $lt: today } }, { $set: { hidden: true } });
+  if (modifiedCount || closed.modifiedCount) refreshSite();
   return Response.json({ published: modifiedCount });
 }

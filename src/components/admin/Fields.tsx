@@ -32,6 +32,7 @@ function One({ f, v, change }: { f: FieldDef; v: any; change: Change }) {
     case 'textarea': return <TextArea {...common} max={f.max} value={v ?? ''} onChange={set} />;
     case 'html': return <Group {...common}><RichText value={v ?? ''} onChange={set} /></Group>;
     case 'number': return <Field {...common}>{(id) => <input id={id} className="input" type="number" step="any" min={f.min} max={f.max} value={v ?? ''} onChange={(e) => set(e.target.value === '' ? '' : Number(e.target.value))} />}</Field>;
+    case 'date': return <Field {...common}>{(id) => <input id={id} className="input" type="date" value={v ?? ''} onChange={(e) => set(e.target.value)} />}</Field>;
     case 'toggle': return <Switch {...common} checked={!!v} onChange={set} />;
     case 'select': return <Select {...common} value={v ?? f.options[0].value} onChange={set} options={f.options} />;
     case 'tone': return <Group {...common}><TonePicker label={f.label} value={v ?? 0} onChange={set} /></Group>;

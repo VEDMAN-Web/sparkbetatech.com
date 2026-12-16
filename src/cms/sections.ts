@@ -3,10 +3,10 @@ import type { Field } from './fields';
 export type SectionDef = {
   type: string;
   label: string;
-  group: 'Top of page' | 'Services' | 'Proof' | 'Text' | 'Lists' | 'Contact' | 'Blog';
+  group: 'Top of page' | 'Services' | 'Proof' | 'Text' | 'Lists' | 'Contact' | 'Blog' | 'Careers';
   help: string;
   /** Name of a shared list this section shows. Edited on its own screen in the admin. */
-  uses?: 'services' | 'projects' | 'testimonials' | 'technologies' | 'posts' | 'settings';
+  uses?: 'services' | 'projects' | 'testimonials' | 'technologies' | 'posts' | 'settings' | 'jobs';
   fields: Field[];
 };
 
@@ -71,6 +71,9 @@ const DEFS: SectionDef[] = [
 
   { type: 'blogLatest', label: 'Latest blog posts', group: 'Blog', help: 'The newest posts.', uses: 'posts', fields: [title, lead, link('cta', 'Button'), { key: 'count', label: 'How many', kind: 'number', min: 1, max: 6 }] },
   { type: 'blogList', label: 'All blog posts', group: 'Blog', help: 'Every post. Used on the Blog page.', uses: 'posts', fields: [] },
+
+  { type: 'jobList', label: 'Open vacancies', group: 'Careers', help: 'Every open vacancy from Careers in the menu. Each one has its own page with a form.', uses: 'jobs', fields: [title, lead, anchor, text('empty', 'Text when nothing is open', 200)] },
+  { type: 'applyForm', label: 'Application form', group: 'Careers', help: 'A form to apply with a CV, also when no vacancy fits. Applications arrive under Careers.', uses: 'jobs', fields: [title, lead, anchor, text('button', 'Form button', 30)] },
 
   { type: 'contactHero', label: 'Contact page top', group: 'Contact', help: 'Heading, contact details and the full form.', uses: 'settings', fields: [text('title', 'Main heading', 70, 'This is the H1.'), area('lead', 'Text under it', 200), text('button', 'Form button', 30)] },
   { type: 'contactBlock', label: 'Contact with short form', group: 'Contact', help: 'The closing section with a short form. Put it last.', uses: 'settings', fields: [title, lead, text('button', 'Form button', 30), anchor] },

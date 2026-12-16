@@ -10,7 +10,7 @@ export function PostCards({ posts, as: H = 'h3' }: { posts: Post[]; as?: 'h2' | 
   return (
     <ul className="al9">{posts.map((p) => (
       <li key={p.slug}><a href={`/blog/${p.slug}`}>
-        <span className="ar9" style={deep(p.tone)} aria-hidden="true"><svg viewBox="0 0 200 200" preserveAspectRatio="none"><path d={LINES} fill="none" stroke="#fff" strokeOpacity=".6" strokeWidth="1.5" /></svg><span><Svg d={ICONS[p.icon] ?? ICONS.pen} size={28} width={1.8} /></span></span>
+        {p.cover ? <span className="ar9 ph"><Img src={p.cover} w={340} h={260} sizes="210px" /></span> : <span className="ar9" style={deep(p.tone)} aria-hidden="true"><svg viewBox="0 0 200 200" preserveAspectRatio="none"><path d={LINES} fill="none" stroke="#fff" strokeOpacity=".6" strokeWidth="1.5" /></svg><span><Svg d={ICONS[p.icon] ?? ICONS.pen} size={28} width={1.8} /></span></span>}
         <span><span className="sm" style={{ fontWeight: 600, color: tone(p.tone).ink }}>{p.category}</span><H className="h4">{p.title}</H><span className="m sm">{p.excerpt}</span></span>
       </a></li>))}</ul>
   );

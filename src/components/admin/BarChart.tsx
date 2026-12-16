@@ -3,8 +3,9 @@ import { useEffect, useRef, useState } from 'react';
 import type { SiteKey } from '@/lib/admin/meta';
 import { count, SITE_COLOUR } from './marketing-format';
 
-type Site = { key: SiteKey; name: string };
-type Point = { date: string; site: SiteKey; value: number };
+type Site = { key: string; name: string; colour?: string };
+type Point = { date: string; site: string; value: number };
+const colour = (s: Site) => s.colour ?? SITE_COLOUR[s.key as SiteKey];
 
 const H = 240;
 const dayLabel = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
@@ -28,7 +29,7 @@ export function BarChart({ sites, points, label, format, money = false, empty }:
   }, []);
 
   const dates = [...new Set(points.map((p) => p.date))].sort();
-  const value = (date: string, site: SiteKey) => points.find((p) => p.date === date && p.site === site)?.value ?? 0;
+  const value = (date: string, site: string) => points.find((p) => p.date === date && p.site === site)?.value ?? 0;
   if (!dates.length) return <div className="chart" ref={box}><p className="empty">{empty}</p></div>;
 
   const max = niceMax(Math.max(...points.map((p) => p.value)));
@@ -58,7 +59,7 @@ export function BarChart({ sites, points, label, format, money = false, empty }:
             const start = mid - (sites.length * (bar + 2) - 2) / 2;
             return (
               <g key={date}>
-                {sites.map((s, j) => value(date, s.key) > 0 && <path key={s.key} d={shape(start + j * (bar + 2), value(date, s.key))} fill={SITE_COLOUR[s.key]} opacity={over === null || over === i ? 1 : 0.45} />)}
+                {sites.map((s, j) => value(date, s.key) > 0 && <path key={s.key} d={shape(start + j * (bar + 2), value(date, s.key))} fill={colour(s)} opacity={over === null || over === i ? 1 : 0.45} />)}
                 {i % every === 0 && <text x={mid} y={H - 6} textAnchor="middle">{dayLabel(date)}</text>}
                 <rect x={left + i * band} y={0} width={band} height={H} fill="transparent" onPointerEnter={() => setOver(i)} onPointerDown={() => setOver(i)} />
               </g>
@@ -69,7 +70,7 @@ export function BarChart({ sites, points, label, format, money = false, empty }:
       {over !== null && dates[over] && (
         <div className="tip" style={{ top: 0, left: Math.min(Math.max(0, left + (over + 0.5) * band - 80), Math.max(0, W - 190)) }}>
           <b>{dayLabel(dates[over])}</b>
-          {sites.map((s) => <div key={s.key} className="row"><i className="dot" style={{ background: SITE_COLOUR[s.key] }} />{s.name}: {format(value(dates[over], s.key))}</div>)}
+          {sites.map((s) => <div key={s.key} className="row"><i className="dot" style={{ background: colour(s) }} />{s.name}: {format(value(dates[over], s.key))}</div>)}
         </div>
       )}
     </div>
@@ -77,5 +78,5 @@ export function BarChart({ sites, points, label, format, money = false, empty }:
 }
 
 export const Legend = ({ sites }: { sites: Site[] }) => (
-  <div className="legend">{sites.map((s) => <span key={s.key}><i className="dot" style={{ background: SITE_COLOUR[s.key] }} />{s.name}</span>)}</div>
+  <div className="legend">{sites.map((s) => <span key={s.key}><i className="dot" style={{ background: colour(s) }} />{s.name}</span>)}</div>
 );

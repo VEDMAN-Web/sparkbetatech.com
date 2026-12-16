@@ -2,6 +2,7 @@ import 'server-only';
 import type { ObjectId } from 'mongodb';
 import type { Lead } from '@/cms/types';
 import type { User } from './auth';
+import { toCsv } from './csv';
 import { adminDb, contains } from './db';
 import { ApiError } from './errors';
 import { isLeadStatus, LEAD_STATUS } from './leads-defs';
@@ -49,12 +50,6 @@ export async function deleteLead(id: ObjectId, user: User) {
   await addRevision(user, { of: 'leads', ref: String(id), action: 'deleted the enquiry from', title: gone.name });
 }
 
-// A cell that starts with one of these could run as a formula when the file is opened in Excel.
-const cell = (v: unknown) => {
-  const s = String(v ?? '');
-  return `"${(/^[=+\-@\t\r\n]/.test(s) ? `'${s}` : s).replace(/"/g, '""')}"`;
-};
-
 export async function leadsCsv(status: string, q: string) {
   const leads = await (await table()).find(filterFor(status, q)).sort({ createdAt: -1 }).toArray();
   const head = ['Date', 'Status', 'Name', 'Email', 'Phone', 'Company', 'Needs', 'Message', 'Page', 'Came from', 'Campaign', 'Notes'];
@@ -62,5 +57,5 @@ export async function leadsCsv(status: string, q: string) {
     l.createdAt.toISOString().slice(0, 16).replace('T', ' '), LEAD_STATUS[l.status], l.name, l.email, l.phone, l.company, l.need, l.message, l.page, l.referrer,
     Object.values(l.utm ?? {}).join(' / '), (l.notes ?? []).map((n) => `${n.by}: ${n.text}`).join(' | ')
   ]);
-  return '﻿' + [head, ...rows].map((r) => r.map(cell).join(',')).join('\r\n');
+  return toCsv([head, ...rows]);
 }

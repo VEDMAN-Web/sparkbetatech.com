@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react';
-import type { Page, Post, Section } from '@/cms/types';
+import type { Job, Page, Post, Section } from '@/cms/types';
 import { getProjects, getServices, getTestimonials } from '@/lib/content';
 import { hyphenList } from '@/lib/hyphens';
 import { ContactBlock, ContactHero, Cta, HomeHero, PageHero, renderSection } from './sections';
 import { Footer, Header } from './chrome';
 import { PostView } from './blog';
+import { JobView } from './careers';
 
 const TOPS = new Set(['homeHero', 'pageHero', 'contactHero']);
 const ENDS = new Set(['cta', 'contactBlock']);
@@ -37,6 +38,16 @@ export function PostPage({ post }: { post: Post }) {
       <PostView post={post} header={<Header />} />
       <Closing><Cta d={{ title: 'Want help with this?', lead: 'Tell us how it works in your company today. We will suggest a first step.', cta: { label: 'Talk to our team', href: '/contact' } }} /></Closing>
       <Hyphens of={post} />
+    </div>
+  );
+}
+
+export function JobPage({ job }: { job: Job }) {
+  return (
+    <div className="p" id="top">
+      <JobView job={job} header={<Header />} />
+      <Closing>{null}</Closing>
+      <Hyphens of={job} />
     </div>
   );
 }

@@ -2,11 +2,12 @@ import type { ReactNode } from 'react';
 import type { Section } from '@/cms/types';
 
 import { TONES, tone } from '@/cms/fields';
-import { getPosts, getProjects, getServices, getSettings, getTechnologies, getTestimonials } from '@/lib/content';
+import { getJobs, getPosts, getProjects, getServices, getSettings, getTechnologies, getTestimonials } from '@/lib/content';
 import { A, Arrow, ArrowBack, ArrowOut, Btn, deep, Head, IconBox, Img, Scene, soft, Svg, Tick, Wrap } from './ui';
 import { host, Shots } from './projects';
 import { ContactForm, ContactLinks, fullAddress, telHref } from './contact';
 import { PostCards } from './blog';
+import { ApplyForm, JobCards } from './careers';
 
 // One component for each section type in src/cms/sections.ts. `d` is what the editor saved.
 type Props = { d: Record<string, any> };
@@ -289,6 +290,13 @@ async function BlogLatest({ d }: Props) {
 async function BlogList() {
   return <section className="sec" style={{ paddingTop: 30 }}><div className="w"><PostCards posts={await getPosts()} as="h2" /></div></section>;
 }
+async function JobList({ d }: Props) {
+  const jobs = await getJobs();
+  return <Wrap id={d.anchor || 'openings'}><Head title={d.title} lead={jobs.length ? d.lead : ''} />{jobs.length ? <JobCards jobs={jobs} /> : <p className="lead">{d.empty}</p>}</Wrap>;
+}
+function Apply({ d }: Props) {
+  return <section className="sec" id={d.anchor || 'apply'}><div className="w"><div className="apl"><div><h2 className="h2">{d.title}</h2><p className="lead" style={{ marginTop: 14 }}>{d.lead}</p></div><div className="fc"><ApplyForm button={d.button} /></div></div></div></section>;
+}
 async function Location({ d }: Props) {
   const { contact: c } = await getSettings();
   const line = (k: string, v: ReactNode) => <div><dt className="h4">{k}</dt><dd className="m">{v}</dd></div>;
@@ -326,6 +334,7 @@ const MAP: Record<string, Renderer> = {
   projectsRail: ProjectsRail, projectsList: ProjectsList, reviews: Reviews, videoStrip: VideoStrip, brands: Brands, tools: Tools,
   splitList: SplitList, statement: Statement, richText: RichText, notice: Notice,
   iconList: IconList, cards: Cards, flow: Flow, workRows: WorkRows, phones: Phones, siteTypes: SiteTypes, measures: Measures, compare: Compare, languages: Languages, faq: Faq,
+  jobList: JobList, applyForm: Apply,
   blogLatest: BlogLatest, blogList: BlogList, location: Location
 };
 export function renderSection(s: Section, path: string) {

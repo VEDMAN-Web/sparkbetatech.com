@@ -10,9 +10,10 @@ import { Select, TextInput } from './Inputs';
 import { More } from './More';
 import { Top } from './Shell';
 
-type Member = { _id: string; name: string; email: string; role: 'owner' | 'editor'; disabled?: boolean; lastLogin?: string };
-const ROLES = [{ value: 'editor', label: 'Editor' }, { value: 'owner', label: 'Owner' }];
-const ROLE_HELP = 'Editors can change pages, posts and pictures and answer enquiries. Owners can also manage the team and tracking codes, and delete enquiries.';
+type Member = { _id: string; name: string; email: string; role: 'owner' | 'editor' | 'hr'; disabled?: boolean; lastLogin?: string };
+const ROLES = [{ value: 'editor', label: 'Editor' }, { value: 'hr', label: 'HR' }, { value: 'owner', label: 'Owner' }] as const;
+const NAME = { owner: 'Owner', editor: 'Editor', hr: 'HR' };
+const ROLE_HELP = 'HR sees only Careers: vacancies and applications. Editors can change pages, posts and pictures and answer enquiries, but do not see applications. Owners can also manage the team and tracking codes, and delete enquiries.';
 const PASSWORD_HELP = 'At least 10 characters. Give it to the person yourself. They can change it under their name in the menu.';
 
 export function TeamEditor({ users, me, children }: { users: Member[]; me: string; children: ReactNode }) {
@@ -36,12 +37,12 @@ export function TeamEditor({ users, me, children }: { users: Member[]; me: strin
               {users.map((u) => (
                 <tr key={u._id}>
                   <td><b>{u.name}</b>{u._id === me && <span className="muted"> (you)</span>}<div className="muted small cut">{u.email}</div></td>
-                  <td><span className={u.disabled ? 'pill bad' : u.role === 'owner' ? 'pill brand' : 'pill'}>{u.disabled ? 'Switched off' : u.role === 'owner' ? 'Owner' : 'Editor'}</span></td>
+                  <td><span className={u.disabled ? 'pill bad' : u.role === 'owner' ? 'pill brand' : 'pill'}>{u.disabled ? 'Switched off' : NAME[u.role]}</span></td>
                   <td className="muted small"><span className="only-small">Last login: </span>{u.lastLogin ? formatTime(u.lastLogin) : 'Not yet'}</td>
                   <td className="right">{u._id !== me && (
                     <div className="row" style={{ justifyContent: 'flex-end' }}><More>
                       <button type="button" onClick={() => setOpen(u)}><Icon name="lock" size={18} />Set a new password</button>
-                      <button type="button" onClick={() => update(u, { role: u.role === 'owner' ? 'editor' : 'owner' }, 'Role changed.')}><Icon name="id" size={18} />{u.role === 'owner' ? 'Make editor' : 'Make owner'}</button>
+                      {ROLES.filter((r) => r.value !== u.role).map((r) => <button key={r.value} type="button" onClick={() => update(u, { role: r.value }, 'Role changed.')}><Icon name="id" size={18} />Make {r.value === 'hr' ? 'HR' : r.value}</button>)}
                       {u.disabled ? <button type="button" onClick={() => update(u, { disabled: false }, 'Login switched on.')}><Icon name="check" size={18} />Switch on the login</button>
                         : <button type="button" className="danger" onClick={() => switchOff(u)}><Icon name="close" size={18} />Switch off the login</button>}
                     </More></div>

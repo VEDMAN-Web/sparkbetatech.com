@@ -45,6 +45,22 @@ export type Testimonial = { _id?: string; quote: string; who: string; what: stri
 export type Technology = { _id?: string; name: string; logo?: string; colour: string; order: number; hidden?: boolean }; // logo = SVG path data in a 24 box
 export type Author = { _id?: string; slug: string; name: string; role: string; bio: string; image?: string; links: string[] };
 
+// collection: jobs. hidden = closed for applications
+export type Job = {
+  _id?: string; slug: string; title: string; department: string; kind: 'full' | 'part' | 'intern' | 'contract'; place: 'office' | 'hybrid' | 'remote';
+  city: string; experience: string; openings: number; salary: string; closes: string; // "2027-01-31", or empty
+  text: string; duties: string[]; needs: string[]; plus: string[]; tone: Tone; icon: string; order: number; hidden?: boolean; createdAt?: Date; updatedAt?: Date;
+};
+
+// collection: applications, the CV itself is a private file in UPLOAD_DIR/cv
+export type Application = {
+  _id?: string; job: string; jobTitle: string; name: string; email: string; phone: string; city: string; level: string; link: string; message: string;
+  cv: { file: string; name: string; bytes: number }; status: 'new' | 'shortlisted' | 'interview' | 'hired' | 'rejected' | 'spam'; notes: { text: string; by: string; at: Date }[]; createdAt: Date;
+};
+
+// collection: visits, one for each page opened. "who" is a code that cannot be turned back into a person.
+export type Visit = { at: Date; day: string; who: string; path: string; from?: string; device: 'Phone' | 'Computer' | 'Tablet'; country?: string };
+
 // collection: settings, one document with _id "site"
 export type Settings = {
   _id: 'site';

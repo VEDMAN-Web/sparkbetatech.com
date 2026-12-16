@@ -8385,6 +8385,146 @@ html {
     margin: -87px 0 0 -78px;
   }
 }
+.lgl {
+  display: inline-flex;
+  gap: 22px;
+}
+.foot .lgl a {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  line-height: inherit;
+  font-size: inherit;
+}
+/* A long address cannot break, so these lines are not stretched */
+.rt9 p:has(a) {
+  text-align: start;
+}
+/* The photo of a post sits on the soft end of the page top, not under it */
+main > article {
+  position: relative;
+  z-index: 1;
+}
+/* Photos on blog cards */
+.ar9.ph {
+  width: 168px;
+}
+.ar9.ph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Careers: list of vacancies, vacancy page and application form */
+.jb {
+  display: grid;
+  gap: 12px;
+}
+.jb a {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 22px 16px 16px;
+  border-radius: 20px;
+  background: linear-gradient(165deg, #fff, #f7f6ff);
+  box-shadow: 0 0 0 1px #e6e5f7;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+.jb a:hover {
+  transform: translateY(-3px);
+  color: #16143a;
+  box-shadow:
+    0 0 0 1px #d3d0f5,
+    0 24px 36px -28px rgba(60, 50, 150, 0.7);
+}
+.jb a > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.jb .m {
+  display: block;
+  margin-top: 2px;
+  white-space: normal;
+}
+.jb .go {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #4f45db;
+}
+.apl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 64px;
+  align-items: start;
+}
+.jv .h3 {
+  margin: 30px 0 14px;
+}
+.jv .fc {
+  position: sticky;
+  top: 96px;
+}
+.jv .fc .h3 {
+  margin-top: 0;
+}
+.h9 .ah9 > .tgs {
+  justify-content: center;
+  margin-top: 18px;
+}
+.jf {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px 24px;
+  margin-top: 34px;
+}
+.in.fi {
+  height: auto;
+  padding: 11px 12px;
+  font-weight: 500;
+}
+.in.fi::file-selector-button {
+  margin-right: 14px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: #e9e7ff;
+  color: #4f45db;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.form .nt {
+  text-align: center;
+}
+.form .nt a {
+  color: #4f45db;
+  font-weight: 600;
+}
+@media (max-width: 980px) {
+  .apl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+  }
+  .jv .fc {
+    position: static;
+  }
+}
+@media (max-width: 600px) {
+  .ar9.ph {
+    width: 112px;
+  }
+  .jb a {
+    align-items: flex-start;
+    padding: 14px;
+    gap: 14px;
+  }
+  .jb .go {
+    display: none;
+  }
+}
 /* Size of everything (asked for on 17 Dec 2026): computers as at 80% browser zoom, phones and tablets at 90%. */
 :root {
   --vw: 1.112vw;

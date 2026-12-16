@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Activity } from '@/components/admin/Activity';
 import { Help } from '@/components/admin/Help';
 import { LeadPill } from '@/components/admin/LeadPill';
+import { VisitorSummary } from '@/components/admin/VisitorSummary';
 import { MarketingSummary } from '@/components/admin/MarketingSummary';
 import { NewDocButton } from '@/components/admin/NewDoc';
 import { Top } from '@/components/admin/Shell';
@@ -40,6 +41,7 @@ export default async function DashboardPage() {
         <section className="stats" aria-label="Today">
           {tiles.map((t) => <Link key={t.label} className="panel stat" href={t.href}><span className="muted small">{t.label}</span><b>{t.value}</b></Link>)}
         </section>
+        <VisitorSummary />
         <MarketingSummary />
         <div className="cols">
           <section className="panel">

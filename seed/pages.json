@@ -1986,8 +1986,8 @@
      "title": "Come and work with us",
      "text": "We are always glad to meet good engineers, designers and editors in Surat. Send your CV and one thing you are proud of making.",
      "cta": {
-      "label": "Email hr@sparkbetatech.com",
-      "href": "mailto:hr@sparkbetatech.com"
+      "label": "See careers",
+      "href": "/careers"
      },
      "wash": false
     }
@@ -2001,6 +2001,127 @@
       "label": "Talk to our team",
       "href": "/contact"
      }
+    }
+   }
+  ]
+ },
+ {
+  "path": "/careers",
+  "name": "Careers",
+  "kind": "company",
+  "seo": {
+   "title": "Careers: Jobs and Internships in Surat | SparkBeta Tech",
+   "description": "Open jobs and internships at SparkBeta Tech in Surat: software, AI, video, marketing and more. See the vacancies and apply online with your CV.",
+   "keyword": "it jobs in surat"
+  },
+  "sections": [
+   {
+    "type": "pageHero",
+    "data": {
+     "title": "Build things people use every day",
+     "lead": "We are 54 people in Surat working on AI, software and video. Students, freshers and experienced people are all welcome to apply.",
+     "primary": {
+      "label": "See open vacancies",
+      "href": "#openings"
+     },
+     "secondary": {
+      "label": "Send your CV",
+      "href": "#apply"
+     },
+     "tone": 1,
+     "scene": "people",
+     "align": "split"
+    }
+   },
+   {
+    "type": "jobList",
+    "data": {
+     "title": "Open vacancies",
+     "lead": "Open one to read about the work and apply.",
+     "anchor": "openings",
+     "empty": "There is no open vacancy right now. Send your CV below and we will write to you when something fits."
+    }
+   },
+   {
+    "type": "iconList",
+    "data": {
+     "title": "Where you could work",
+     "lead": "Six groups in one office, on the same projects.",
+     "wash": true,
+     "items": [
+      {
+       "icon": "bolt",
+       "tone": 0,
+       "title": "AI and data",
+       "text": "Agents, automation and models."
+      },
+      {
+       "icon": "srv",
+       "tone": 1,
+       "title": "Software",
+       "text": "Web, mobile and back-end engineering."
+      },
+      {
+       "icon": "pen",
+       "tone": 2,
+       "title": "Product design",
+       "text": "How each screen looks, reads and works."
+      },
+      {
+       "icon": "play",
+       "tone": 3,
+       "title": "Video and animation",
+       "text": "Editing, motion and 3D, day and night."
+      },
+      {
+       "icon": "team",
+       "tone": 4,
+       "title": "Project management",
+       "text": "One contact for scope, time and quality."
+      },
+      {
+       "icon": "heart",
+       "tone": 5,
+       "title": "Client care",
+       "text": "Maintenance, support and improvements."
+      }
+     ]
+    }
+   },
+   {
+    "type": "steps",
+    "data": {
+     "title": "How applying works",
+     "lead": "",
+     "anchor": "",
+     "pictures": false,
+     "items": [
+      {
+       "title": "Apply",
+       "text": "Fill in the form and add your CV."
+      },
+      {
+       "title": "First call",
+       "text": "HR calls you to talk about you and the job."
+      },
+      {
+       "title": "Meet the team",
+       "text": "You talk with the people you would work with."
+      },
+      {
+       "title": "Answer",
+       "text": "We tell you what we decided."
+      }
+     ]
+    }
+   },
+   {
+    "type": "applyForm",
+    "data": {
+     "title": "Send us your CV",
+     "lead": "No vacancy that fits? Apply anyway. Tell us what you are good at and show us something you made.",
+     "anchor": "apply",
+     "button": "Send application"
     }
    }
   ]
@@ -2124,6 +2245,80 @@
        "a": "Yes. We plan calls around your working day and write everything down."
       }
      ]
+    }
+   }
+  ]
+ },
+ {
+  "path": "/privacy-policy",
+  "name": "Privacy Policy",
+  "kind": "page",
+  "seo": {
+   "title": "Privacy Policy | SparkBeta Tech",
+   "description": "How SparkBeta Tech collects, uses and protects your personal information on this website, how long we keep it, and what you can ask us to do with it.",
+   "keyword": ""
+  },
+  "sections": [
+   {
+    "type": "pageHero",
+    "data": {
+     "title": "Privacy Policy",
+     "lead": "Last updated on 17 December 2026",
+     "primary": {
+      "label": "",
+      "href": ""
+     },
+     "secondary": {
+      "label": "",
+      "href": ""
+     },
+     "tone": 0,
+     "scene": "none",
+     "align": "center"
+    }
+   },
+   {
+    "type": "richText",
+    "data": {
+     "title": "",
+     "html": "<p>This policy explains what personal information SparkBeta Tech (“we”, “us”) collects through sparkbetatech.com, why we collect it, and what you can ask us to do with it. It covers this website only. Work we do for clients is covered by the agreement we sign with each client.</p><h2>Who we are</h2><p>SparkBeta Tech, 609-610, Cyber City, Utran, Surat, Gujarat 394105, India. For any question about your information, write to <a href=\"mailto:hello@sparkbetatech.com\">hello@sparkbetatech.com</a> or call <a href=\"tel:+918155070805\">+91 81550 70805</a>.</p><h2>What we collect</h2><ul><li><p><strong>When you contact us:</strong> your name, email address and message, and your phone number, company and the service you need if you choose to give them. We also note the page you wrote from and the link or campaign that brought you.</p></li><li><p><strong>When you apply for a job:</strong> your name, phone number, email address, city, experience, the link and message you add, and your CV.</p></li><li><p><strong>When you read the website:</strong> the pages opened, the website you came from, your country, and whether you used a phone, tablet or computer. To count people, we turn your network address and browser type into a short code. We do not save the address with this count, and we do not use the code to find out who you are.</p></li><li><p><strong>Technical logs:</strong> our servers and our security provider keep ordinary logs, which include network addresses, for a limited time to keep the website safe and working.</p></li></ul><h2>Why we use it</h2><ul><li><p>To answer you and prepare an offer.</p></li><li><p>To look at your application and speak with you about work at SparkBeta Tech.</p></li><li><p>To see which pages are useful and improve the website.</p></li><li><p>To protect the website from misuse.</p></li><li><p>To meet our duties under the law.</p></li></ul><p>We use your information because you gave it to us for that purpose, because we need it to take the steps you asked for, or because the law allows or requires it. You can withdraw your permission at any time.</p><h2>Cookies</h2><p>Our own visitor count works without cookies. Our security provider may set a cookie that it needs to tell people and robots apart. If we add analytics or advertising tools from other companies, such as Google or Meta, they may use cookies of their own, and we will describe them here. You can block or delete cookies in your browser.</p><h2>Who can see it</h2><p>We do not sell your information. Only the people in our team who need it can open it, and applications are open only to our hiring team and management. We share it only with:</p><ul><li><p>Companies that run our hosting, network security and email, who may use it only to provide that service to us.</p></li><li><p>Authorities, when the law requires it.</p></li><li><p>A new owner, if the business or a part of it is ever transferred. This policy would continue to protect your information.</p></li></ul><p>Some of these companies may keep information on servers outside India. We choose companies that protect it with proper security.</p><h2>How long we keep it</h2><ul><li><p><strong>Enquiries:</strong> for as long as we need them to answer you and keep our business records.</p></li><li><p><strong>Applications and CVs:</strong> for as long as they are useful for a job that may fit you. You can ask us to delete yours at any time.</p></li><li><p><strong>Visitor count:</strong> about 13 months.</p></li></ul><p>Deleted information can stay in our safety copies for a short time before it is overwritten.</p><h2>How we protect it</h2><p>The website uses an encrypted connection. CVs are stored privately and can be opened only by people with a login for hiring. No system is perfectly safe, so if something ever goes wrong with your information, we will act quickly and tell you and the authorities where the law asks us to.</p><h2>What you can ask us</h2><p>You can ask us to show you the information we hold about you, correct it, delete it, or stop using it. You can also name someone to act for you, as the Digital Personal Data Protection Act, 2023 of India provides. Write to <a href=\"mailto:hello@sparkbetatech.com\">hello@sparkbetatech.com</a> from the address you used with us, so that we know it is you. If you live in a country with its own privacy law, such as the GDPR in Europe, you also have the rights it gives you.</p><h2>Complaints</h2><p>If you are not happy with how we handled your information, write to <a href=\"mailto:hello@sparkbetatech.com\">hello@sparkbetatech.com</a> with the word “Privacy” in the subject, and a person from our management will look into it. You can also contact the data protection authority that is responsible for you.</p><h2>Young people</h2><p>This website is meant for people who are 18 or older. If you are younger and want to apply for an internship, please ask a parent or guardian to contact us first.</p><h2>Other websites</h2><p>Some links lead to websites we do not run. Their own privacy policies apply there.</p><h2>Changes</h2><p>We will update this page when something changes. The date at the top shows when we last did.</p>"
+    }
+   }
+  ]
+ },
+ {
+  "path": "/terms",
+  "name": "Terms and Conditions",
+  "kind": "page",
+  "seo": {
+   "title": "Terms and Conditions | SparkBeta Tech",
+   "description": "The terms for using the SparkBeta Tech website: what it is for, what belongs to whom, how project work is agreed, and which law applies.",
+   "keyword": ""
+  },
+  "sections": [
+   {
+    "type": "pageHero",
+    "data": {
+     "title": "Terms and Conditions",
+     "lead": "Last updated on 17 December 2026",
+     "primary": {
+      "label": "",
+      "href": ""
+     },
+     "secondary": {
+      "label": "",
+      "href": ""
+     },
+     "tone": 0,
+     "scene": "none",
+     "align": "center"
+    }
+   },
+   {
+    "type": "richText",
+    "data": {
+     "title": "",
+     "html": "<p>These terms apply when you use sparkbetatech.com. By using the website you agree to them. If you do not agree, please do not use it.</p><h2>Who we are</h2><p>This website is run by SparkBeta Tech, 609-610, Cyber City, Utran, Surat, Gujarat 394105, India. You can reach us at <a href=\"mailto:hello@sparkbetatech.com\">hello@sparkbetatech.com</a>.</p><h2>What this website is for</h2><p>The website tells you about our services and our work, and lets you contact us or apply for a job. We try to keep everything correct and up to date, but the information is general. It is not an offer, a quotation or professional advice for your own case.</p><h2>Project work</h2><p>Sending us a message does not create a contract. Every project starts with a written agreement, proposal or order that says what we will deliver, what it costs, when it is paid, who owns the result and how long support lasts. If that document says something different from this page, that document counts.</p><h2>Results as a Service</h2><p>What we measure, how we measure it and what is paid are agreed in writing before the work starts. The examples and charts on this website only show how it works. They are not a promise of a result.</p><h2>What belongs to us</h2><p>The texts, design, graphics, animations, logo and code of this website belong to SparkBeta Tech or to the people who let us use them. You may read, share and link to our pages. Please ask us in writing before you copy, change or sell any part of them.</p><p>Names and logos of other companies and technologies belong to their owners. We show them only to say what we work with or what we have built.</p><h2>Using the website fairly</h2><p>Please do not:</p><ul><li><p>break the law or the rights of others with it;</p></li><li><p>try to get into parts that are not open to you, or disturb how it works;</p></li><li><p>send harmful files, spam or false information through our forms;</p></li><li><p>copy large parts of it with automatic tools without our permission.</p></li></ul><h2>What you send us</h2><p>Please send only what is correct and what you are allowed to share. For a job application, this means your own details and your own work. What you send stays yours. You allow us to use it to answer you, as our <a href=\"/privacy-policy\">Privacy Policy</a> explains. Please do not send confidential material through the forms. We are glad to sign a confidentiality agreement first.</p><h2>Job applications</h2><p>An application is not an offer of work. We never ask for money for an interview, training or a job. If someone does so in our name, please tell us at once at <a href=\"mailto:hr@sparkbetatech.com\">hr@sparkbetatech.com</a>.</p><h2>Links to other websites</h2><p>We link to projects we built and to other websites. We do not run all of them and are not responsible for what they show or do.</p><h2>Our responsibility</h2><p>We work to keep the website available and safe, but we provide it as it is and cannot promise that it will always work without errors or breaks. As far as the law allows, we are not responsible for a loss that comes from using the website or relying on its general information. Nothing in these terms limits a responsibility that the law does not allow us to limit. Our responsibility for project work is set out in the project agreement.</p><h2>Law and courts</h2><p>These terms follow the laws of India. The courts in Surat, Gujarat decide any dispute about this website, unless a law that protects you says otherwise. Please write to us first. Most things can be solved with a message.</p><h2>Changes</h2><p>We may change these terms when the website, our services or the law changes. The date at the top shows the last change.</p>"
     }
    }
   ]
