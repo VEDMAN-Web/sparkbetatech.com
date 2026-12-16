@@ -1,7 +1,7 @@
 'use client';
 import { useSyncExternalStore } from 'react';
 
-const query = '(min-width: 1181px)';
+const query = '(min-width: 945px)';
 const watch = (change: () => void) => {
   const m = matchMedia(query);
   m.addEventListener('change', change);

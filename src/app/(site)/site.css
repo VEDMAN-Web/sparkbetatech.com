@@ -8288,9 +8288,16 @@ html {
 .wash + .sec:not(.s-sm) {
   padding-top: 20px;
 }
-/* Desktop size: the page is drawn the way it looks at 80% browser zoom (asked for on 17 Dec 2026). Phones and tablets keep the full size. */
+/* Size of everything (asked for on 17 Dec 2026): computers as at 80% browser zoom, phones and tablets at 90%. */
 :root {
-  --vw: 1vw;
+  --vw: 1.112vw;
+}
+.p {
+  zoom: 0.9;
+}
+/* below 16 px an iPhone zooms in when a box is tapped: 17.8 x 0.9 = 16 */
+.in {
+  font-size: 17.8px;
 }
 @media (min-width: 981px) {
   :root {
@@ -8301,5 +8308,8 @@ html {
   }
   .p {
     zoom: 0.8;
+  }
+  .in {
+    font-size: 17px;
   }
 }

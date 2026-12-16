@@ -28,8 +28,9 @@ export function Help({ text }: { text?: string }) {
     e.stopPropagation();
     if (at) return setAt(null);
     const r = button.current!.getBoundingClientRect();
-    const left = Math.max(12, Math.min(r.left - 12, window.innerWidth - 312));
-    setAt(r.bottom > window.innerHeight - 140 ? { left, bottom: window.innerHeight - r.top + 10 } : { left, top: r.bottom + 10 });
+    const zoom = button.current!.offsetWidth ? r.width / button.current!.offsetWidth : 1; // the panel is drawn at 80% on desktop
+    const left = Math.max(12, Math.min(r.left / zoom - 12, window.innerWidth / zoom - 312));
+    setAt(r.bottom > window.innerHeight - 140 ? { left, bottom: (window.innerHeight - r.top) / zoom + 10 } : { left, top: r.bottom / zoom + 10 });
   };
   return (
     <>
