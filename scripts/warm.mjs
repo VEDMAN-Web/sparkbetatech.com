@@ -16,4 +16,5 @@ const list = [...pictures];
 let bad = 0;
 await Promise.all([0, 1].map(async () => { for (let p; (p = list.pop()); ) if ((await get(p)).status !== 200) bad++; }));
 await Promise.all(paths.map((p) => get(`/og${p === '/' ? '/home' : p}`)));
-console.log(`${paths.length} pages and ${pictures.size} picture sizes ready${bad ? `, ${bad} pictures failed` : ''}`);
+console.log(`${paths.length} pages and ${pictures.size} picture sizes ready`);
+if (bad) { console.error(`${bad} pictures failed`); process.exit(1); }

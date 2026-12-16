@@ -11,6 +11,8 @@ exec 9>/run/sbt-deploy.lock; flock -n 9 || exit 0
 cd $BASE/repo && git fetch -q origin main || exit 1
 NEW=$(git rev-parse origin/main)
 [ "$NEW" = "$(cat $BASE/tried 2>/dev/null)" ] && exit 0
+# A newer copy of this script takes over before anything else happens.
+git show origin/main:deploy/deploy.sh > $BASE/deploy.sh.new && ! cmp -s $BASE/deploy.sh.new $BASE/deploy.sh && bash -n $BASE/deploy.sh.new && { chmod 755 $BASE/deploy.sh.new; mv $BASE/deploy.sh.new $BASE/deploy.sh; flock -u 9; exec $BASE/deploy.sh; }
 echo "$NEW" > $BASE/tried
 LOG=$DATA/status/log.txt
 say() { printf '%s %s\n' "$(TZ=Asia/Kolkata date '+%d %b %H:%M:%S')" "$*" | tee -a $LOG; echo "$NEW $*" > $DATA/status/now.txt; }
@@ -27,7 +29,7 @@ HASH=$(sha256sum package-lock.json | cut -c1-16); NM=$DATA/modules/$HASH
 if [ ! -d $NM/node_modules ]; then say "installing packages"; as mkdir -p $NM; as cp package.json package-lock.json $NM/; (cd $NM && as npm ci --no-audit --no-fund >> $LOG 2>&1) || { rm -rf $NM; fail "packages"; }; fi
 as cp -al $NM/node_modules node_modules
 say "building"; as env NEXT_TELEMETRY_DISABLED=1 npx next build >> $LOG 2>&1 || fail "build"
-as cp -r public .next/standalone/public; as cp -r .next/static .next/standalone/.next/static
+as rm -rf .next/standalone/public .next/standalone/.next/static; as cp -r public .next/standalone/public; as cp -r .next/static .next/standalone/.next/static
 as ln -sf $ENVF .next/standalone/.env
 say "content check"; as node scripts/seed.mjs >> $LOG 2>&1 || fail "seed"
 
@@ -47,7 +49,5 @@ systemctl disable -q --now sbt-site@$OLD 2>/dev/null
 say "LIVE ${NEW:0:8}"
 ls -dt $BASE/releases/* | tail -n +4 | xargs -r rm -rf
 ls -dt $DATA/modules/* | tail -n +3 | xargs -r rm -rf
-# These files may change with a version as well.
-install -m 755 deploy/deploy.sh $BASE/deploy.sh.new && mv $BASE/deploy.sh.new $BASE/deploy.sh
 [ -x deploy/once.sh ] && { H=$(sha256sum deploy/once.sh | cut -c1-16); [ "$H" = "$(cat $BASE/once 2>/dev/null)" ] || { echo "$H" > $BASE/once; say "one-time step"; bash deploy/once.sh >> $LOG 2>&1 && say "LIVE ${NEW:0:8}, one-time step done" || say "LIVE ${NEW:0:8}, one-time step FAILED"; }; }
 exit 0
