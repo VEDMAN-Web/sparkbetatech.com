@@ -8,7 +8,7 @@ import { moved, Sortable } from './Sortable';
 /** A few words that tell one section from another. */
 function summary(s: Section) {
   const d = s.data;
-  const text = d.title || d.strong || d.lead || '';
+  const text = [d.title, d.strong, d.lead].find((t) => t && t !== SECTIONS[s.type].label);
   const list = SECTIONS[s.type].fields.find((f) => (f.kind === 'list' || f.kind === 'lines') && d[f.key]?.length);
   const count = list && `${list.label}: ${d[list.key].length}`;
   return [text, count].filter(Boolean).join(' · ') || SECTIONS[s.type].help;

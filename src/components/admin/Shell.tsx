@@ -31,7 +31,10 @@ export function Shell({ user, newLeads, siteUrl, startMini, children }: Props) {
   const path = usePathname();
   const [mini, setMini] = useState(startMini);
   const [open, setOpen] = useState(false);
-  useEffect(() => setOpen(false), [path]);
+  useEffect(() => {
+    setOpen(false);
+    document.querySelector('.tabs [aria-current]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
+  }, [path]);
   useEffect(() => {
     if (!open) return;
     const close = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };

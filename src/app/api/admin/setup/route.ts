@@ -12,6 +12,6 @@ export const POST = openRoute(async ({ req }) => {
   const secret = process.env.SETUP_TOKEN || '';
   const none = (await (await adminDb()).collection('users').countDocuments()) === 0;
   if (!none || !secret || !sameText(str(body.token, 500), secret)) throw new ApiError(403, 'This setup link is not valid any more.');
-  const user = await createUser(body, 'owner');
+  const user = await createUser(body, 'owner', new Date());
   await startSession(user._id);
 });

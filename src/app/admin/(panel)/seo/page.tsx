@@ -34,7 +34,7 @@ export default async function SeoPage() {
             {rows.map((r) => (
               <tr key={r.id}>
                 <td className="full">
-                  <Link className="main" href={`/admin/${r.kind === 'pages' ? 'pages' : 'blog'}/${r.id}`}>{r.name}</Link>
+                  <Link className="name-link" href={`/admin/${r.kind === 'pages' ? 'pages' : 'blog'}/${r.id}`}>{r.name}</Link>
                   <div className="muted small">{r.path}</div>
                 </td>
                 <td className="off-phone"><Length value={r.title} rule={TITLE} /></td>

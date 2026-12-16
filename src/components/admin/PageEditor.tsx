@@ -87,7 +87,7 @@ export function PageEditor({ start, siteUrl }: { start: DocStart<Content>; siteU
 
             {view === 'sections' && open && (
               <section className="panel">
-                <div className="panel-head" style={{ paddingLeft: 10 }}>
+                <div className="panel-head" style={{ paddingLeft: 12 }}>
                   <button type="button" className="icon-btn" aria-label="Back to all sections" title="Back to all sections" onClick={() => setOpenId(null)}><Icon name="back" /></button>
                   <h2>{SECTIONS[open.type].label} <Help text={SECTIONS[open.type].help} /></h2>
                 </div>

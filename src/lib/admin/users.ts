@@ -21,8 +21,8 @@ const validRole = (v: unknown): Role => {
   return v;
 };
 
-export async function createUser(body: Record<string, any>, role: Role) {
-  const user = { _id: new ObjectId(), name: validName(body.name), email: validEmail(body.email), role, password: await hashPassword(validPassword(body.password)), createdAt: new Date() };
+export async function createUser(body: Record<string, any>, role: Role, lastLogin?: Date) {
+  const user = { _id: new ObjectId(), name: validName(body.name), email: validEmail(body.email), role, password: await hashPassword(validPassword(body.password)), createdAt: new Date(), ...(lastLogin && { lastLogin }) };
   await (await table()).insertOne(user).catch((e: { code?: number }) => {
     throw e.code === 11000 ? new ApiError(400, 'Someone with this email is already on the team.') : e;
   });

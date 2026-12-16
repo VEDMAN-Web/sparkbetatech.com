@@ -21,7 +21,7 @@ export function RichText({ value, onChange }: { value: string; onChange: (html: 
   save.current = onChange;
 
   const editor = useEditor({
-    immediatelyRender: false,
+    immediatelyRender: true, // loaded only in the browser, see Fields.tsx
     extensions: [
       StarterKit.configure({ heading: { levels: [2, 3] }, code: false, codeBlock: false, strike: false, underline: false, link: { openOnClick: false, HTMLAttributes: { target: null, rel: null } } }),
       Picture
@@ -32,18 +32,17 @@ export function RichText({ value, onChange }: { value: string; onChange: (html: 
   });
   // Another version was loaded from outside, for example from the history.
   useEffect(() => {
-    if (editor && value !== last.current) { last.current = value; editor.commands.setContent(value, { emitUpdate: false }); }
+    if (value !== last.current) { last.current = value; editor.commands.setContent(value, { emitUpdate: false }); }
   }, [editor, value]);
 
   const on = useEditorState({
     editor,
-    selector: ({ editor: e }) => e && {
+    selector: ({ editor: e }) => ({
       h2: e.isActive('heading', { level: 2 }), h3: e.isActive('heading', { level: 3 }), bold: e.isActive('bold'), italic: e.isActive('italic'), link: e.isActive('link'),
       bullets: e.isActive('bulletList'), numbers: e.isActive('orderedList'), quote: e.isActive('blockquote'), undo: e.can().undo(), redo: e.can().redo(),
       image: e.isActive('image') ? { alt: String(e.getAttributes('image').alt ?? '') } : null
-    }
+    })
   });
-  if (!editor || !on) return <div className="rich" style={{ minHeight: 280 }} />;
 
   const run = () => editor.chain().focus();
   const openLink = () => { setHref(editor.getAttributes('link').href ?? ''); setPanel(panel === 'link' ? null : 'link'); };

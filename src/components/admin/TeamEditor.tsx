@@ -37,7 +37,7 @@ export function TeamEditor({ users, me, children }: { users: Member[]; me: strin
                 <tr key={u._id}>
                   <td><b>{u.name}</b>{u._id === me && <span className="muted"> (you)</span>}<div className="muted small cut">{u.email}</div></td>
                   <td><span className={u.disabled ? 'pill bad' : u.role === 'owner' ? 'pill brand' : 'pill'}>{u.disabled ? 'Switched off' : u.role === 'owner' ? 'Owner' : 'Editor'}</span></td>
-                  <td className="muted small">{u.lastLogin ? formatTime(u.lastLogin) : 'Not yet'}</td>
+                  <td className="muted small"><span className="only-small">Last login: </span>{u.lastLogin ? formatTime(u.lastLogin) : 'Not yet'}</td>
                   <td className="right">{u._id !== me && (
                     <div className="row" style={{ justifyContent: 'flex-end' }}><More>
                       <button type="button" onClick={() => setOpen(u)}><Icon name="lock" size={18} />Set a new password</button>

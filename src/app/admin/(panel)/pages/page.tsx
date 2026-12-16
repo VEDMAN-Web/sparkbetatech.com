@@ -34,7 +34,7 @@ export default async function PagesPage({ searchParams }: { searchParams: Promis
               <tbody>
                 {pages.map((p) => (
                   <tr key={String(p._id)}>
-                    <td><Link className="main" href={`/admin/pages/${p._id}`}>{p.name}</Link></td>
+                    <td><Link className="name-link" href={`/admin/pages/${p._id}`}>{p.name}</Link></td>
                     <td className="muted cut full">{p.path}</td>
                     <td className="off-phone">{groupName(p.kind)}</td>
                     <td><span className="row wrap" style={{ gap: 6 }}><StatusPill status={p.status} />{drafts.includes(`pages:${p._id}`) && <span className="pill warn">Changes waiting</span>}</span></td>

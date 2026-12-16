@@ -40,7 +40,7 @@ export default async function EnquiriesPage({ searchParams }: { searchParams: Pr
               <tbody>
                 {items.map((l) => (
                   <tr key={String(l._id)}>
-                    <td><Link className="main" href={`/admin/enquiries/${l._id}`}>{l.name}</Link><div className="muted small cut">{l.company || l.email}</div></td>
+                    <td><Link className="name-link" href={`/admin/enquiries/${l._id}`}>{l.name}</Link><div className="muted small cut">{l.company || l.email}</div></td>
                     <td className="off-phone">{l.need || 'Not said'}</td>
                     <td className="off-phone muted">{l.page}</td>
                     <td><LeadPill status={l.status} /></td>

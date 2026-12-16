@@ -40,7 +40,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
               <tbody>
                 {posts.map((p) => (
                   <tr key={String(p._id)}>
-                    <td className="full"><Link className="main" href={`/admin/blog/${p._id}`}>{p.title}</Link></td>
+                    <td className="full"><Link className="name-link" href={`/admin/blog/${p._id}`}>{p.title}</Link></td>
                     <td className="off-phone">{p.category}</td>
                     <td><span className="row wrap" style={{ gap: 6 }}><StatusPill status={p.live} />{drafts.includes(`posts:${p._id}`) && <span className="pill warn">Changes waiting</span>}</span></td>
                     <td className="muted small">{p.publishedAt ? formatTime(p.publishedAt) : 'No date yet'}</td>

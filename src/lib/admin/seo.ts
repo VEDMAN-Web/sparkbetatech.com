@@ -50,6 +50,8 @@ export async function seoOverview(): Promise<SeoRow[]> {
   const live = docs.filter((x) => x.status === 'published');
   const linked = linksIn([settings?.nav, settings?.navButton, settings?.footer, services.map((s) => s.path)]);
   for (const x of live) for (const href of linksIn(x.body)) if (href !== x.path) linked.add(href);
+  // The small path above each page heading links to the pages above it.
+  for (const x of live) for (let up = x.path; up.lastIndexOf('/') > 0;) linked.add((up = up.slice(0, up.lastIndexOf('/'))));
   const blogListed = live.some((x) => x.kind === 'pages' && x.body.some((s: any) => s.type === 'blogList'));
 
   const count = (key: 'title' | 'description') => {
