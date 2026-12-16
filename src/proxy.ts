@@ -71,7 +71,11 @@ export async function proxy(req: NextRequest) {
 /** The address the visitor typed. Behind nginx the request itself says http and localhost. */
 const base = (req: NextRequest) => `${req.headers.get('x-forwarded-proto') ?? req.nextUrl.protocol.replace(':', '')}://${req.headers.get('host')}`;
 function to(path: string, req: NextRequest, noindex = false) {
-  const res = NextResponse.rewrite(new URL(path, req.url));
+  const url = req.nextUrl.clone(); // keeps the inside address, also when nginx says the visitor uses https
+  url.pathname = path;
+  url.search = '';
+  url.protocol = 'http:';
+  const res = NextResponse.rewrite(url);
   if (noindex) res.headers.set('X-Robots-Tag', 'noindex');
   return res;
 }
