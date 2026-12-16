@@ -1,0 +1,434 @@
+[
+ {
+  "from": "/ai-ml",
+  "to": "/services/ai-agents",
+  "code": 301,
+  "note": "Old website"
+ },
+ {
+  "from": "/flutters",
+  "to": "/services/mobile-app-development",
+  "code": 301,
+  "note": "Old website"
+ },
+ {
+  "from": "/web-development",
+  "to": "/services/web-development",
+  "code": 301,
+  "note": "Old website"
+ },
+ {
+  "from": "/ui-ux-design",
+  "to": "/services/web-development",
+  "code": 301,
+  "note": "Old website"
+ },
+ {
+  "from": "/video-editing",
+  "to": "/services/video-animation",
+  "code": 301,
+  "note": "Old website"
+ },
+ {
+  "from": "/2d-3d-animation",
+  "to": "/services/video-animation",
+  "code": 301,
+  "note": "Old website"
+ },
+ {
+  "from": "/digital-marketing-2",
+  "to": "/services",
+  "code": 301,
+  "note": "Old website"
+ },
+ {
+  "from": "/digital-forensics",
+  "to": "/services",
+  "code": 301,
+  "note": "Old website"
+ },
+ {
+  "from": "/home",
+  "to": "/",
+  "code": 301,
+  "note": "Old website"
+ },
+ {
+  "from": "/wp-sitemap.xml",
+  "to": "/sitemap.xml",
+  "code": 301,
+  "note": "Old website"
+ },
+ {
+  "from": "/author/sparkbetatechgmail-com",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/category/design",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/category/html",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/category/marketing",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/category/sass-landing",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/category/story",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/category/ui-ux",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/category/uncategorized",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/category/wordpress",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/creativo-jovenes-a-designers-ui-ux-complete-checklist-2",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/creativo-jovenes-a-designers-ui-ux-complete-checklist",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/creativo-para-jovenes-a-designers-ui-ux-complete-checklist-2-2",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/creativo-para-jovenes-a-designers-ui-ux-complete-checklist-2",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/definitive-guide-to-make-a-daily-more-productive-working-flow-2-2",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/definitive-guide-to-make-a-daily-more-productive-working-flow-2",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/definitive-guide-to-make-a-daily-more-productive-working-flow-3",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/definitive-guide-to-make-a-daily-more-productive-working-flow",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/downloads/baby-store",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/downloads/brand-store",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/downloads/category/plugins",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/downloads/category/themes",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/downloads/coffee-shop",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/downloads/gutenberg-blocks",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/downloads/lotus-spa",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/downloads/love-nature",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/downloads/outdoor-adventure",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/downloads/pet-lover",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/downloads/starter-templates-3-0",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/downloads/steak-house",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/downloads/ultimate-elementor",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/downloads/yoga-studio",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/elementor-hf/footer",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/elementor-hf/header",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/hello-world",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/how-to-build-group-chat-app-with-vanilla-js-and-node-js-2",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/how-to-build-group-chat-app-with-vanilla-js-and-node-js",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/organic-food-isnt-much-better-for-your-future-health-2",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/organic-food-isnt-much-better-for-your-future-health",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/outdoor-work-a-designers-checklist-for-every-ux-project-2",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/outdoor-work-a-designers-checklist-for-every-ux-project",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/tag/design",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/tag/health",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/tag/html",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/tag/javascript",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/tag/marketing",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/tag/productive",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/tag/relationship",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/tag/story",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/tag/ui-ux",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/tag/wp",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/the-high-quality-architecture-solutions-from-a-silicon-valley-2",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/the-high-quality-architecture-solutions-from-a-silicon-valley",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/the-highly-contemporary-ui-ux-design-from-a-silicon-valley-2",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/the-highly-contemporary-ui-ux-design-from-a-silicon-valley",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/the-start-up-ultimate-guide-to-make-your-wordpress-journal-2-2",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/the-start-up-ultimate-guide-to-make-your-wordpress-journal-2",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/the-start-up-ultimate-guide-to-make-your-wordpress-journal-3",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/the-start-up-ultimate-guide-to-make-your-wordpress-journal",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/ways-of-lying-to-yourself-about-your-new-relationship-2-2",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/ways-of-lying-to-yourself-about-your-new-relationship-2",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/ways-of-lying-to-yourself-about-your-new-relationship-3",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ },
+ {
+  "from": "/ways-of-lying-to-yourself-about-your-new-relationship",
+  "to": "",
+  "code": 410,
+  "note": "Demo content from the old website"
+ }
+]

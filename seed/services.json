@@ -1,0 +1,56 @@
+[
+ {
+  "slug": "ai-agents",
+  "name": "AI agents",
+  "text": "They answer customers, check your systems and finish the task.",
+  "path": "/services/ai-agents",
+  "tone": 0,
+  "icon": "chat",
+  "scene": "agent"
+ },
+ {
+  "slug": "ai-automation",
+  "name": "AI automation",
+  "text": "Invoices, reports and data entry, handled in the background.",
+  "path": "/services/ai-automation",
+  "tone": 1,
+  "icon": "bolt",
+  "scene": "auto"
+ },
+ {
+  "slug": "mobile-app-development",
+  "name": "Mobile apps",
+  "text": "iPhone and Android, from first version to both app stores.",
+  "path": "/services/mobile-app-development",
+  "tone": 2,
+  "icon": "phone",
+  "scene": "app"
+ },
+ {
+  "slug": "web-development",
+  "name": "Websites and stores",
+  "text": "Company sites, online stores and web platforms your team can update.",
+  "path": "/services/web-development",
+  "tone": 3,
+  "icon": "web",
+  "scene": "web"
+ },
+ {
+  "slug": "results-as-a-service",
+  "name": "Results as a Service",
+  "text": "We agree on one number, then build and run whatever reaches it.",
+  "path": "/services/results-as-a-service",
+  "tone": 4,
+  "icon": "target",
+  "scene": "res"
+ },
+ {
+  "slug": "video-animation",
+  "name": "Video and animation",
+  "text": "Ads, product demos, explainers and 3D films for every screen.",
+  "path": "/services/video-animation",
+  "tone": 5,
+  "icon": "play",
+  "scene": "vid"
+ }
+]

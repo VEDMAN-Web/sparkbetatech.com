@@ -1,0 +1,128 @@
+[
+ {
+  "slug": "first-ai-agent",
+  "title": "Where to use your first AI agent",
+  "excerpt": "Start with work that repeats all day and has a clear right answer.",
+  "category": "AI agents",
+  "tone": 0,
+  "icon": "chat",
+  "takeaways": [
+   "Pick work that repeats and has a clear right answer.",
+   "Count the volume before you automate.",
+   "Set limits first, then give access."
+  ],
+  "html": "<p>The first AI agent in a company usually decides whether there will be a second. If it saves time in the first month, people ask for more. If it gives two wrong answers to a customer, the project ends quietly.</p><p>So the choice of job matters more than the choice of technology. Here is how we help clients choose.</p><h2>Look for work that repeats</h2><p>Ask each team to write down what they did yesterday more than five times. The list is often the same everywhere: where is my order, can I change my booking, please resend the invoice, what is the price for this size.</p><p>These are good candidates. The question arrives all day, the answer sits in a system you already have, and nobody enjoys typing it again.</p><h2>Check that there is a right answer</h2><p>An agent does well when a reasonable person could check its work in a few seconds. “Your order arrives on Thursday” is either true or false. “Should we give this client a discount?” depends on history, mood and margin, so keep it with a person.</p><h2>Count the volume</h2><p>Multiply how often the task happens by how long it takes. Forty questions a day at four minutes each is more than two and a half hours. That is worth automating. Two questions a week is better solved with a clearer page on your website.</p><h2>Give it limits before you give it access</h2><p>Decide three things in writing: what it may do alone, what it may prepare for approval, and when it must stop and call a person. These limits make the agent easier to trust, for your team and for your customers.</p><h2>Start beside a person</h2><p>For the first weeks, let the agent draft and let your team send. You will see where it is strong and where your documents are out of date. When the team stops correcting it, let it reply by itself. Then look at your list again and choose the second job.</p>",
+  "author": "sparkbeta-team",
+  "service": "/services/ai-agents",
+  "seo": {
+   "title": "Where to Use Your First AI Agent | SparkBeta Tech",
+   "description": "Choosing the first job for an AI agent matters more than the technology. Four checks to pick work that repeats, has a right answer and is worth it.",
+   "keyword": "first AI agent for business"
+  }
+ },
+ {
+  "slug": "jobs-to-automate",
+  "title": "Seven jobs to automate before you hire",
+  "excerpt": "A short checklist for owners of growing companies.",
+  "category": "AI automation",
+  "tone": 1,
+  "icon": "bolt",
+  "takeaways": [
+   "Hire for judgement, automate the copying.",
+   "Start where work waits in somebody’s inbox.",
+   "One process at a time."
+  ],
+  "html": "<p>When a company grows, the first feeling is always the same: we need another person. Sometimes you do. Often the new person would spend half the day copying things from one place to another.</p><p>Before you post the job, look at these seven.</p><h2>The seven</h2><ol><li><p>Typing invoices into your accounting software.</p></li><li><p>Moving orders from email or WhatsApp into a spreadsheet.</p></li><li><p>Building the weekly report by hand.</p></li><li><p>Chasing unpaid invoices.</p></li><li><p>Renaming and filing documents.</p></li><li><p>Answering the same ten customer questions.</p></li><li><p>Sending reminders for renewals, visits and deadlines.</p></li></ol><h2>How to pick the first one</h2><p>Find the job where work waits. If invoices sit for three days because one person enters them, everything behind them is late too. Fixing that queue helps more people than fixing a small annoyance.</p><h2>What to leave alone</h2><p>Keep anything that needs tact, negotiation or taste. A late payment from a loyal client deserves a phone call, and software should only tell you that the call is due.</p><h2>Then hire</h2><p>Once the copying is gone, you will see what the new role should really be. It is usually more interesting than the one you were about to advertise, and easier to fill.</p>",
+  "author": "sparkbeta-team",
+  "service": "/services/ai-automation",
+  "seo": {
+   "title": "Seven Jobs to Automate Before You Hire | SparkBeta Tech",
+   "description": "Before you post the next job, look at these seven tasks. Most can be automated, and the new role becomes a better one. A checklist for owners.",
+   "keyword": "tasks to automate in a small business"
+  }
+ },
+ {
+  "slug": "paying-for-results",
+  "title": "Paying for results: how it works",
+  "excerpt": "How to choose a number, set a starting point and share the risk.",
+  "category": "Results as a Service",
+  "tone": 4,
+  "icon": "up",
+  "takeaways": [
+   "Choose a number both sides can count.",
+   "Measure the starting point first.",
+   "Write down what each side must provide."
+  ],
+  "html": "<p>Most technology is bought by the hour or by the licence. You pay, and whether it helps is your problem. Paying for results turns that around: the supplier earns by moving a number you care about.</p><h2>Choose a number you can count</h2><p>You cannot count “better service”. You can count enquiries answered within five minutes. A good number is easy to read from your own systems, hard to argue with, and worth money to you when it moves.</p><h2>Measure where you are</h2><p>Record the number for a normal period before any work begins. Without a starting point, nobody can say later how much changed or why.</p><h2>Agree on the rules</h2><p>Write down where the number comes from, how often it is checked and what is excluded. Public holidays, a strike or a new price list can all bend a result, so decide early how you will treat them.</p><h2>Share the responsibility</h2><p>The supplier needs something from you too: access, quick answers and a person who can decide. If approvals wait for two weeks on your side, the number will not move, and the agreement should say what happens then.</p><h2>Where it does not fit</h2><p>A brand-new idea, a one-off design or a process that happens twice a year has nothing steady to measure. Run those as normal projects.</p>",
+  "author": "sparkbeta-team",
+  "service": "/services/results-as-a-service",
+  "seo": {
+   "title": "Outcome-Based Pricing for Software, Explained | SparkBeta Tech",
+   "description": "How paying for results works in practice: choose a number both sides can count, measure the start, agree on the rules and share the responsibility.",
+   "keyword": "outcome-based pricing software development"
+  }
+ },
+ {
+  "slug": "native-or-shared",
+  "title": "Native or shared code for your app?",
+  "excerpt": "The trade-offs in plain words, with three quick tests.",
+  "category": "Mobile apps",
+  "tone": 2,
+  "icon": "phone",
+  "takeaways": [
+   "Shared code suits most business apps.",
+   "Native wins for heavy graphics and hardware.",
+   "Think about who will look after it."
+  ],
+  "html": "<p>An iPhone app and an Android app can be written twice, once for each phone, or written once and shipped to both. People argue about this a lot. For most companies, three questions settle it.</p><h2>Test one: what does the app do all day?</h2><p>If it shows lists, forms, bookings, messages and payments, shared code will feel right at home. If it edits video, runs games or talks to unusual hardware, native code gives you more control.</p><h2>Test two: who will look after it?</h2><p>Every app needs care after launch. Shared code means one set of fixes. Native means two, and two sets of skills on your team or ours.</p><h2>Test three: how different should the two apps be?</h2><p>If both phones should offer the same thing, share. If the iPhone app will use features that Android does not have, the shared part shrinks and the benefit goes with it.</p><h2>You can change your mind</h2><p>Screens can be mixed. Many good apps share most of their code and write one or two demanding screens natively. Starting shared does not lock you in.</p>",
+  "author": "sparkbeta-team",
+  "service": "/services/mobile-app-development",
+  "seo": {
+   "title": "Native or Cross-Platform App? Three Quick Tests | SparkBeta Tech",
+   "description": "Should your app use native or shared code? Three plain questions settle it for most companies: what it does, who maintains it and how it differs.",
+   "keyword": "native vs cross-platform app"
+  }
+ },
+ {
+  "slug": "website-after-hours",
+  "title": "What your website should do after hours",
+  "excerpt": "Answer, book and sell while the office is closed.",
+  "category": "Websites",
+  "tone": 3,
+  "icon": "web",
+  "takeaways": [
+   "Answer the common questions on the page.",
+   "Let people book without calling.",
+   "Promise a reply and keep it."
+  ],
+  "html": "<p>Look at when people visit your website. For many companies a large share arrives in the evening, when nobody is at the desk. What can they do then?</p><h2>Answer</h2><p>Put the ten questions your team hears most on the site, in the customer’s words. An assistant can go further and answer from your documents, as long as it says so when it does not know.</p><h2>Book</h2><p>A calendar that shows real free slots does more than a form that promises a call. The visitor leaves with a time, and your team arrives to a full diary.</p><h2>Sell</h2><p>If you sell products, check the whole purchase on a phone, at night, on a slow connection. That is how many of your customers will do it.</p><h2>Hand over well</h2><p>In the morning, every conversation, booking and order should be in one place, with the details already filled in. If your team has to copy them from email, the night shift has only moved the work.</p>",
+  "author": "sparkbeta-team",
+  "service": "/services/web-development",
+  "seo": {
+   "title": "What Your Website Should Do After Hours | SparkBeta Tech",
+   "description": "Many visitors arrive when the office is closed. How a website can answer, book and sell at night, and hand everything over in the morning.",
+   "keyword": "website that works after hours"
+  }
+ },
+ {
+  "slug": "how-ai-ads-are-made",
+  "title": "How AI video ads are made",
+  "excerpt": "From product photo to finished ad, step by step.",
+  "category": "Video and animation",
+  "tone": 5,
+  "icon": "play",
+  "takeaways": [
+   "A good photo and a clear promise are enough to start.",
+   "Make several openings and test them.",
+   "A person still checks every frame."
+  ],
+  "html": "<p>You can now make a convincing video ad without a camera, a studio or an actor. You still need a clear idea and a careful editor. This is how the work goes.</p><h2>Start with one promise</h2><p>An ad has a few seconds to say one thing. We write that sentence first. If it takes two sentences, it is two ads.</p><h2>Build the scenes</h2><p>From a product photo, we create scenes around it: a kitchen, a gym, a hand picking it up. Each scene is made several times, and most versions are thrown away.</p><h2>Add a voice</h2><p>The voice can be a presenter on screen or narration over the product. We match the accent and pace to the people who will watch.</p><h2>Edit like any other film</h2><p>Cutting, captions, sound and colour are still done by an editor. This is where an ad starts to feel real, and where hands with six fingers get caught.</p><h2>Make the first seconds again</h2><p>The opening decides whether anyone watches. We make several openings for the same ad, so you can run them side by side and keep the winner.</p>",
+  "author": "sparkbeta-team",
+  "service": "/services/video-animation",
+  "seo": {
+   "title": "How AI Video Ads Are Made, Step by Step | SparkBeta Tech",
+   "description": "From a product photo to a finished ad: the promise, the scenes, the voice, the edit and the test. What AI does well and where an editor still decides.",
+   "keyword": "how AI video ads are made"
+  }
+ }
+]

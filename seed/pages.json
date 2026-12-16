@@ -1,0 +1,2131 @@
+[
+ {
+  "path": "/",
+  "name": "Home",
+  "kind": "home",
+  "seo": {
+   "title": "AI Agents, Automation, Apps and Websites | SparkBeta Tech",
+   "description": "SparkBeta Tech is a software company in Surat, India. We build AI agents, automation, mobile apps and websites, then keep them running for you.",
+   "keyword": "AI and software company in Surat"
+  },
+  "sections": [
+   {
+    "type": "homeHero",
+    "data": {
+     "title": "We put AI to work inside your business",
+     "lead": "SparkBeta Tech builds AI agents, automation, apps and websites, then keeps them running. One team of 54 people in Surat, India.",
+     "primary": {
+      "label": "Talk to our team",
+      "href": "#contact"
+     },
+     "secondary": {
+      "label": "See our work",
+      "href": "#work"
+     },
+     "stats": [
+      {
+       "value": "54+",
+       "label": "Employees"
+      },
+      {
+       "value": "27",
+       "label": "Technologies"
+      },
+      {
+       "value": "11",
+       "label": "Services under one roof"
+      },
+      {
+       "value": "24/7",
+       "label": "Design and development ongoing"
+      }
+     ]
+    }
+   },
+   {
+    "type": "projectsRail",
+    "data": {
+     "title": "Built by us, live today",
+     "lead": "Open any of them and try it.",
+     "anchor": "work"
+    }
+   },
+   {
+    "type": "resultsCharts",
+    "data": {
+     "title": "Agree on the result. Pay for the result.",
+     "lead": "With Results as a Service, we commit to a number that matters to you instead of a list of features.",
+     "steps": [
+      {
+       "title": "Measure",
+       "text": "We record where you are today, from your own data."
+      },
+      {
+       "title": "Agree",
+       "text": "We set the number, the period and how it is counted."
+      },
+      {
+       "title": "Deliver",
+       "text": "We do the work. Your fee follows the result."
+      }
+     ],
+     "charts": [
+      {
+       "title": "Enquiries answered within 5 minutes",
+       "value": 92,
+       "unit": "%",
+       "left": "Start: 31%",
+       "right": "Target: 90%",
+       "kind": "line"
+      },
+      {
+       "title": "Orders handled without retyping",
+       "value": 88,
+       "unit": "%",
+       "left": "Start: 20%",
+       "right": "Target: 85%",
+       "kind": "bars"
+      },
+      {
+       "title": "Support questions solved by the agent",
+       "value": 71,
+       "unit": "%",
+       "left": "Start: 0%",
+       "right": "Target: 70%",
+       "kind": "ring"
+      },
+      {
+       "title": "Hours a week spent on reports",
+       "value": 6,
+       "unit": "h",
+       "left": "Before: 24 h",
+       "right": "Now: 6 h, target 8 h",
+       "kind": "compare"
+      }
+     ]
+    }
+   },
+   {
+    "type": "teamTabs",
+    "data": {
+     "title": "Where would you start?",
+     "lead": "See what AI can take on in each team, and what stays with your people.",
+     "tabs": [
+      {
+       "name": "Sales",
+       "title": "A new enquiry never waits",
+       "connects": "Email, WhatsApp, website forms and your CRM",
+       "points": [
+        "Replies within minutes, at any hour",
+        "Asks about budget, timing and need",
+        "Books the meeting in your calendar"
+       ],
+       "human": "meet the customer and close the sale",
+       "cta": {
+        "label": "Start with sales",
+        "href": "/contact"
+       },
+       "scene": "sales",
+       "tone": 0
+      },
+      {
+       "name": "Support",
+       "title": "Most questions are answered at once",
+       "connects": "Chat, email, help documents and your order system",
+       "points": [
+        "Understands the customer’s own language",
+        "Finds the answer in your documents",
+        "Passes hard cases on with a summary"
+       ],
+       "human": "handle refunds, complaints and exceptions",
+       "cta": {
+        "label": "Start with support",
+        "href": "/contact"
+       },
+       "scene": "support",
+       "tone": 5
+      },
+      {
+       "name": "Finance",
+       "title": "Invoices move without retyping",
+       "connects": "Email, PDF files and your accounting software",
+       "points": [
+        "Reads supplier, amount, tax and due date",
+        "Matches it to the order and flags differences",
+        "Posts it to the books after approval"
+       ],
+       "human": "approve the payment with one click",
+       "cta": {
+        "label": "Start with finance",
+        "href": "/contact"
+       },
+       "scene": "finance",
+       "tone": 4
+      },
+      {
+       "name": "Hiring",
+       "title": "Good candidates hear back first",
+       "connects": "Job boards, email and your calendar",
+       "points": [
+        "Reads every application against your must-haves",
+        "Prepares a shortlist with reasons",
+        "Sends interview invites and reminders"
+       ],
+       "human": "choose who to meet and who to hire",
+       "cta": {
+        "label": "Start with hiring",
+        "href": "/contact"
+       },
+       "scene": "hiring",
+       "tone": 2
+      },
+      {
+       "name": "Operations",
+       "title": "The morning report writes itself",
+       "connects": "Spreadsheets, apps and databases",
+       "points": [
+        "Collects the numbers from every system",
+        "Chases anything that is missing",
+        "Writes it in plain words before work starts"
+       ],
+       "human": "decide what to do about it",
+       "cta": {
+        "label": "Start with operations",
+        "href": "/contact"
+       },
+       "scene": "ops",
+       "tone": 1
+      }
+     ]
+    }
+   },
+   {
+    "type": "servicesGrid",
+    "data": {
+     "title": "What we do",
+     "lead": "",
+     "anchor": "services"
+    }
+   },
+   {
+    "type": "videoStrip",
+    "data": {
+     "title": "Our own video studio",
+     "lead": "AI ads, product demos, explainers and 3D films, edited day and night by our own team.",
+     "cta": {
+      "label": "Visit SparkBeta Videos",
+      "href": "https://videos.sparkbetatech.com"
+     },
+     "wide": false,
+     "images": [
+      {
+       "image": "/img/v03.webp",
+       "alt": "Fitness drink ad"
+      },
+      {
+       "image": "/img/v10.webp",
+       "alt": "Skincare ad"
+      },
+      {
+       "image": "/img/v05.webp",
+       "alt": "Property tour"
+      },
+      {
+       "image": "/img/v11.webp",
+       "alt": "Drink ad"
+      },
+      {
+       "image": "/img/v09.webp",
+       "alt": "Wellness ad"
+      },
+      {
+       "image": "/img/v04.webp",
+       "alt": "Podcast clip"
+      },
+      {
+       "image": "/img/v06.webp",
+       "alt": "Talking head video"
+      }
+     ]
+    }
+   },
+   {
+    "type": "industries",
+    "data": {
+     "title": "Industries we build for",
+     "lead": "We learn your rules, paperwork and pace first.",
+     "items": [
+      {
+       "title": "Healthcare",
+       "text": "Patient apps, bookings and easy-to-find records.",
+       "image": "/img/ih.webp",
+       "tone": 5,
+       "href": ""
+      },
+      {
+       "title": "Retail and e-commerce",
+       "text": "Online stores, stock, order updates and support.",
+       "image": "/img/ir.webp",
+       "tone": 3,
+       "href": ""
+      },
+      {
+       "title": "Finance",
+       "text": "Onboarding, document checks and clear customer portals.",
+       "image": "/img/if.webp",
+       "tone": 0,
+       "href": ""
+      },
+      {
+       "title": "Real estate",
+       "text": "Listings, enquiries and viewing schedules in one place.",
+       "image": "/img/ie.webp",
+       "tone": 4,
+       "href": ""
+      },
+      {
+       "title": "Education",
+       "text": "Learning apps, course content and student support.",
+       "image": "/img/id.webp",
+       "tone": 2,
+       "href": ""
+      },
+      {
+       "title": "Manufacturing",
+       "text": "Production data, purchase orders and quality checks.",
+       "image": "/img/im.webp",
+       "tone": 1,
+       "href": ""
+      }
+     ],
+     "techTitle": "Built with technology your own team will recognise"
+    }
+   },
+   {
+    "type": "steps",
+    "data": {
+     "title": "How we work",
+     "lead": "The same four stages for a chatbot, an app or a whole platform.",
+     "anchor": "how",
+     "pictures": true,
+     "items": [
+      {
+       "title": "Understand",
+       "text": "We sit with the people who do the work and map it step by step."
+      },
+      {
+       "title": "Prove",
+       "text": "We build a small version on your own data, so you can judge it early."
+      },
+      {
+       "title": "Build",
+       "text": "We connect it to your systems, with a person signing off wherever it matters."
+      },
+      {
+       "title": "Run",
+       "text": "We watch it, fix it and keep improving it after launch."
+      }
+     ]
+    }
+   },
+   {
+    "type": "reviews",
+    "data": {
+     "title": "What clients say",
+     "lead": ""
+    }
+   },
+   {
+    "type": "blogLatest",
+    "data": {
+     "title": "From our blog",
+     "lead": "Plain advice on AI, software and video.",
+     "cta": {
+      "label": "All posts",
+      "href": "/blog"
+     },
+     "count": 3
+    }
+   },
+   {
+    "type": "contactBlock",
+    "data": {
+     "title": "Bring us the work that slows you down",
+     "lead": "Tell us what your team repeats every day. We will show you what can be handed over.",
+     "button": "Send it to our team",
+     "anchor": "contact"
+    }
+   }
+  ]
+ },
+ {
+  "path": "/services",
+  "name": "Services",
+  "kind": "company",
+  "seo": {
+   "title": "AI, App, Web and Video Services | SparkBeta Tech",
+   "description": "Six services from one team: AI agents, AI automation, mobile apps, websites and stores, Results as a Service, and video. See what each one covers.",
+   "keyword": "AI, app, web and video services"
+  },
+  "sections": [
+   {
+    "type": "pageHero",
+    "data": {
+     "title": "One team for AI, software and video",
+     "lead": "Pick the kind of work you need. Each page shows what we build, how we work and what you keep.",
+     "primary": {
+      "label": "Talk to our team",
+      "href": "/contact"
+     },
+     "secondary": {
+      "label": "See our work",
+      "href": "/work"
+     },
+     "tone": 1,
+     "scene": "none",
+     "align": "center"
+    }
+   },
+   {
+    "type": "servicesGrid",
+    "data": {
+     "title": "What we do",
+     "lead": "",
+     "anchor": ""
+    }
+   },
+   {
+    "type": "steps",
+    "data": {
+     "title": "How we work",
+     "lead": "The same four stages for a chatbot, an app or a whole platform.",
+     "anchor": "",
+     "pictures": true,
+     "items": [
+      {
+       "title": "Understand",
+       "text": "We sit with the people who do the work and map it step by step."
+      },
+      {
+       "title": "Prove",
+       "text": "We build a small version on your own data, so you can judge it early."
+      },
+      {
+       "title": "Build",
+       "text": "We connect it to your systems, with a person signing off wherever it matters."
+      },
+      {
+       "title": "Run",
+       "text": "We watch it, fix it and keep improving it after launch."
+      }
+     ]
+    }
+   },
+   {
+    "type": "faq",
+    "data": {
+     "title": "Questions we hear",
+     "items": [
+      {
+       "q": "Can one project use several services?",
+       "a": "Yes. Many do. An app often needs a website, an automation behind it and a video to launch it, and the same team handles all of them."
+      },
+      {
+       "q": "Who owns what you build?",
+       "a": "You do. Accounts are opened in your company’s name, and the code is handed over to you."
+      },
+      {
+       "q": "Do you sign confidentiality agreements?",
+       "a": "Yes, before you share anything private with us."
+      }
+     ]
+    }
+   },
+   {
+    "type": "cta",
+    "data": {
+     "title": "Not sure where to start?",
+     "lead": "Tell us what takes too long today. We will say which service fits, or whether you need one at all.",
+     "cta": {
+      "label": "Talk to our team",
+      "href": "/contact"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "path": "/services/ai-agents",
+  "name": "AI agents",
+  "kind": "service",
+  "seo": {
+   "title": "AI Agent Development Company in India | SparkBeta Tech",
+   "description": "We build AI agents that answer customers, check your systems and finish the task on chat, WhatsApp and email. Your team stays in charge.",
+   "keyword": "AI agent development company"
+  },
+  "sections": [
+   {
+    "type": "pageHero",
+    "data": {
+     "title": "AI agents that finish the task",
+     "lead": "An agent reads the message, checks your systems, does the work and tells you what it did. Your team steps in when judgement is needed.",
+     "primary": {
+      "label": "Talk to our team",
+      "href": "/contact"
+     },
+     "secondary": {
+      "label": "See our work",
+      "href": "/work"
+     },
+     "tone": 0,
+     "scene": "agent",
+     "align": "split"
+    }
+   },
+   {
+    "type": "splitList",
+    "data": {
+     "title": "One morning with an agent",
+     "lead": "It works through the queue while your team handles the cases that need a person.",
+     "points": [
+      "Every answer and action is logged",
+      "Your team can step into any conversation",
+      "The full history comes with every handover"
+     ],
+     "tone": 0,
+     "panel": "agentLog",
+     "side": "right",
+     "wash": false
+    }
+   },
+   {
+    "type": "iconList",
+    "data": {
+     "title": "Jobs an agent can take on",
+     "lead": "Each agent is built around one job, with clear limits.",
+     "wash": false,
+     "items": [
+      {
+       "icon": "chat",
+       "tone": 0,
+       "title": "Answer customers",
+       "text": "On chat, WhatsApp and email, from your own documents and records."
+      },
+      {
+       "icon": "lead",
+       "tone": 1,
+       "title": "Qualify leads",
+       "text": "Asks the right questions, scores the answer and books the meeting."
+      },
+      {
+       "icon": "find",
+       "tone": 2,
+       "title": "Find internal answers",
+       "text": "Staff ask in plain words and get the policy, price or file they need."
+      },
+      {
+       "icon": "cal",
+       "tone": 3,
+       "title": "Take bookings",
+       "text": "Checks the calendar, confirms the slot and handles changes."
+      },
+      {
+       "icon": "bell",
+       "tone": 4,
+       "title": "Follow up",
+       "text": "Chases unpaid invoices, missing files and quiet leads, politely."
+      },
+      {
+       "icon": "pen",
+       "tone": 5,
+       "title": "Prepare the work",
+       "text": "Drafts replies, quotes and summaries for a person to approve."
+      }
+     ]
+    }
+   },
+   {
+    "type": "cards",
+    "data": {
+     "title": "You decide its limits",
+     "lead": "We agree on these in writing before it goes live, and you can change them any time.",
+     "wash": true,
+     "items": [
+      {
+       "title": "It does alone",
+       "tone": 5,
+       "text": "",
+       "points": [
+        "Answers from your documents",
+        "Looks up orders and bookings",
+        "Books and moves visits"
+       ],
+       "crosses": false,
+       "icon": ""
+      },
+      {
+       "title": "It prepares, you approve",
+       "tone": 4,
+       "text": "",
+       "points": [
+        "Refunds and credit notes",
+        "Quotes and discounts",
+        "Messages to large groups"
+       ],
+       "crosses": false,
+       "icon": ""
+      },
+      {
+       "title": "It never does",
+       "tone": 3,
+       "text": "",
+       "points": [
+        "Deletes records",
+        "Changes prices",
+        "Shares private details"
+       ],
+       "crosses": true,
+       "icon": ""
+      }
+     ]
+    }
+   },
+   {
+    "type": "languages",
+    "data": {
+     "title": "The same question, in the language your customer uses",
+     "items": [
+      "Where is my order?",
+      "मेरा ऑर्डर कहाँ है?",
+      "¿Dónde está mi pedido?",
+      "મારો ઓર્ડર ક્યાં છે?",
+      "Où est ma commande ?",
+      "أين طلبي؟",
+      "Wo ist meine Bestellung?",
+      "Onde está o meu pedido?",
+      "Gdzie jest moje zamówienie?"
+     ]
+    }
+   },
+   {
+    "type": "steps",
+    "data": {
+     "title": "From first chat to daily use",
+     "lead": "",
+     "anchor": "",
+     "pictures": false,
+     "items": [
+      {
+       "title": "Choose the job",
+       "text": "One task with a clear right answer and plenty of volume."
+      },
+      {
+       "title": "Teach it",
+       "text": "We connect your documents and systems, and set its limits."
+      },
+      {
+       "title": "Test it",
+       "text": "It works beside your team first, and you check its answers."
+      },
+      {
+       "title": "Let it run",
+       "text": "It goes live with logs, alerts and a person to hand over to."
+      }
+     ]
+    }
+   },
+   {
+    "type": "faq",
+    "data": {
+     "title": "Questions we hear",
+     "items": [
+      {
+       "q": "Will it make things up?",
+       "a": "We limit it to your own documents and records, and it says so when it doesn’t know. It is tested on real questions before any customer sees it."
+      },
+      {
+       "q": "Can a person take over?",
+       "a": "Yes. Your team can step into any conversation, and the agent passes over the full history."
+      },
+      {
+       "q": "Which languages can it speak?",
+       "a": "Most major languages. We test the ones your customers use before launch."
+      }
+     ]
+    }
+   },
+   {
+    "type": "serviceLinks",
+    "data": {
+     "title": "Works well with",
+     "lead": "",
+     "short": false,
+     "limit": 3
+    }
+   },
+   {
+    "type": "cta",
+    "data": {
+     "title": "Which job would you hand over first?",
+     "lead": "Describe one task your team repeats every day. We will tell you honestly whether an agent can do it.",
+     "cta": {
+      "label": "Talk to our team",
+      "href": "/contact"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "path": "/services/ai-automation",
+  "name": "AI automation",
+  "kind": "service",
+  "seo": {
+   "title": "AI Automation Services for Invoices and Reports | SparkBeta Tech",
+   "description": "We connect your email, documents and systems so invoices, reports and data entry move by themselves. People only see what needs a decision.",
+   "keyword": "AI automation services"
+  },
+  "sections": [
+   {
+    "type": "pageHero",
+    "data": {
+     "title": "Give the repeat work to software",
+     "lead": "We connect your email, documents and systems so routine work moves by itself, and people only see what needs a decision.",
+     "primary": {
+      "label": "Talk to our team",
+      "href": "/contact"
+     },
+     "secondary": {
+      "label": "See our work",
+      "href": "/work"
+     },
+     "tone": 1,
+     "scene": "auto",
+     "align": "split"
+    }
+   },
+   {
+    "type": "flow",
+    "data": {
+     "title": "Follow one invoice",
+     "lead": "Five steps that used to be somebody’s afternoon.",
+     "items": [
+      {
+       "icon": "inv",
+       "tone": 0,
+       "title": "Arrives",
+       "text": "By email, as a PDF"
+      },
+      {
+       "icon": "find",
+       "tone": 1,
+       "title": "Read",
+       "text": "Supplier, amount, tax"
+      },
+      {
+       "icon": "data",
+       "tone": 2,
+       "title": "Matched",
+       "text": "Against the order"
+      },
+      {
+       "icon": "lead",
+       "tone": 4,
+       "title": "Approved",
+       "text": "By your team"
+      },
+      {
+       "icon": "rep",
+       "tone": 5,
+       "title": "Posted",
+       "text": "To the books, and filed"
+      }
+     ]
+    }
+   },
+   {
+    "type": "workRows",
+    "data": {
+     "title": "Work we take off your desk",
+     "lead": "If it arrives often and follows rules, it can probably be automated.",
+     "wash": true,
+     "items": [
+      {
+       "title": "Invoices and bills",
+       "text": "Read, matched, approved and posted",
+       "from": "Email",
+       "to": "Accounts",
+       "icon": "inv",
+       "tone": 0
+      },
+      {
+       "title": "Data entry",
+       "text": "Moved without retyping",
+       "from": "Forms",
+       "to": "Spreadsheet",
+       "icon": "data",
+       "tone": 1
+      },
+      {
+       "title": "Reports",
+       "text": "Collected, checked and written",
+       "from": "Every system",
+       "to": "Your inbox",
+       "icon": "rep",
+       "tone": 2
+      },
+      {
+       "title": "Documents",
+       "text": "Read, named and filed",
+       "from": "Scans",
+       "to": "Right folder",
+       "icon": "id",
+       "tone": 3
+      },
+      {
+       "title": "Orders",
+       "text": "Entered, with stock checked",
+       "from": "WhatsApp",
+       "to": "Order system",
+       "icon": "box",
+       "tone": 4
+      },
+      {
+       "title": "Reminders",
+       "text": "Renewals and payments chased on schedule",
+       "from": "Calendar",
+       "to": "Your customer",
+       "icon": "bell",
+       "tone": 5
+      }
+     ]
+    }
+   },
+   {
+    "type": "splitList",
+    "data": {
+     "title": "When something looks wrong, it stops",
+     "lead": "Nothing is posted or sent until a person has checked it.",
+     "points": [
+      "Alerts when something unusual arrives",
+      "Approval steps wherever money is involved",
+      "A simple view of what ran and what is waiting",
+      "Notes your own team can follow"
+     ],
+     "tone": 1,
+     "panel": "invoiceCheck",
+     "side": "left",
+     "wash": false
+    }
+   },
+   {
+    "type": "steps",
+    "data": {
+     "title": "How we automate a process",
+     "lead": "",
+     "anchor": "",
+     "pictures": false,
+     "items": [
+      {
+       "title": "Map it",
+       "text": "We write down every step, including the odd cases nobody mentions."
+      },
+      {
+       "title": "Cut it",
+       "text": "We remove steps that no longer need to exist."
+      },
+      {
+       "title": "Connect it",
+       "text": "We link your systems, and add AI where reading or judging is needed."
+      },
+      {
+       "title": "Watch it",
+       "text": "You see what ran, what failed and what needs you."
+      }
+     ]
+    }
+   },
+   {
+    "type": "faq",
+    "data": {
+     "title": "Questions we hear",
+     "items": [
+      {
+       "q": "Do we have to change our software?",
+       "a": "Usually not. We work with what you have, and only suggest a change when it blocks the result."
+      },
+      {
+       "q": "What happens when something goes wrong?",
+       "a": "The item stops, a person is told, and nothing is posted or sent until it is checked."
+      },
+      {
+       "q": "Is our data safe?",
+       "a": "We agree on access, storage and who can see what before we connect anything."
+      }
+     ]
+    }
+   },
+   {
+    "type": "serviceLinks",
+    "data": {
+     "title": "Works well with",
+     "lead": "",
+     "short": false,
+     "limit": 3
+    }
+   },
+   {
+    "type": "cta",
+    "data": {
+     "title": "What does your team retype every day?",
+     "lead": "Show us one process. We will map it with you and point out what can run by itself.",
+     "cta": {
+      "label": "Talk to our team",
+      "href": "/contact"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "path": "/services/mobile-app-development",
+  "name": "Mobile apps",
+  "kind": "service",
+  "seo": {
+   "title": "Mobile App Development Company, iOS and Android | SparkBeta Tech",
+   "description": "We design, build and publish iPhone and Android apps with Flutter, React Native, Swift and Kotlin, then look after them as your users grow.",
+   "keyword": "mobile app development company"
+  },
+  "sections": [
+   {
+    "type": "pageHero",
+    "data": {
+     "title": "Apps people keep on their phone",
+     "lead": "We design, build and publish iPhone and Android apps, then look after them as your users grow.",
+     "primary": {
+      "label": "Talk to our team",
+      "href": "/contact"
+     },
+     "secondary": {
+      "label": "See our work",
+      "href": "/work"
+     },
+     "tone": 2,
+     "scene": "app",
+     "align": "split"
+    }
+   },
+   {
+    "type": "phones",
+    "data": {
+     "title": "One project, three sides",
+     "lead": "Your customers, your staff and your office each get the screens they need.",
+     "items": [
+      {
+       "screen": "customer",
+       "title": "Customer apps",
+       "text": "Bookings, orders, accounts and loyalty in one place."
+      },
+      {
+       "screen": "staff",
+       "title": "Staff apps",
+       "text": "Tasks, visits and sign-offs for people on the move."
+      },
+      {
+       "screen": "panel",
+       "title": "The panel behind it",
+       "text": "Your team manages everything without code."
+      }
+     ]
+    }
+   },
+   {
+    "type": "iconList",
+    "data": {
+     "title": "What we build",
+     "lead": "",
+     "wash": true,
+     "items": [
+      {
+       "icon": "phone",
+       "tone": 2,
+       "title": "First versions",
+       "text": "A small, real app to test with users before you invest more."
+      },
+      {
+       "icon": "fix",
+       "tone": 3,
+       "title": "App rescue",
+       "text": "We take over an unfinished or unstable app and make it dependable."
+      },
+      {
+       "icon": "chat",
+       "tone": 0,
+       "title": "AI features",
+       "text": "Chat, search, voice and image reading inside your app."
+      },
+      {
+       "icon": "srv",
+       "tone": 1,
+       "title": "Back ends",
+       "text": "The servers, databases and admin panels behind the screens."
+      },
+      {
+       "icon": "bell",
+       "tone": 4,
+       "title": "Updates",
+       "text": "New phones, new system versions and new ideas, handled as they come."
+      },
+      {
+       "icon": "shop",
+       "tone": 5,
+       "title": "Store publishing",
+       "text": "Listings prepared, submitted and kept in good standing."
+      }
+     ]
+    }
+   },
+   {
+    "type": "compare",
+    "data": {
+     "title": "Native or shared code?",
+     "lead": "We recommend one after we understand your app. This is how we think about it.",
+     "anchor": "",
+     "wash": false,
+     "colA": "Shared code",
+     "colB": "Native",
+     "strongB": false,
+     "rows": [
+      {
+       "label": "Good for",
+       "a": "Most business apps",
+       "b": "Heavy graphics, hardware and very high performance"
+      },
+      {
+       "label": "Code to look after",
+       "a": "One, for both phones",
+       "b": "Two, one per phone"
+      },
+      {
+       "label": "Feels at home on the phone",
+       "a": "Yes",
+       "b": "Yes, in every detail"
+      },
+      {
+       "label": "Built with",
+       "a": "Flutter or React Native",
+       "b": "Swift and Kotlin"
+      }
+     ]
+    }
+   },
+   {
+    "type": "splitList",
+    "data": {
+     "title": "We handle both app stores",
+     "lead": "Publishing has its own rules. You approve the app, and we take care of the rest.",
+     "points": [
+      "Accounts set up in your company’s name",
+      "Listings written and designed",
+      "Questions from the stores answered",
+      "Every update submitted for you"
+     ],
+     "tone": 2,
+     "panel": "storeListing",
+     "side": "right",
+     "wash": false
+    }
+   },
+   {
+    "type": "tools",
+    "data": {
+     "title": "Tools and technology we use for this",
+     "items": [
+      "Flutter",
+      "React Native",
+      "Expo",
+      "Swift",
+      "Kotlin",
+      "Node.js",
+      "Go",
+      "PostgreSQL"
+     ]
+    }
+   },
+   {
+    "type": "steps",
+    "data": {
+     "title": "From idea to app store",
+     "lead": "",
+     "anchor": "",
+     "pictures": false,
+     "items": [
+      {
+       "title": "Plan",
+       "text": "We agree on who it is for and what version one must do."
+      },
+      {
+       "title": "Design",
+       "text": "You click through every screen before we write code."
+      },
+      {
+       "title": "Build",
+       "text": "You get test versions on your own phone as we go."
+      },
+      {
+       "title": "Publish",
+       "text": "We handle both app stores, then updates and support."
+      }
+     ]
+    }
+   },
+   {
+    "type": "faq",
+    "data": {
+     "title": "Questions we hear",
+     "items": [
+      {
+       "q": "Can you take over an existing app?",
+       "a": "Yes. We review the code first and tell you what is worth keeping."
+      },
+      {
+       "q": "Who owns the app and the code?",
+       "a": "You do. The store accounts are in your company’s name, and the code is handed over to you."
+      },
+      {
+       "q": "Do you look after the app once it is live?",
+       "a": "Yes. We keep it working on new phones and system versions, and add features when you need them."
+      }
+     ]
+    }
+   },
+   {
+    "type": "serviceLinks",
+    "data": {
+     "title": "Works well with",
+     "lead": "",
+     "short": false,
+     "limit": 3
+    }
+   },
+   {
+    "type": "cta",
+    "data": {
+     "title": "Have an app in mind?",
+     "lead": "Tell us who it is for and what it should do. We will help you shape the first version.",
+     "cta": {
+      "label": "Talk to our team",
+      "href": "/contact"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "path": "/services/web-development",
+  "name": "Websites and stores",
+  "kind": "service",
+  "seo": {
+   "title": "Web Development Company: Next.js, Shopify, WordPress | SparkBeta Tech",
+   "description": "Company sites, online stores and web platforms that load fast, rank well and let your own team make changes. Built with Next.js, Shopify and WordPress.",
+   "keyword": "web development company"
+  },
+  "sections": [
+   {
+    "type": "pageHero",
+    "data": {
+     "title": "Websites that do more than look good",
+     "lead": "Company sites, online stores and web platforms that load fast, rank well and let your own team make changes.",
+     "primary": {
+      "label": "Talk to our team",
+      "href": "/contact"
+     },
+     "secondary": {
+      "label": "See our work",
+      "href": "/work"
+     },
+     "tone": 3,
+     "scene": "web",
+     "align": "split"
+    }
+   },
+   {
+    "type": "siteTypes",
+    "data": {
+     "title": "What we build",
+     "lead": "Search optimisation is part of every one of them.",
+     "items": [
+      {
+       "wire": "company",
+       "tone": 0,
+       "title": "Company websites",
+       "text": "Clear pages that explain what you do and bring enquiries."
+      },
+      {
+       "wire": "store",
+       "tone": 3,
+       "title": "Online stores",
+       "text": "Shopify and custom stores, with payments, stock and shipping connected."
+      },
+      {
+       "wire": "platform",
+       "tone": 1,
+       "title": "Web platforms",
+       "text": "Portals, dashboards and marketplaces with user accounts."
+      },
+      {
+       "wire": "redesign",
+       "tone": 4,
+       "title": "Redesigns",
+       "text": "A new site that keeps the search rankings you already earned."
+      },
+      {
+       "wire": "assistant",
+       "tone": 2,
+       "title": "AI on your site",
+       "text": "An assistant that answers visitors and books calls after hours."
+      },
+      {
+       "wire": "care",
+       "tone": 5,
+       "title": "Care after launch",
+       "text": "Updates, backups, security and improvements."
+      }
+     ]
+    }
+   },
+   {
+    "type": "splitList",
+    "data": {
+     "title": "Change it yourself, without code",
+     "lead": "Your team gets a simple panel for the things that change often.",
+     "points": [
+      "Text, photos, products and articles",
+      "Forms connected to your inbox or CRM",
+      "Training for the people who will use it",
+      "Support after launch"
+     ],
+     "tone": 3,
+     "panel": "editPanel",
+     "side": "right",
+     "wash": true
+    }
+   },
+   {
+    "type": "projectsRail",
+    "data": {
+     "title": "Websites we built, live today",
+     "lead": "Open any of them and try it.",
+     "anchor": ""
+    }
+   },
+   {
+    "type": "cards",
+    "data": {
+     "title": "Which platform suits you?",
+     "lead": "",
+     "wash": false,
+     "items": [
+      {
+       "title": "WordPress",
+       "tone": 0,
+       "text": "Works best when content comes first: news, guides and many pages.",
+       "points": [],
+       "crosses": false,
+       "icon": "word"
+      },
+      {
+       "title": "Shopify",
+       "tone": 5,
+       "text": "Suits most online stores, with payments and stock ready to go.",
+       "points": [],
+       "crosses": false,
+       "icon": "shop"
+      },
+      {
+       "title": "Custom build",
+       "tone": 2,
+       "text": "The right choice for accounts, dashboards or unusual rules.",
+       "points": [],
+       "crosses": false,
+       "icon": "srv"
+      }
+     ]
+    }
+   },
+   {
+    "type": "tools",
+    "data": {
+     "title": "Tools and technology we use for this",
+     "items": [
+      "Next.js",
+      "Node.js",
+      "Shopify",
+      "WordPress",
+      "PostgreSQL",
+      "MongoDB"
+     ]
+    }
+   },
+   {
+    "type": "steps",
+    "data": {
+     "title": "From brief to launch",
+     "lead": "",
+     "anchor": "",
+     "pictures": false,
+     "items": [
+      {
+       "title": "Structure",
+       "text": "We plan the pages and what each one must achieve."
+      },
+      {
+       "title": "Design",
+       "text": "You see real screens, on desktop and phone, before we build."
+      },
+      {
+       "title": "Build",
+       "text": "We connect content, payments and forms, and test on real devices."
+      },
+      {
+       "title": "Launch",
+       "text": "We move you across carefully and watch the first weeks closely."
+      }
+     ]
+    }
+   },
+   {
+    "type": "faq",
+    "data": {
+     "title": "Questions we hear",
+     "items": [
+      {
+       "q": "Can we update it ourselves?",
+       "a": "Yes. Text, photos, products and articles can all be changed from a simple panel."
+      },
+      {
+       "q": "Will we lose our Google rankings?",
+       "a": "We map every old page to its new address before launch, which protects the rankings you have."
+      },
+      {
+       "q": "Can it connect to our other software?",
+       "a": "Yes. Stores, bookings and forms can be linked to your stock, accounts and customer systems."
+      }
+     ]
+    }
+   },
+   {
+    "type": "serviceLinks",
+    "data": {
+     "title": "Works well with",
+     "lead": "",
+     "short": false,
+     "limit": 3
+    }
+   },
+   {
+    "type": "cta",
+    "data": {
+     "title": "Is your website pulling its weight?",
+     "lead": "Send us the address. We will tell you what we would fix first.",
+     "cta": {
+      "label": "Talk to our team",
+      "href": "/contact"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "path": "/services/results-as-a-service",
+  "name": "Results as a Service",
+  "kind": "service",
+  "seo": {
+   "title": "Results as a Service: Pay for the Outcome | SparkBeta Tech",
+   "description": "Agree on one number, then we design, build and run whatever moves it. Your fee follows the result you both signed. See how the agreement works.",
+   "keyword": "outcome-based software development"
+  },
+  "sections": [
+   {
+    "type": "pageHero",
+    "data": {
+     "title": "Pay for the result, with the work included",
+     "lead": "We agree on one number that matters to your business. Then we design, build and run whatever it takes to move it.",
+     "primary": {
+      "label": "Talk to our team",
+      "href": "/contact"
+     },
+     "secondary": {
+      "label": "See the difference",
+      "href": "#versus"
+     },
+     "tone": 4,
+     "scene": "res",
+     "align": "split"
+    }
+   },
+   {
+    "type": "measures",
+    "data": {
+     "title": "Numbers we can agree on",
+     "lead": "A good measure is easy to count, hard to argue with and worth money to you.",
+     "items": [
+      {
+       "tone": 0,
+       "title": "Faster replies",
+       "text": "Share of enquiries answered within a set time.",
+       "chart": "up"
+      },
+      {
+       "tone": 3,
+       "title": "More booked calls",
+       "text": "Qualified meetings placed in your team’s calendar.",
+       "chart": "bars"
+      },
+      {
+       "tone": 1,
+       "title": "Less manual work",
+       "text": "Invoices, orders or forms handled without retyping.",
+       "chart": "ring"
+      },
+      {
+       "tone": 4,
+       "title": "Fewer open tickets",
+       "text": "Customer questions solved without a person.",
+       "chart": "down"
+      },
+      {
+       "tone": 2,
+       "title": "More finished content",
+       "text": "Approved videos and ads delivered each month.",
+       "chart": "bars"
+      },
+      {
+       "tone": 5,
+       "title": "Better uptime",
+       "text": "Systems that stay available, with alerts when they don’t.",
+       "chart": "ring"
+      }
+     ]
+    }
+   },
+   {
+    "type": "compare",
+    "data": {
+     "title": "Two ways to pay for the same work",
+     "lead": "",
+     "anchor": "versus",
+     "wash": true,
+     "colA": "Paying by the hour",
+     "colB": "Results as a Service",
+     "strongB": true,
+     "rows": [
+      {
+       "label": "What you buy",
+       "a": "Time and a list of features",
+       "b": "A result, written as a number"
+      },
+      {
+       "label": "How progress is judged",
+       "a": "Is the feature finished?",
+       "b": "Has the number moved?"
+      },
+      {
+       "label": "Who runs it",
+       "a": "Your team, after handover",
+       "b": "Ours, for as long as the agreement lasts"
+      },
+      {
+       "label": "If it falls short",
+       "a": "You pay for more hours",
+       "b": "We keep working on it"
+      }
+     ]
+    }
+   },
+   {
+    "type": "splitList",
+    "data": {
+     "title": "One page, in plain words",
+     "lead": "Both sides sign it before any work starts, so nobody argues about the number later.",
+     "points": [
+      "The strategy, the software and the people to run it",
+      "Regular reviews, with changes we suggest and make",
+      "One contact who owns the result",
+      "Your fee follows the result we both signed"
+     ],
+     "tone": 4,
+     "panel": "agreement",
+     "side": "left",
+     "wash": false
+    }
+   },
+   {
+    "type": "steps",
+    "data": {
+     "title": "How an agreement works",
+     "lead": "",
+     "anchor": "",
+     "pictures": false,
+     "items": [
+      {
+       "title": "Measure today",
+       "text": "We record where you are now, using your own data."
+      },
+      {
+       "title": "Set the target",
+       "text": "We agree on the number, the period and how it is counted."
+      },
+      {
+       "title": "Build and run",
+       "text": "We do the work and report the number to you openly."
+      },
+      {
+       "title": "Pay against it",
+       "text": "Your fee follows the result we both signed."
+      }
+     ]
+    }
+   },
+   {
+    "type": "faq",
+    "data": {
+     "title": "Questions we hear",
+     "items": [
+      {
+       "q": "Which projects suit this?",
+       "a": "Work with steady volume and a result you can count. One-off designs and early ideas are better as a normal project."
+      },
+      {
+       "q": "What if our own process slows things down?",
+       "a": "We agree at the start on what each side must provide, and we review it together."
+      },
+      {
+       "q": "Can we begin with a small trial?",
+       "a": "Yes. A first phase sets the starting point and shows whether the target is realistic."
+      }
+     ]
+    }
+   },
+   {
+    "type": "serviceLinks",
+    "data": {
+     "title": "Works well with",
+     "lead": "",
+     "short": false,
+     "limit": 3
+    }
+   },
+   {
+    "type": "cta",
+    "data": {
+     "title": "Which number would you like to move?",
+     "lead": "Tell us the result you want. We will say whether we can commit to it.",
+     "cta": {
+      "label": "Talk to our team",
+      "href": "/contact"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "path": "/services/video-animation",
+  "name": "Video and animation",
+  "kind": "service",
+  "seo": {
+   "title": "AI Video Ads, Editing and Animation Studio | SparkBeta Tech",
+   "description": "Ads, product demos, explainers, reels and 3D films from our own editors and animators. Comment on the video itself and get the next cut.",
+   "keyword": "AI video ads and animation"
+  },
+  "sections": [
+   {
+    "type": "pageHero",
+    "data": {
+     "title": "Video that explains, shows and sells",
+     "lead": "Ads, product demos, explainers and 3D films from editors and animators who work day and night.",
+     "primary": {
+      "label": "Talk to our team",
+      "href": "/contact"
+     },
+     "secondary": {
+      "label": "Visit SparkBeta Videos",
+      "href": "https://videos.sparkbetatech.com"
+     },
+     "tone": 5,
+     "scene": "vid",
+     "align": "split"
+    }
+   },
+   {
+    "type": "videoStrip",
+    "data": {
+     "title": "",
+     "lead": "",
+     "cta": {
+      "label": "",
+      "href": ""
+     },
+     "wide": true,
+     "images": [
+      {
+       "image": "/img/v03.webp",
+       "alt": "Fitness drink ad"
+      },
+      {
+       "image": "/img/v10.webp",
+       "alt": "Skincare ad"
+      },
+      {
+       "image": "/img/v05.webp",
+       "alt": "Property tour"
+      },
+      {
+       "image": "/img/v11.webp",
+       "alt": "Drink ad"
+      },
+      {
+       "image": "/img/v09.webp",
+       "alt": "Wellness ad"
+      },
+      {
+       "image": "/img/v04.webp",
+       "alt": "Podcast clip"
+      },
+      {
+       "image": "/img/v06.webp",
+       "alt": "Talking head video"
+      }
+     ]
+    }
+   },
+   {
+    "type": "iconList",
+    "data": {
+     "title": "What we make",
+     "lead": "Tell us where it will be watched. We shape the length, format and pace around that.",
+     "wash": false,
+     "items": [
+      {
+       "icon": "play",
+       "tone": 5,
+       "title": "AI video ads",
+       "text": "Spokespeople, product scenes and several opening hooks to test."
+      },
+      {
+       "icon": "web",
+       "tone": 0,
+       "title": "Product demos",
+       "text": "Your software or app, shown clearly from start to finish."
+      },
+      {
+       "icon": "pen",
+       "tone": 3,
+       "title": "2D explainers",
+       "text": "Simple stories for ideas that are hard to describe."
+      },
+      {
+       "icon": "cube",
+       "tone": 2,
+       "title": "3D animation",
+       "text": "Products shown from the inside, the outside and in motion."
+      },
+      {
+       "icon": "cut",
+       "tone": 4,
+       "title": "Reels and shorts",
+       "text": "Vertical edits with captions, ready to post."
+      },
+      {
+       "icon": "mic",
+       "tone": 1,
+       "title": "Long-form editing",
+       "text": "YouTube, podcasts, interviews and events."
+      }
+     ]
+    }
+   },
+   {
+    "type": "splitList",
+    "data": {
+     "title": "One edit, every screen",
+     "lead": "You get each video in the shapes your channels need.",
+     "points": [
+      "Vertical, square and wide versions",
+      "Several openings, so you can test what works",
+      "Captions, sound and music balanced for phones",
+      "Project files on request"
+     ],
+     "tone": 5,
+     "panel": "formats",
+     "side": "right",
+     "wash": true
+    }
+   },
+   {
+    "type": "splitList",
+    "data": {
+     "title": "Say it on the video itself",
+     "lead": "Leave a note at the exact second. Your editor makes the change and sends the next cut.",
+     "points": [
+      "You approve the script and shots first",
+      "Comments go straight to your editor",
+      "The desk is open day and night"
+     ],
+     "tone": 0,
+     "panel": "comments",
+     "side": "left",
+     "wash": false
+    }
+   },
+   {
+    "type": "tools",
+    "data": {
+     "title": "Tools and technology we use for this",
+     "items": [
+      "DaVinci Resolve",
+      "Premiere Pro",
+      "After Effects",
+      "Runway",
+      "Kling",
+      "HeyGen",
+      "ElevenLabs",
+      "Veo"
+     ]
+    }
+   },
+   {
+    "type": "steps",
+    "data": {
+     "title": "From footage to final cut",
+     "lead": "",
+     "anchor": "",
+     "pictures": false,
+     "items": [
+      {
+       "title": "Brief",
+       "text": "We agree on the viewer, the message and the action you want."
+      },
+      {
+       "title": "Script",
+       "text": "You approve the words and the shots first."
+      },
+      {
+       "title": "Edit",
+       "text": "You comment on a draft, and we refine it."
+      },
+      {
+       "title": "Deliver",
+       "text": "You receive every size you need for every channel."
+      }
+     ]
+    }
+   },
+   {
+    "type": "faq",
+    "data": {
+     "title": "Questions we hear",
+     "items": [
+      {
+       "q": "Do we need to film anything?",
+       "a": "Often not. AI ads and animation can start from a product photo, a website or a script."
+      },
+      {
+       "q": "Can you match our brand?",
+       "a": "Yes. Send your guidelines or past videos and we will follow them."
+      },
+      {
+       "q": "Can you edit for us every month?",
+       "a": "Yes. Many teams send footage regularly and get finished videos back on a steady schedule."
+      }
+     ]
+    }
+   },
+   {
+    "type": "serviceLinks",
+    "data": {
+     "title": "Works well with",
+     "lead": "",
+     "short": false,
+     "limit": 3
+    }
+   },
+   {
+    "type": "cta",
+    "data": {
+     "title": "What should people understand in 30 seconds?",
+     "lead": "Send us a link, a product or a rough idea. We will suggest the right kind of video.",
+     "cta": {
+      "label": "Talk to our team",
+      "href": "/contact"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "path": "/work",
+  "name": "Work",
+  "kind": "company",
+  "seo": {
+   "title": "Our Work: Live Websites and Products | SparkBeta Tech",
+   "description": "Open the websites and products we built: Payyup, Zenexo FX, Purple Finches and SparkBeta Videos. All of them are live, so you can judge for yourself.",
+   "keyword": "SparkBeta Tech portfolio"
+  },
+  "sections": [
+   {
+    "type": "pageHero",
+    "data": {
+     "title": "Work you can open and use",
+     "lead": "These products are live. Visit them, click around and judge for yourself.",
+     "primary": {
+      "label": "",
+      "href": ""
+     },
+     "secondary": {
+      "label": "",
+      "href": ""
+     },
+     "tone": 2,
+     "scene": "none",
+     "align": "center"
+    }
+   },
+   {
+    "type": "projectsList",
+    "data": {}
+   },
+   {
+    "type": "notice",
+    "data": {
+     "icon": "lock",
+     "tone": 1,
+     "title": "Some of our work is private",
+     "text": "We also build under other companies’ names and under confidentiality agreements. On a call, we can walk you through the examples closest to your project.",
+     "cta": {
+      "label": "Ask for examples",
+      "href": "/contact"
+     },
+     "wash": true
+    }
+   },
+   {
+    "type": "serviceLinks",
+    "data": {
+     "title": "Looking for a kind of work?",
+     "lead": "Each service page shows how we approach it.",
+     "short": true,
+     "limit": 0
+    }
+   },
+   {
+    "type": "cta",
+    "data": {
+     "title": "Want to be the next one?",
+     "lead": "Tell us what you are building and where you are stuck.",
+     "cta": {
+      "label": "Talk to our team",
+      "href": "/contact"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "path": "/about",
+  "name": "About",
+  "kind": "company",
+  "seo": {
+   "title": "About Us: 54 People Building AI and Software | SparkBeta Tech",
+   "description": "SparkBeta Tech is a team of 54 in Surat, India, building AI, software and video for companies at home and abroad. Meet the team behind the work.",
+   "keyword": "about SparkBeta Tech"
+  },
+  "sections": [
+   {
+    "type": "pageHero",
+    "data": {
+     "title": "A technology company that stays after launch",
+     "lead": "We are 54 people in Surat, India, building AI, software and video for companies at home and abroad.",
+     "primary": {
+      "label": "Talk to our team",
+      "href": "/contact"
+     },
+     "secondary": {
+      "label": "See our work",
+      "href": "/work"
+     },
+     "tone": 1,
+     "scene": "people",
+     "align": "split"
+    }
+   },
+   {
+    "type": "statement",
+    "data": {
+     "title": "Why we exist",
+     "strong": "Most companies don’t need more software. They need the work to get done.",
+     "paragraphs": [
+      "That is how we judge every project. An AI agent is useful when customers get an answer. An app is useful when people open it twice. A website is useful when it brings the right enquiry.",
+      "So we start with the work itself, build the smallest thing that improves it, and stay to keep it running."
+     ]
+    }
+   },
+   {
+    "type": "cards",
+    "data": {
+     "title": "What you can expect from us",
+     "lead": "",
+     "wash": true,
+     "items": [
+      {
+       "title": "One team, start to finish",
+       "tone": 0,
+       "text": "The people who plan your project sit with the people who build, test and run it.",
+       "points": [],
+       "crosses": false,
+       "icon": ""
+      },
+      {
+       "title": "Plain words",
+       "tone": 3,
+       "text": "You will always know what we are doing, why, and what it needs from you.",
+       "points": [],
+       "crosses": false,
+       "icon": ""
+      },
+      {
+       "title": "People stay in charge",
+       "tone": 5,
+       "text": "AI does the repeat work. Decisions about money, customers and staff stay with a person.",
+       "points": [],
+       "crosses": false,
+       "icon": ""
+      }
+     ]
+    }
+   },
+   {
+    "type": "iconList",
+    "data": {
+     "title": "How the team is organised",
+     "lead": "Six groups in one office, working on the same projects.",
+     "wash": false,
+     "items": [
+      {
+       "icon": "bolt",
+       "tone": 0,
+       "title": "AI and data",
+       "text": "Agents, automation and models."
+      },
+      {
+       "icon": "srv",
+       "tone": 1,
+       "title": "Software",
+       "text": "Web, mobile and back-end engineering."
+      },
+      {
+       "icon": "pen",
+       "tone": 2,
+       "title": "Product design",
+       "text": "How each screen looks, reads and works."
+      },
+      {
+       "icon": "play",
+       "tone": 3,
+       "title": "Video and animation",
+       "text": "Editing, motion and 3D, day and night."
+      },
+      {
+       "icon": "team",
+       "tone": 4,
+       "title": "Project management",
+       "text": "One contact for scope, time and quality."
+      },
+      {
+       "icon": "heart",
+       "tone": 5,
+       "title": "Client care",
+       "text": "Maintenance, support and improvements."
+      }
+     ]
+    }
+   },
+   {
+    "type": "brands",
+    "data": {
+     "title": "Our other brands",
+     "items": [
+      {
+       "icon": "play",
+       "tone": 5,
+       "title": "SparkBeta Videos",
+       "text": "Our video studio, for brands, creators and agencies.",
+       "href": "https://videos.sparkbetatech.com"
+      },
+      {
+       "icon": "pen",
+       "tone": 2,
+       "title": "Purple Finches",
+       "text": "Our creative agency, for branding, design and marketing.",
+       "href": "https://purplefinches.com"
+      }
+     ]
+    }
+   },
+   {
+    "type": "location",
+    "data": {
+     "title": "Find us in Surat"
+    }
+   },
+   {
+    "type": "notice",
+    "data": {
+     "icon": "team",
+     "tone": 4,
+     "title": "Come and work with us",
+     "text": "We are always glad to meet good engineers, designers and editors in Surat. Send your CV and one thing you are proud of making.",
+     "cta": {
+      "label": "Email hr@sparkbetatech.com",
+      "href": "mailto:hr@sparkbetatech.com"
+     },
+     "wash": false
+    }
+   },
+   {
+    "type": "cta",
+    "data": {
+     "title": "Meet the team on a call",
+     "lead": "Tell us about your work and we will bring the right people.",
+     "cta": {
+      "label": "Talk to our team",
+      "href": "/contact"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "path": "/blog",
+  "name": "Blog",
+  "kind": "company",
+  "seo": {
+   "title": "Blog: Plain Advice on AI, Software and Video | SparkBeta Tech",
+   "description": "Short, practical articles on AI agents, automation, apps, websites and video, written for people who run companies. No jargon, one idea at a time.",
+   "keyword": "AI and software blog for business owners"
+  },
+  "sections": [
+   {
+    "type": "pageHero",
+    "data": {
+     "title": "Blog",
+     "lead": "Plain advice on AI, software and video for people who run companies.",
+     "primary": {
+      "label": "",
+      "href": ""
+     },
+     "secondary": {
+      "label": "",
+      "href": ""
+     },
+     "tone": 0,
+     "scene": "none",
+     "align": "center"
+    }
+   },
+   {
+    "type": "blogList",
+    "data": {}
+   },
+   {
+    "type": "cta",
+    "data": {
+     "title": "Is there a question we should answer next?",
+     "lead": "Send it to us. If it helps other companies too, we will write about it.",
+     "cta": {
+      "label": "Ask us",
+      "href": "/contact"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "path": "/contact",
+  "name": "Contact",
+  "kind": "company",
+  "seo": {
+   "title": "Contact SparkBeta Tech, Surat | AI, Apps and Websites",
+   "description": "Tell us what you want to get done. Call, message us on WhatsApp, email or send the form. Our office is at 609-610, Cyber City, Utran, Surat.",
+   "keyword": "contact SparkBeta Tech"
+  },
+  "sections": [
+   {
+    "type": "contactHero",
+    "data": {
+     "title": "Tell us what you want to get done",
+     "lead": "A few lines are enough. We will read them and come back with useful questions.",
+     "button": "Send it to our team"
+    }
+   },
+   {
+    "type": "cards",
+    "data": {
+     "title": "What happens next",
+     "lead": "",
+     "wash": false,
+     "items": [
+      {
+       "title": "1. We reply",
+       "tone": 0,
+       "text": "A person from our team answers, with a few questions about your work.",
+       "points": [],
+       "crosses": false,
+       "icon": ""
+      },
+      {
+       "title": "2. We talk",
+       "tone": 2,
+       "text": "A free call to understand the problem and what a good result looks like.",
+       "points": [],
+       "crosses": false,
+       "icon": ""
+      },
+      {
+       "title": "3. We write it down",
+       "tone": 4,
+       "text": "You receive the scope, the steps and an estimate range to decide on.",
+       "points": [],
+       "crosses": false,
+       "icon": ""
+      }
+     ]
+    }
+   },
+   {
+    "type": "faq",
+    "data": {
+     "title": "Before you write",
+     "items": [
+      {
+       "q": "Is the first call free?",
+       "a": "Yes. It is a conversation about your problem, and you are free to take the advice elsewhere."
+      },
+      {
+       "q": "Do you sign confidentiality agreements?",
+       "a": "Yes, before you share anything private."
+      },
+      {
+       "q": "Can you work with our own developers?",
+       "a": "Yes. We can take one part of a project or work inside your team’s tools and process."
+      },
+      {
+       "q": "Do you work with companies outside India?",
+       "a": "Yes. We plan calls around your working day and write everything down."
+      }
+     ]
+    }
+   }
+  ]
+ }
+]

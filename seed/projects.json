@@ -1,0 +1,66 @@
+[
+ {
+  "slug": "payyup",
+  "name": "Payyup",
+  "text": "A friendly-bets app, explained in one screen.",
+  "url": "https://payyupapp.com",
+  "image": "/img/payyup.webp",
+  "phoneImage": "/img/payyupm.webp",
+  "tone": 0,
+  "need": "A friendly-bets app needed a site that explains itself at a glance.",
+  "built": "We built a bright, single-message website with a short introduction film, simple steps and clear rules for the community.",
+  "tags": [
+   "Website design",
+   "Development",
+   "Video section"
+  ]
+ },
+ {
+  "slug": "zenexo-fx",
+  "name": "Zenexo FX",
+  "text": "Account types, markets and sign-up for a trading brand.",
+  "url": "https://zenexofx.com",
+  "image": "/img/zenexo.webp",
+  "phoneImage": "",
+  "tone": 1,
+  "need": "A trading brand needed to look established from the first visit.",
+  "built": "We built the marketing site, with account types, market pages and a direct path to opening an account.",
+  "tags": [
+   "Website design",
+   "Development",
+   "Motion"
+  ]
+ },
+ {
+  "slug": "purple-finches",
+  "name": "Purple Finches",
+  "text": "The home of our own creative agency.",
+  "url": "https://purplefinches.com",
+  "image": "/img/purple.webp",
+  "phoneImage": "/img/purplem.webp",
+  "tone": 2,
+  "need": "Our creative agency needed a site as bold as its work.",
+  "built": "We built a dark, type-led site with moving headlines and a project gallery.",
+  "tags": [
+   "Brand",
+   "Website design",
+   "Animation"
+  ]
+ },
+ {
+  "slug": "sparkbeta-videos",
+  "name": "SparkBeta Videos",
+  "text": "Our video studio’s site, with an admin panel behind it.",
+  "url": "https://videos.sparkbetatech.com",
+  "image": "/img/wv.webp",
+  "phoneImage": "/img/vidm.webp",
+  "tone": 3,
+  "need": "Our video studio needed to win clients online and manage them in one place.",
+  "built": "We built the website, the gallery and an admin panel the studio uses every day.",
+  "tags": [
+   "Website",
+   "Admin panel",
+   "Analytics"
+  ]
+ }
+]
