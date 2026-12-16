@@ -8,7 +8,7 @@ import { AddressInput } from './AddressInput';
 import { History } from './History';
 import { Icon } from './Icon';
 import { ImageInput } from './ImageInput';
-import { Field, Label, Select, TextArea, TextInput } from './Inputs';
+import { Field, Group, Select, TextArea, TextInput } from './Inputs';
 import { More } from './More';
 import { NewDocDialog } from './NewDoc';
 import { IconPicker, TonePicker } from './Pickers';
@@ -58,7 +58,7 @@ export function PostEditor({ start, authors, categories, siteUrl, naming }: Prop
               <section className="panel pad stack">
                 <TextInput label="Title" help="The big heading of the article. Use the words your readers would use." max={70} value={content.title} onChange={(title) => set({ title })} />
                 <TextArea label="Short text" help="One or two lines shown on the blog page, under the title." max={160} rows={2} value={content.excerpt} onChange={(excerpt) => set({ excerpt })} />
-                <div className="field"><Label label="Article" help="Use Heading for each main part. Write the way you speak to a client." /><RichText value={content.html} onChange={(html) => set({ html })} /></div>
+                <Group label="Article" help="Use Heading for each main part. Write the way you speak to a client."><RichText value={content.html} onChange={(html) => set({ html })} /></Group>
               </section>
               <section className="panel pad"><LinesField label="In short" help="Three or so lines with the main points. Shown in a box at the top, so a busy reader gets the answer at once." itemLabel="Point" value={content.takeaways ?? []} onChange={(takeaways) => set({ takeaways })} /></section>
             </div>
@@ -71,9 +71,9 @@ export function PostEditor({ start, authors, categories, siteUrl, naming }: Prop
                 <Field label="Web address" help="What comes after /blog/. If you change it later, the old address sends visitors to the new one by itself.">{(id) => <input id={id} className="input" value={content.slug} onChange={(e) => set({ slug: e.target.value })} />}</Field>
               </section>
               <section className="panel pad stack">
-                <div className="field"><Label label="Colour" /><TonePicker label="Colour" value={content.tone} onChange={(t) => set({ tone: t as Post['tone'] })} /></div>
-                <Field label="Icon">{(id) => <IconPicker id={id} value={content.icon} onChange={(icon) => set({ icon })} />}</Field>
-                <Field label="Cover picture (optional)" help="Shown at the top of the article. Without one, the colour and the icon are used.">{(id) => <ImageInput id={id} value={content.cover ?? ''} onChange={(cover, m) => set({ cover, coverAlt: m?.alt || (cover ? content.coverAlt : '') })} />}</Field>
+                <Group label="Colour"><TonePicker label="Colour" value={content.tone} onChange={(t) => set({ tone: t as Post['tone'] })} /></Group>
+                <Group label="Icon"><IconPicker value={content.icon} onChange={(icon) => set({ icon })} /></Group>
+                <Group label="Cover picture (optional)" help="Shown at the top of the article. Without one, the colour and the icon are used."><ImageInput value={content.cover ?? ''} onChange={(cover, m) => set({ cover, coverAlt: m?.alt || (cover ? content.coverAlt : '') })} /></Group>
                 {content.cover && <TextInput label="What the cover shows" help="Read aloud to blind visitors and used by Google." value={content.coverAlt ?? ''} onChange={(coverAlt) => set({ coverAlt })} />}
               </section>
               <section className="panel pad stack">

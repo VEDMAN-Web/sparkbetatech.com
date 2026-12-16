@@ -4,7 +4,7 @@ import type { Field as FieldDef, Link } from '@/cms/fields';
 import { isAddressKey } from '@/lib/admin/address';
 import { AddressInput } from './AddressInput';
 import { ImageInput } from './ImageInput';
-import { Field, Label, Select, Switch, TextArea, TextInput } from './Inputs';
+import { Field, Group, Label, Select, Switch, TextArea, TextInput } from './Inputs';
 import { IconPicker, TonePicker } from './Pickers';
 import { LinesField, ListField } from './Repeater';
 
@@ -29,13 +29,13 @@ function One({ f, v, change }: { f: FieldDef; v: any; change: Change }) {
       if (f.key === 'colour') return <ColourField {...common} value={v ?? ''} onChange={set} />;
       return <TextInput {...common} max={f.max} value={v ?? ''} onChange={set} />;
     case 'textarea': return <TextArea {...common} max={f.max} value={v ?? ''} onChange={set} />;
-    case 'html': return <div className="field"><Label {...common} /><RichText value={v ?? ''} onChange={set} /></div>;
+    case 'html': return <Group {...common}><RichText value={v ?? ''} onChange={set} /></Group>;
     case 'number': return <Field {...common}>{(id) => <input id={id} className="input" type="number" step="any" min={f.min} max={f.max} value={v ?? ''} onChange={(e) => set(e.target.value === '' ? '' : Number(e.target.value))} />}</Field>;
     case 'toggle': return <Switch {...common} checked={!!v} onChange={set} />;
     case 'select': return <Select {...common} value={v ?? f.options[0].value} onChange={set} options={f.options} />;
-    case 'tone': return <div className="field"><Label {...common} /><TonePicker label={f.label} value={v ?? 0} onChange={set} /></div>;
-    case 'icon': return <Field {...common}>{(id) => <IconPicker id={id} value={v ?? ''} onChange={set} />}</Field>;
-    case 'image': return <Field {...common}>{(id) => <ImageInput id={id} value={v ?? ''} onChange={(src) => set(src)} />}</Field>;
+    case 'tone': return <Group {...common}><TonePicker label={f.label} value={v ?? 0} onChange={set} /></Group>;
+    case 'icon': return <Group {...common}><IconPicker value={v ?? ''} onChange={set} /></Group>;
+    case 'image': return <Group {...common}><ImageInput value={v ?? ''} onChange={(src) => set(src)} /></Group>;
     case 'link': return <LinkField {...common} value={v ?? { label: '', href: '' }} onChange={set} />;
     case 'lines': return <LinesField {...common} itemLabel={f.itemLabel} value={v ?? []} onChange={set} />;
     case 'list': return <ListField f={f} value={v ?? []} onChange={set} />;

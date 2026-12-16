@@ -3,7 +3,7 @@ import type { Seo } from '@/cms/types';
 import { DESCRIPTION, fullTitle, lengthNote, TITLE, type Naming } from '@/lib/admin/seo-rules';
 import { AddressInput } from './AddressInput';
 import { ImageInput } from './ImageInput';
-import { Field, Switch, TextArea, TextInput } from './Inputs';
+import { Field, Group, Switch, TextArea, TextInput } from './Inputs';
 
 type Props = { value: Seo; onChange: (v: Seo) => void; path: string; siteUrl: string; naming: Naming; fallbackTitle: string };
 
@@ -31,7 +31,7 @@ export function SeoForm({ value, onChange, path, siteUrl, naming, fallbackTitle 
         <TextArea label="Google description" help="The two grey lines under the title. Say what the visitor gets. 120 to 155 letters is best." max={DESCRIPTION.max} value={value.description} onChange={(v) => set('description', v)} />
         <Meter length={value.description.length} rule={DESCRIPTION} />
       </div>
-      <Field label="Share picture" help="Shown when someone shares this page on WhatsApp or LinkedIn. Leave it empty and one is made from the title.">{(id) => <ImageInput id={id} value={value.image ?? ''} onChange={(v) => set('image', v)} />}</Field>
+      <Group label="Share picture" help="Shown when someone shares this page on WhatsApp or LinkedIn. Leave it empty and one is made from the title."><ImageInput value={value.image ?? ''} onChange={(v) => set('image', v)} /></Group>
       <Switch label="Hide from Google" help="The page still works for people who have the link, but Google will not show it." checked={!!value.noindex} onChange={(v) => set('noindex', v)} />
       <TextInput label="Target search" help="What people would type in Google to find this page. Only a note for your team. Visitors never see it." value={value.keyword ?? ''} onChange={(v) => set('keyword', v)} />
       <Field label="Main copy of this page (rarely needed)" help="Only when the same text is also on another page. Choose that other page here, so Google knows which one to show.">{(id) => <AddressInput id={id} value={value.canonical ?? ''} onChange={(v) => set('canonical', v)} />}</Field>

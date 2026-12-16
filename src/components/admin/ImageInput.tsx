@@ -6,7 +6,7 @@ import { MediaPicker, mediaUrl, type MediaItem } from './MediaPicker';
 import { Thumb } from './Thumb';
 
 /** A picture field: shows it, changes it, and lets you describe it. */
-export function ImageInput({ id, value, onChange }: { id?: string; value: string; onChange: (v: string, picked?: MediaItem) => void }) {
+export function ImageInput({ value, onChange }: { value: string; onChange: (v: string, picked?: MediaItem) => void }) {
   const { fail } = useFeedback();
   const [open, setOpen] = useState(false);
   const [item, setItem] = useState<MediaItem | null>(null);
@@ -25,7 +25,7 @@ export function ImageInput({ id, value, onChange }: { id?: string; value: string
       <Thumb src={value} />
       <div className="stack grow" style={{ gap: 8 }}>
         <div className="row">
-          <button id={id} type="button" className="btn sm" onClick={() => setOpen(true)}>{value ? 'Change' : 'Choose a picture'}</button>
+          <button type="button" className="btn sm" onClick={() => setOpen(true)}>{value ? 'Change' : 'Choose a picture'}</button>
           {value && <button type="button" className="btn sm" onClick={() => onChange('')}>Remove</button>}
         </div>
         {file && item?.file === file && <input className="input" aria-label="What the picture shows" placeholder="What does it show? For blind visitors and Google" value={item.alt} onChange={(e) => setItem({ ...item, alt: e.target.value })} onBlur={saveAlt} />}

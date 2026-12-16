@@ -16,13 +16,13 @@ export function TonePicker({ value, onChange, label }: { value: number; onChange
   );
 }
 
-export function IconPicker({ id, value, onChange }: { id?: string; value: string; onChange: (v: string) => void }) {
+export function IconPicker({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   const [open, setOpen] = useState(false);
   return (
     <div className="stack" style={{ gap: 8 }}>
       <div className="row">
         <span className="picked">{value && <Icon name={value} size={22} />}</span>
-        <button id={id} type="button" className="btn" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Close' : value ? 'Change icon' : 'Choose an icon'}</button>
+        <button type="button" className="btn" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Close' : value ? 'Change icon' : 'Choose an icon'}</button>
       </div>
       {open && (
         <div className="icons" role="radiogroup" aria-label="Icons">

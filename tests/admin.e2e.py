@@ -4,9 +4,13 @@ Needs MongoDB (MONGODB_URI) and Python Playwright with Chromium. It uses its own
 database and upload folder, starts its own server on port 3500 and stops it again.
 
     python3 tests/admin.e2e.py
+
+To check a finished build instead, put its start command in E2E_SERVER:
+
+    E2E_SERVER="node .next/standalone/server.js" python3 tests/admin.e2e.py
 """
-import json, os, re, socket, subprocess, tempfile, time, urllib.request
-from datetime import datetime, timedelta
+import json, os, re, shlex, socket, subprocess, tempfile, time, urllib.request
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
@@ -17,7 +21,8 @@ OWNER = {'name': 'Olive Owner', 'email': 'owner@example.test', 'password': 'owne
 EDITOR = {'name': 'Eddie Editor', 'email': 'editor@example.test', 'password': 'editor test password'}
 LOCAL = dict(l.strip().split('=', 1) for l in (ROOT / '.env.local').read_text().splitlines() if '=' in l) if (ROOT / '.env.local').exists() else {}
 ENV = {**os.environ, 'MONGODB_URI': os.environ.get('MONGODB_URI') or LOCAL.get('MONGODB_URI', 'mongodb://127.0.0.1:27017'), 'MONGODB_DB': 'sbt_admin_e2e',
-       'SITE_URL': BASE, 'SETUP_TOKEN': 'e2e-setup-token', 'SESSION_SECRET': 'e2e-session-secret', 'UPLOAD_DIR': tempfile.mkdtemp(), 'META_ACCESS_TOKEN': ''}
+       'SITE_URL': BASE, 'SETUP_TOKEN': 'e2e-setup-token', 'SESSION_SECRET': 'e2e-session-secret', 'UPLOAD_DIR': tempfile.mkdtemp(), 'META_ACCESS_TOKEN': '', 'CRON_SECRET': 'e2e-cron',
+       'ADMIN_HOST': f'localhost:{PORT}', 'PORT': str(PORT), 'HOSTNAME': '127.0.0.1'}
 
 
 def mongo(code):
@@ -54,6 +59,12 @@ def login(page, who):
 
 toast = lambda page, text: expect(page.locator('.toast', has_text=text).last).to_be_visible(timeout=15000)
 button = lambda page, name: page.get_by_role('button', name=name, exact=True)
+
+
+def public(path='/'):
+    """A page as a visitor gets it, on the website's own address."""
+    with urllib.request.urlopen(f'http://127.0.0.1:{PORT}{path}') as r:
+        return r.read().decode()
 
 
 def setup_and_login(page):
@@ -104,6 +115,9 @@ def edit_homepage(page):
     want = first[:]
     want[i - 1], want[i] = want[i], want[i - 1]
     check('section moved with the arrow, order is in the database', types() == want)
+    titles = [s['data']['title'] for s in home()['sections'] if s['type'] in ('servicesGrid', 'teamTabs')]
+    html = public()
+    check('the public homepage shows the new order', 0 < html.index(f'>{titles[0]}<') < html.index(f'>{titles[1]}<'))
 
     grip = button(page, 'Drag Steps').bounding_box()
     goal = button(page, 'Drag Built by us').bounding_box()
@@ -121,6 +135,8 @@ def edit_homepage(page):
 
     page.locator('.section[data-type=homeHero] .item-open').click()
     page.get_by_label('Main heading').fill('A heading from the test')
+    expect(page.frame_locator('iframe').locator('h1')).to_contain_text('A heading from the test', timeout=20000)
+    check('preview shows changes before they are saved', 'A heading from the test' not in public())
     button(page, 'Save draft').click()
     toast(page, 'Visitors still see the old version')
     check('a draft does not change the website', home()['sections'][0]['data']['title'] != 'A heading from the test')
@@ -128,7 +144,7 @@ def edit_homepage(page):
     expect(page.get_by_text('saved changes that visitors cannot see yet')).to_be_visible()
     button(page, 'Publish').click()
     toast(page, 'Published')
-    check('publish puts the draft on the website', home()['sections'][0]['data']['title'] == 'A heading from the test' and mongo("d.collection('drafts').countDocuments()") == 0)
+    check('publish puts the draft on the website', 'A heading from the test' in re.sub('<[^>]+>', '', public()) and home()['sections'][0]['data']['title'] == 'A heading from the test' and mongo("d.collection('drafts').countDocuments()") == 0)
 
     n = len(home()['sections'])
     button(page, 'Add a section').click()
@@ -245,12 +261,15 @@ def blog(page, m):
     button(page, 'Choose a picture').click()
     page.locator('.media button').first.click()
     page.get_by_label('What the cover shows').fill('A plain colour')
-    later = (datetime.utcnow() + timedelta(hours=5, minutes=30, days=2)).strftime('%Y-%m-%dT%H:%M')
+    later = (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30, days=2)).strftime('%Y-%m-%dT%H:%M')
     page.get_by_label('Date').fill(later)
     button(page, 'Schedule').click()
     toast(page, 'Scheduled')
     p = mongo(f"d.collection('posts').findOne({{_id:new ObjectId('{pid}')}})")
     check('post is written and scheduled', p['status'] == 'scheduled' and '<h2>First part</h2>' in p['html'] and '<strong>Strong words.</strong>' in p['html'])
+    mongo(f"d.collection('posts').updateOne({{_id:new ObjectId('{pid}')}},{{$set:{{publishedAt:new Date(Date.now()-1000)}}}})")
+    cron = lambda key: page.request.post(f'{BASE}/api/admin/publish-due', headers={'Authorization': f'Bearer {key}'})
+    check('a scheduled post goes live on its time', cron('wrong').status == 401 and cron('e2e-cron').json()['published'] == 1 and 'A post from the test' in public('/blog'))
     check('uploaded picture is used in the post', f"/media/{m['file']}" in p['html'] and p['cover'] == f"/media/{m['file']}")
     check('a used picture cannot be deleted', api(page, 'DELETE', f"media/{m['_id']}")[0] == 400)
     c = {k: v for k, v in p.items() if k not in ('_id', 'status')}
@@ -382,7 +401,8 @@ def screens(page):
     button(page, 'Open the menu').click()
     page.get_by_role('link', name='Pages').click()
     page.wait_for_url(f'{BASE}/admin/pages')
-    check('phone menu opens and closes', not page.locator('.shell.open').count())
+    expect(page.locator('.shell.open')).to_have_count(0)
+    check('phone menu opens and closes', True)
 
 
 def main():
@@ -391,7 +411,7 @@ def main():
             raise SystemExit(f'Port {PORT} is in use. Stop that server first.')
     subprocess.run(['node', 'scripts/seed.mjs', '--reset'], cwd=ROOT, env=ENV, check=True, stdout=subprocess.DEVNULL)
     log = open(Path(tempfile.gettempdir()) / 'admin-e2e-server.log', 'w')
-    server = subprocess.Popen(['node', 'node_modules/next/dist/bin/next', 'dev', '-p', str(PORT)], cwd=ROOT, env=ENV, stdout=log, stderr=log)
+    server = subprocess.Popen(shlex.split(os.environ.get('E2E_SERVER', f'node node_modules/next/dist/bin/next dev -p {PORT}')), cwd=ROOT, env=ENV, stdout=log, stderr=log)
     try:
         for _ in range(60):
             try:
