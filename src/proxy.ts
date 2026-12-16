@@ -5,7 +5,7 @@ import { db } from '@/lib/db';
 // addresses, sends old addresses to new ones, and catches addresses that do not exist.
 export const config = { matcher: '/((?!_next/|img/|media/).*)' };
 
-const FILES = new Set(['/favicon.ico', '/icon.svg', '/icon-512.png', '/apple-icon.png', '/robots.txt', '/sitemap.xml', '/rss.xml', '/site.js']);
+const FILES = new Set(['/favicon.ico', '/icon.svg', '/icon-512.png', '/apple-icon.png', '/robots.txt', '/sitemap.xml', '/rss.xml', '/site.js', '/threads.js']);
 type Rule = { to: string; code: number };
 type Known = { at: number; paths: Set<string>; rules: Map<string, Rule> };
 let known: Known | null = null;

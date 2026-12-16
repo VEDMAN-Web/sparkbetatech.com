@@ -19,7 +19,7 @@ const config: NextConfig = {
           { key: 'Strict-Transport-Security', value: 'max-age=31536000' }
         ]
       },
-      { source: '/site.js', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+      { source: '/:file(site|threads).js', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
       { source: '/img/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000' }] }
     ];
   }
