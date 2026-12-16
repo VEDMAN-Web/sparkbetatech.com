@@ -1,5 +1,7 @@
 // One-time content change: text for the video row on the video page, only where nobody wrote something else yet.
+import fs from 'node:fs';
 import { MongoClient } from 'mongodb';
+for (const f of ['.env', '.env.local']) if (fs.existsSync(f)) process.loadEnvFile(f);
 const client = await new MongoClient(process.env.MONGODB_URI).connect();
 const pages = client.db(process.env.MONGODB_DB).collection('pages');
 for (const page of await pages.find({ 'sections.type': 'videoStrip' }).toArray()) {
