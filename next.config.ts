@@ -5,7 +5,7 @@ const config: NextConfig = {
   poweredByHeader: false,
   skipTrailingSlashRedirect: true, // src/proxy.ts does this in one step together with the redirects
   serverExternalPackages: ['mongodb', 'sharp', 'sanitize-html'],
-  images: { formats: ['image/avif', 'image/webp'], deviceSizes: [390, 640, 828, 1080, 1440, 1920], imageSizes: [64, 104, 128, 210, 320], minimumCacheTTL: 2678400 },
+  images: { formats: ['image/webp'], deviceSizes: [390, 640, 828, 1080, 1440, 1920], imageSizes: [64, 104, 128, 210, 320], minimumCacheTTL: 2678400 },
   async headers() {
     return [
       {
