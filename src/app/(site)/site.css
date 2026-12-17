@@ -330,16 +330,6 @@
     opacity: 0.25;
   }
 }
-@keyframes rvl {
-  0% {
-    opacity: 0;
-    translate: 0 46px;
-  }
-  to {
-    opacity: 1;
-    translate: 0 0;
-  }
-}
 @keyframes bk {
   0%,
   92%,
@@ -4708,26 +4698,7 @@ summary:focus-visible {
   margin-top: 72px;
   border-top: 1px solid #e0dff2;
 }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .fc,
-    .hd,
-    .hwv li,
-    .in7 > div,
-    .rs,
-    .rv > *,
-    .sv > li,
-    .vd {
-      animation: rvl linear both;
-      animation-timeline: view();
-      animation-range: entry 0%entry 60%;
-    }
-  }
-}
 @media (max-width: 980px) {
-  .sw > * {
-    animation: none !important;
-  }
   .cp7.mo {
     display: inline-flex !important;
   }
@@ -5991,19 +5962,6 @@ summary:focus-visible {
 }
 .sv > li:hover .h3 svg {
   transform: translateX(4px);
-}
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .fq9,
-    .it9 li,
-    .nx9 a,
-    .rv9,
-    .two9 > * {
-      animation: rvl linear both;
-      animation-timeline: view();
-      animation-range: entry 0%entry 55%;
-    }
-  }
 }
 @media (max-width: 980px) {
   .h9g {
@@ -8353,6 +8311,15 @@ html {
     border-radius: 19px;
   }
 }
+/* The drawing at the top is only a picture. Without this its moving layers lie over the
+   buttons and catch every click. */
+.sc,
+.sc *,
+.bgt,
+.hwl,
+.stg {
+  pointer-events: none;
+}
 /* Homepage threads: each layer is drawn at double size and shown at half, so the lines stay
    sharp while they sway. Screens with more pixels than this are sharp by themselves. */
 @media (max-resolution: 1.49dppx) {
@@ -8562,5 +8529,322 @@ main > article {
   }
   .in {
     font-size: 17px;
+  }
+}
+
+/* ============================== Movement ==============================
+   Only transform, opacity and clip-path move here: the graphics chip does that
+   without any work for the page. src/components/site/reveal.ts starts the
+   entrances. Nothing moves for people who switched animations off. */
+:root {
+  --ease: cubic-bezier(0.2, 0.75, 0.2, 1);
+  --spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* From one page to the next: a short fade, so the menu seems to stay where it is.
+     (Naming the menu for the change would switch off its frosted glass.) */
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(root) {
+    animation-duration: 0.22s;
+  }
+
+  /* Top of a page, once when it opens */
+  .hero .h1,
+  .h9 .h1 {
+    animation: enter 0.75s var(--ease) both;
+  }
+  .hero .lead,
+  .h9 .lead,
+  .h9 .ah9 > p {
+    animation: enter 0.75s 0.09s var(--ease) both;
+  }
+  .hero .bt2,
+  .h9 .bt2 {
+    animation: enter 0.75s 0.18s var(--ease) both;
+  }
+  .h9 .hst,
+  .h9 .fc {
+    animation: enter-side 0.9s 0.1s var(--ease) both;
+  }
+  .hero .sts {
+    animation: enter 0.8s 0.3s var(--ease) both;
+  }
+
+  /* While scrolling */
+  [class*='mv-']:not(.go-in),
+  .wds:not(.go-in) > span {
+    opacity: 0;
+  }
+  .go-in[class*='mv-'] {
+    animation: mv-up 0.7s var(--w, 0ms) var(--ease) both;
+  }
+  .go-in.mv-card {
+    animation-name: mv-card;
+  }
+  .go-in.mv-left {
+    animation-name: mv-left;
+  }
+  .go-in.mv-right {
+    animation-name: mv-right;
+    animation-duration: 0.85s;
+  }
+  .go-in.mv-pop {
+    animation-name: mv-pop;
+  }
+  .go-in.mv-spring {
+    animation: mv-spring 0.5s var(--w, 0ms) var(--spring) both;
+  }
+  .go-in.mv-wipe {
+    animation-name: mv-wipe;
+  }
+  .go-in.mv-line {
+    transform-origin: 0 50%;
+    animation: mv-line 1.3s 0.15s ease-in-out both;
+  }
+  .wds > span {
+    display: inline-block;
+  }
+  .wds.go-in > span {
+    animation: mv-word 0.6s var(--w, 0ms) var(--ease) both;
+  }
+
+  /* An entrance is finished even when its section has left the screen again. */
+  .off .go-in,
+  .off .wds > span {
+    animation-play-state: running !important;
+  }
+
+  /* Buttons: a shine passes over the main one, the arrow moves, a press is felt. */
+  .b1 {
+    position: relative;
+    overflow: hidden;
+  }
+  .b1::after {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 46%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+    transform: translateX(-130%) skewX(-18deg);
+    pointer-events: none;
+  }
+  .b1:hover::after {
+    transform: translateX(330%) skewX(-18deg);
+    transition: transform 0.7s ease-out;
+  }
+  .b:active,
+  .ar:active,
+  .nx9 a:active,
+  .jb a:active,
+  .al9 a:active,
+  .tb button:active {
+    transform: scale(0.97);
+    transition-duration: 0.06s;
+  }
+  .ar {
+    transition: transform 0.2s;
+  }
+  .ar:hover {
+    transform: scale(1.07);
+  }
+  .nx9 a,
+  .al9 a {
+    transition:
+      transform 0.25s var(--ease),
+      box-shadow 0.25s;
+  }
+  .nx9 a:hover,
+  .al9 a:hover {
+    transform: translateY(-3px);
+  }
+  .nx9 a > svg,
+  .vs9 svg,
+  .gob svg {
+    transition: transform 0.25s var(--ease);
+  }
+  .nx9 a:hover > svg {
+    transform: translateX(5px);
+  }
+  .vs9:hover svg,
+  .pj:hover .gob svg {
+    transform: translate(2px, -2px);
+  }
+  .ah9 .vs9:hover svg {
+    transform: translateX(-4px);
+  }
+  .ic9 svg {
+    transition: transform 0.35s var(--spring);
+  }
+  a:hover .ic9 svg,
+  .sv > li:hover .ic9 svg {
+    transform: scale(1.16) rotate(-6deg);
+  }
+  .ar9.ph img,
+  .in7 img,
+  .reel img {
+    transition: transform 0.6s var(--ease);
+  }
+  .al9 a:hover .ar9.ph img,
+  .in7 > div:hover img,
+  .reel:hover img {
+    transform: scale(1.06);
+  }
+  .foot a {
+    transition: translate 0.2s var(--ease);
+  }
+  .foot .fg a:hover {
+    translate: 4px 0;
+  }
+
+  /* Phone menu and answers open softly */
+  .mn[open] > div {
+    transform-origin: 100% 0;
+    animation: menu-in 0.24s var(--ease) both;
+  }
+  .fq9 details,
+  .mn {
+    interpolate-size: allow-keywords;
+  }
+  .fq9 details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      block-size 0.3s var(--ease),
+      opacity 0.3s,
+      content-visibility 0.3s allow-discrete;
+  }
+  .fq9 details[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+  .say:not(:empty) {
+    animation: enter 0.4s var(--ease) both;
+  }
+
+  /* Follows the scrolling: a line that fills while reading, and depth at the top of a page */
+  @supports (animation-timeline: scroll()) {
+    body::before {
+      content: '';
+      position: fixed;
+      z-index: 50;
+      inset: 0 0 auto;
+      height: 3px;
+      background: linear-gradient(90deg, #2f86f6, #5b5cf0, #a24df0, #f2559b);
+      transform-origin: 0 0;
+      pointer-events: none;
+      animation: read linear both;
+      animation-timeline: scroll(root);
+    }
+    .h9 .bgt {
+      animation: drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 900px;
+    }
+  }
+}
+/* Starts slightly visible, so the browser counts the heading as shown from the first moment */
+@keyframes enter {
+  from {
+    opacity: 0.12;
+    transform: translateY(24px);
+  }
+}
+@keyframes enter-side {
+  from {
+    opacity: 0.12;
+    transform: translateX(44px) scale(0.97);
+  }
+}
+@keyframes mv-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+@keyframes mv-card {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translateY(40px) rotateX(-9deg) scale(0.96);
+  }
+}
+@keyframes mv-left {
+  from {
+    opacity: 0;
+    transform: translateX(-42px);
+  }
+}
+@keyframes mv-right {
+  from {
+    opacity: 0;
+    transform: translateX(48px) scale(0.98);
+  }
+}
+@keyframes mv-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+}
+@keyframes mv-spring {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+@keyframes mv-wipe {
+  from {
+    opacity: 1;
+    clip-path: inset(0 100% 0 0 round 22px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 22px);
+  }
+}
+@keyframes mv-line {
+  from {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+}
+@keyframes mv-word {
+  from {
+    opacity: 0;
+    transform: translateY(0.7em);
+  }
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(-8px);
+  }
+}
+@keyframes read {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes drift {
+  to {
+    transform: translateY(70px);
+  }
+}
+/* On phones things come from below: from the side they would leave the screen. */
+@media (max-width: 980px) {
+  .go-in.mv-left,
+  .go-in.mv-right {
+    animation-name: mv-up;
+  }
+  .h9 .hst,
+  .h9 .fc {
+    animation-name: enter;
+  }
+}
+@media print {
+  [class*='mv-'],
+  .wds > span {
+    opacity: 1 !important;
   }
 }
