@@ -85,6 +85,13 @@ const CHANGES = {
     const about = await db.collection('pages').findOne({ path: '/about' });
     const sections = about?.sections.map((x) => (x.type === 'notice' && x.data.cta?.href === 'mailto:hr@sparkbetatech.com' ? { ...x, data: { ...x.data, cta: { label: 'See careers', href: '/careers' } } } : x));
     if (sections) await db.collection('pages').updateOne({ _id: about._id }, { $set: { sections, updatedAt: now } });
+  },
+  // Seven vacancies open, in this order. Other vacancies stay as they are, below them.
+  'vacancies-2026-12-18': async () => {
+    const jobs = db.collection('jobs'), open = JSON.parse(fs.readFileSync('seed/jobs.json', 'utf8')).filter((j) => !j.hidden), slugs = open.map((j) => j.slug);
+    for (const [i, j] of open.entries()) await jobs.updateOne({ slug: j.slug }, { $set: { ...j, order: i, createdAt: now, updatedAt: now } }, { upsert: true });
+    let n = open.length;
+    for (const j of await jobs.find({ slug: { $nin: slugs } }).sort({ order: 1 }).toArray()) await jobs.updateOne({ _id: j._id }, { $set: { order: n++ } });
   }
 };
 for (const [name, run] of Object.entries(CHANGES)) {

@@ -1,5 +1,203 @@
 [
  {
+  "slug": "executive-assistant",
+  "title": "Executive Assistant",
+  "department": "Operations",
+  "kind": "full",
+  "place": "office",
+  "city": "Surat",
+  "experience": "Freshers and experienced",
+  "openings": 1,
+  "salary": "",
+  "closes": "",
+  "text": "You will help run the daily operations of the company: people, projects, meetings and follow-ups. You work closely with management and every team.",
+  "duties": [
+   "Plan meetings, take notes and follow up until things are done",
+   "Keep records, reports and trackers up to date",
+   "Pass information between management, teams and clients"
+  ],
+  "needs": [
+   "Well organised, and you finish what you start",
+   "Good spoken and written English, Hindi and Gujarati",
+   "Comfortable with Excel or Google Sheets"
+  ],
+  "plus": [
+   "Experience in an IT company or in operations"
+  ],
+  "tone": 2,
+  "icon": "cal",
+  "hidden": false
+ },
+ {
+  "slug": "business-development-executive",
+  "title": "Business Development Executive (BDE)",
+  "department": "Sales",
+  "kind": "full",
+  "place": "office",
+  "city": "Surat",
+  "experience": "Freshers and experienced",
+  "openings": 1,
+  "salary": "",
+  "closes": "",
+  "text": "You will find new clients in India and abroad, understand what they need and bring them together with our team.",
+  "duties": [
+   "Find and contact possible clients online",
+   "Understand what a client needs and prepare proposals with the team",
+   "Follow up and keep every lead up to date"
+  ],
+  "needs": [
+   "Clear and confident English, spoken and written",
+   "You enjoy talking to people and keep following up"
+  ],
+  "plus": [
+   "Experience selling IT, software or video services"
+  ],
+  "tone": 3,
+  "icon": "up",
+  "hidden": false
+ },
+ {
+  "slug": "video-editor",
+  "title": "Video Editor",
+  "department": "Video and animation",
+  "kind": "full",
+  "place": "office",
+  "city": "Surat",
+  "experience": "Freshers and experienced",
+  "openings": 1,
+  "salary": "",
+  "closes": "",
+  "text": "You will edit ads, reels and product videos for brands and creators in India and abroad.",
+  "duties": [
+   "Cut short and long videos from raw footage",
+   "Add captions, sound and motion graphics",
+   "Work with comments from clients"
+  ],
+  "needs": [
+   "Premiere Pro or DaVinci Resolve, and After Effects",
+   "A showreel or links to your edits"
+  ],
+  "plus": [
+   "Experience with AI video tools"
+  ],
+  "tone": 4,
+  "icon": "play",
+  "hidden": false
+ },
+ {
+  "slug": "graphic-designer",
+  "title": "Graphic Designer",
+  "department": "Design",
+  "kind": "full",
+  "place": "office",
+  "city": "Surat",
+  "experience": "Freshers and experienced",
+  "openings": 1,
+  "salary": "",
+  "closes": "",
+  "text": "You will design social media posts, ads, brand material and website graphics for our clients and for us.",
+  "duties": [
+   "Design posts, banners, thumbnails and brochures",
+   "Prepare graphics for websites, apps and videos",
+   "Work with comments and keep each brand consistent"
+  ],
+  "needs": [
+   "Photoshop and Illustrator, or similar tools",
+   "A portfolio or a few samples of your work"
+  ],
+  "plus": [
+   "Figma, motion graphics or AI image tools"
+  ],
+  "tone": 1,
+  "icon": "pen",
+  "hidden": false
+ },
+ {
+  "slug": "mern-stack-developer-intern",
+  "title": "MERN Stack Developer Intern",
+  "department": "Software",
+  "kind": "intern",
+  "place": "office",
+  "city": "Surat",
+  "experience": "Students and freshers",
+  "openings": 1,
+  "salary": "",
+  "closes": "",
+  "text": "You will learn how real web projects are built by working beside our developers with MongoDB, Express, React and Node.js.",
+  "duties": [
+   "Build small features and fix problems in real projects",
+   "Test websites before they go live",
+   "Learn from code reviews by our developers"
+  ],
+  "needs": [
+   "Basics of JavaScript, React and Node.js",
+   "At least one small project you can show and explain"
+  ],
+  "plus": [
+   "Next.js, TypeScript or Git"
+  ],
+  "tone": 0,
+  "icon": "web",
+  "hidden": false
+ },
+ {
+  "slug": "flutter-developer-intern",
+  "title": "Flutter Developer Intern",
+  "department": "Software",
+  "kind": "intern",
+  "place": "office",
+  "city": "Surat",
+  "experience": "Students and freshers",
+  "openings": 1,
+  "salary": "",
+  "closes": "",
+  "text": "You will learn to build iPhone and Android apps with Flutter, working beside our app developers on real projects.",
+  "duties": [
+   "Build app screens and small features",
+   "Connect screens to data from the server",
+   "Test apps on different phones and fix problems"
+  ],
+  "needs": [
+   "Basics of Dart and Flutter",
+   "At least one small app you can show and explain"
+  ],
+  "plus": [
+   "Firebase, Git or an app in a store"
+  ],
+  "tone": 5,
+  "icon": "phone",
+  "hidden": false
+ },
+ {
+  "slug": "project-coordinator-intern",
+  "title": "Project Coordinator Intern",
+  "department": "Project management",
+  "kind": "intern",
+  "place": "office",
+  "city": "Surat",
+  "experience": "Students and freshers",
+  "openings": 1,
+  "salary": "",
+  "closes": "",
+  "text": "You will learn how software and video projects are run, by helping our project managers keep work on time and everyone informed.",
+  "duties": [
+   "Update task lists, notes and timelines",
+   "Follow up with designers, developers and editors",
+   "Help check finished work before it goes to the client"
+  ],
+  "needs": [
+   "Good spoken and written English",
+   "Well organised and comfortable asking questions",
+   "Comfortable with Excel or Google Sheets"
+  ],
+  "plus": [
+   "Interest in technology, apps or websites"
+  ],
+  "tone": 2,
+  "icon": "check",
+  "hidden": false
+ },
+ {
   "slug": "full-stack-developer",
   "title": "Full Stack Developer",
   "department": "Software",
@@ -26,34 +224,6 @@
   ],
   "tone": 0,
   "icon": "srv",
-  "hidden": true
- },
- {
-  "slug": "video-editor",
-  "title": "Video Editor",
-  "department": "Video and animation",
-  "kind": "full",
-  "place": "office",
-  "city": "Surat",
-  "experience": "1 year or more",
-  "openings": 1,
-  "salary": "",
-  "closes": "",
-  "text": "You will edit ads, reels and product videos for brands and creators in India and abroad.",
-  "duties": [
-   "Cut short and long videos from raw footage",
-   "Add captions, sound and motion graphics",
-   "Work with comments from clients"
-  ],
-  "needs": [
-   "Premiere Pro or DaVinci Resolve, and After Effects",
-   "A showreel or links to your edits"
-  ],
-  "plus": [
-   "Experience with AI video tools"
-  ],
-  "tone": 3,
-  "icon": "play",
   "hidden": true
  },
  {
