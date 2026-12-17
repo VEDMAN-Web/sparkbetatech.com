@@ -10,7 +10,8 @@ function breaks() {
   return new Map(list.split(' ').filter(Boolean).map((w) => [w.replace(/-/g, ''), w.split('-')]));
 }
 
-export function fitText(root: HTMLElement) {
+/** `topReady` is called once the texts at the top of the page have their final line breaks. */
+export function fitText(root: HTMLElement, topReady: () => void) {
   const HY = breaks();
   const pen = document.createElement('canvas').getContext('2d')!;
   let width = 0;
@@ -83,7 +84,8 @@ export function fitText(root: HTMLElement) {
     const sizes = list.map((e) => e.clientWidth), looks = list.map(look); // read everything first, then write
     // A few at a time, so a tap or scroll never waits for this.
     let i = 0;
-    const slice = () => { const t = performance.now(); while (i < list.length && performance.now() - t < 12) fitOne(list[i], sizes[i], looks[i++]); if (i < list.length) setTimeout(slice); };
+    const top = list.filter((e) => e.closest('.hero,.h9')).length;
+    const slice = () => { const t = performance.now(); while (i < list.length && performance.now() - t < 12) fitOne(list[i], sizes[i], looks[i++]); if (i >= top) topReady(); if (i < list.length) setTimeout(slice); };
     slice();
   }
   document.fonts.ready.then(() => {

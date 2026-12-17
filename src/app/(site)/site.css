@@ -8550,26 +8550,109 @@ main > article {
     animation-duration: 0.22s;
   }
 
-  /* Top of a page, once when it opens */
-  .hero .h1,
+  /* Top of a page, once when it opens. It holds still while html has "wait". */
+  .hero .h1 > span {
+    display: inline-block;
+    animation: word-in 0.7s var(--w, 0ms) var(--ease) backwards;
+  }
   .h9 .h1 {
-    animation: enter 0.75s var(--ease) both;
+    animation: enter 0.75s var(--ease) backwards;
   }
   .hero .lead,
   .h9 .lead,
   .h9 .ah9 > p {
-    animation: enter 0.75s 0.09s var(--ease) both;
+    animation: enter 0.75s 0.09s var(--ease) backwards;
+  }
+  .hero .lead {
+    animation-delay: 0.2s;
   }
   .hero .bt2,
   .h9 .bt2 {
-    animation: enter 0.75s 0.18s var(--ease) both;
+    animation: enter 0.75s 0.18s var(--ease) backwards;
+  }
+  .hero .bt2 {
+    animation-delay: 0.3s;
   }
   .h9 .hst,
   .h9 .fc {
-    animation: enter-side 0.9s 0.1s var(--ease) both;
+    animation: enter-side 0.9s 0.1s var(--ease) backwards;
   }
   .hero .sts {
-    animation: enter 0.8s 0.3s var(--ease) both;
+    animation: enter 0.8s 0.3s var(--ease) backwards;
+  }
+  main > :first-child {
+    animation: enter 0.8s 0.3s var(--ease) backwards;
+  }
+  .wait .top,
+  .wait .hero *,
+  .wait .h9 *,
+  .wait main > :first-child {
+    animation-play-state: paused !important;
+  }
+
+  /* First page of a visit: the menu comes down, the logo appears, then the threads
+     colour by colour, and the small cards and numbers follow. */
+  .first .bar {
+    animation: bar-in 0.7s var(--ease) backwards;
+  }
+  .first .hero .sts {
+    animation-delay: 0.7s;
+  }
+  .first .hero ~ main > :first-child {
+    animation-delay: 0.85s;
+  }
+  .first .orb {
+    transition:
+      opacity 0.3s 0.15s,
+      scale 0.7s 0.15s var(--spring);
+  }
+  .first .th {
+    /* Only a fade, one group of lines after another. Stretching them would leave the lines
+       soft, and uncovering them would cost the computer a lot of work. */
+    transition: opacity 0.8s calc(0.4s + var(--q, 0) * 0.16s) ease-out;
+  }
+  .first .th.q1 {
+    --q: 1;
+  }
+  .first .th.q2 {
+    --q: 2;
+  }
+  .first .th.q3 {
+    --q: 3;
+  }
+  .first .cp7 {
+    transition:
+      opacity 0.35s calc(0.75s + var(--o7, 0) * 70ms),
+      scale 0.5s calc(0.75s + var(--o7, 0) * 70ms) var(--spring);
+  }
+  .first .cp7:nth-of-type(7n + 2) {
+    --o7: 1;
+  }
+  .first .cp7:nth-of-type(7n + 3) {
+    --o7: 2;
+  }
+  .first .cp7:nth-of-type(7n + 4) {
+    --o7: 3;
+  }
+  .first .cp7:nth-of-type(7n + 5) {
+    --o7: 4;
+  }
+  .first .cp7:nth-of-type(7n + 6) {
+    --o7: 5;
+  }
+  .first .cp7:nth-of-type(7n + 7) {
+    --o7: 6;
+  }
+  .wait.first .orb {
+    opacity: 0;
+    scale: 0.5;
+  }
+  .wait.first .th {
+    opacity: 0;
+  }
+  .wait.first .cp7 {
+    opacity: 0;
+    scale: 0.7;
   }
 
   /* While scrolling */
@@ -8745,16 +8828,28 @@ main > article {
     }
   }
 }
-/* Starts slightly visible, so the browser counts the heading as shown from the first moment */
+@keyframes word-in {
+  from {
+    opacity: 0.01;
+    transform: translateY(0.6em);
+  }
+}
+@keyframes bar-in {
+  from {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+}
+/* Not quite 0, so browsers and Google count the text as being there from the first moment */
 @keyframes enter {
   from {
-    opacity: 0.12;
+    opacity: 0.01;
     transform: translateY(24px);
   }
 }
 @keyframes enter-side {
   from {
-    opacity: 0.12;
+    opacity: 0.01;
     transform: translateX(44px) scale(0.97);
   }
 }

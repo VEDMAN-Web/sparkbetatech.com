@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import type { Section } from '@/cms/types';
 
 import { TONES, tone } from '@/cms/fields';
@@ -26,11 +26,15 @@ function Checklist({ items, t, small, cross }: { items: string[]; t: number; sma
 }
 
 /* ---------- top of page ---------- */
+// The same choice of drawings as in site.css: phone or computer, normal or very sharp screen
+const THREADS = [['d', 'x2', '(min-width:981px) and (max-resolution:1.49dppx)'], ['d', '', '(min-width:981px) and (min-resolution:1.4901dppx)'], ['m', 'x2', '(max-width:980px) and (max-resolution:1.49dppx)'], ['m', '', '(max-width:980px) and (min-resolution:1.4901dppx)']];
+
 export function HomeHero({ d, header }: { d: Record<string, any>; header: ReactNode }) {
   return (
     <div className="hero" data-m>
+      {THREADS.flatMap(([k, x, media]) => [0, 1, 2, 3].map((n) => <link key={k + x + n} rel="preload" as="image" href={`/img/threads/${k}${n}${x}.svg`} media={media} />))}
       {header}
-      <div className="w hh"><h1 className="h1">{d.title}</h1><p className="lead">{d.lead}</p>
+      <div className="w hh"><h1 className="h1">{String(d.title).split(' ').map((w, i) => <Fragment key={i}>{i > 0 && ' '}<span style={{ '--w': `${i * 55}ms` } as React.CSSProperties}>{w}</span></Fragment>)}</h1><p className="lead">{d.lead}</p>
         <div className="bt2"><Btn link={d.primary} arrow /><Btn link={d.secondary} kind="b2" /></div></div>
       <Scene name="hero" className="sc" label="Messages, invoices and spreadsheets flow into SparkBeta Tech and come out as finished work" />
       {rows(d.stats).length > 0 && <div className="w"><dl className="g4 sts">

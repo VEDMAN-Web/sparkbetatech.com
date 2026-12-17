@@ -72,12 +72,12 @@ export function reveal() {
 }
 
 /** Numbers at the top of the homepage count up once. "24/7" and other texts stay as they are. */
-export function countUp() {
+export function countUp(wait: number) {
   if (calm.matches) return;
   document.querySelectorAll<HTMLElement>('.sts b').forEach((b, i) => {
     const m = /^(\d{1,6})(\D{0,3})$/.exec(b.textContent!.trim());
     if (!m) return;
-    const end = Number(m[1]), full = b.textContent!, start = performance.now() + 250 + i * 120;
+    const end = Number(m[1]), full = b.textContent!, start = performance.now() + wait + i * 120;
     const step = (now: number) => {
       const t = Math.min(1, Math.max(0, (now - start) / 1300));
       b.textContent = t === 1 ? full : `${Math.round(end * (1 - (1 - t) ** 4))}${m[2]}`;

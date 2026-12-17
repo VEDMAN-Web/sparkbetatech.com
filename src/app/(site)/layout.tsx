@@ -10,6 +10,10 @@ export const viewport: Viewport = { themeColor: '#f3f1ff' };
 // The browser gets the next page ready while the visitor is about to click it.
 const PREPARE = JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/(api|admin|media)/*' } }] }, eagerness: 'moderate' }] });
 
+// The top of a page waits for its font and pictures and then opens as one movement (src/site.ts
+// gives the start). After 1.6 seconds it opens in any case. "first" = first page of this visit.
+const OPENING = `(function(h){h.add('wait');try{if(!sessionStorage.sbt){sessionStorage.sbt=1;h.add('first')}}catch(e){}setTimeout(function(){h.remove('wait')},1600)})(document.documentElement.classList)`;
+
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const { tracking: t } = await getSettings();
   const id = (v?: string) => (v && /^[\w-]+$/.test(v) ? v : '');
@@ -24,6 +28,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en" className={font.variable}>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: OPENING }} />
         {children}
         <script src={await siteScript()} defer />
         <script type="speculationrules" dangerouslySetInnerHTML={{ __html: PREPARE }} />
