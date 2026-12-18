@@ -19,6 +19,7 @@ const MENU: Item[] = [
   { href: '/admin/enquiries', label: 'Enquiries', icon: 'mail' },
   { href: '/admin/careers', label: 'Careers', icon: 'id', hiring: true, sub: [{ href: '/admin/careers/applications', label: 'Applications' }, { href: '/admin/careers/vacancies', label: 'Vacancies' }] },
   { href: '/admin/visitors', label: 'Visitors', icon: 'eye' },
+  { href: '/admin/analytics', label: 'Google Analytics', icon: 'chart' },
   { href: '/admin/seo', label: 'SEO', icon: 'find' },
   { href: '/admin/marketing', label: 'Marketing', icon: 'up' },
   { href: '/admin/settings', label: 'Settings', icon: 'sliders' },

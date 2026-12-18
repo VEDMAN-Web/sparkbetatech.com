@@ -17,7 +17,7 @@ export function seal(text: string) {
   const iv = randomBytes(12), c = createCipheriv('aes-256-gcm', lock(), iv);
   return Buffer.concat([iv, c.update(text, 'utf8'), c.final(), c.getAuthTag()]).toString('base64');
 }
-function open(sealed: string) {
+export function open(sealed: string) {
   const b = Buffer.from(sealed, 'base64'), d = createDecipheriv('aes-256-gcm', lock(), b.subarray(0, 12));
   d.setAuthTag(b.subarray(-16));
   return Buffer.concat([d.update(b.subarray(12, -16)), d.final()]).toString('utf8');
