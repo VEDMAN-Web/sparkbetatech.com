@@ -15,7 +15,7 @@ const PERIODS = [7, 28, 90];
 const time = (s: number) => (s < 60 ? `${Math.round(s)}s` : `${Math.floor(s / 60)}m ${Math.round(s % 60)}s`);
 const change = (now: number, before: number) => (before ? `${now >= before ? '+' : ''}${Math.round(((now - before) / before) * 100)}%` : '');
 
-/** Google Analytics for the three websites: all together, or one at a time. */
+/** Google Analytics for all the websites: all together, or one at a time. */
 export function GoogleAnalytics({ owner }: { owner: boolean }) {
   const { fail } = useFeedback();
   const [days, setDays] = useState(7);
@@ -49,7 +49,7 @@ export function GoogleAnalytics({ owner }: { owner: boolean }) {
         <div className="scroll-x"><table className="table">
           <thead><tr><th>Website</th><th className="num">Live now</th><th className="num">Today</th><th className="num">Yesterday</th><th className="num">Last {days} days</th><th className="num">Change</th></tr></thead>
           <tbody>{report.map((r) => <tr key={r.key}><td><span className="row" style={{ gap: 8 }}><i className="dot" style={{ background: name(r.key).colour }} /><b>{name(r.key).name}</b></span></td><td className="num">{count(r.live)}</td><td className="num">{count(r.today)}</td><td className="num">{count(r.yesterday)}</td><td className="num">{count(r.now.users)}</td><td className="num">{change(r.now.users, r.before.users) || '—'}</td></tr>)}
-            {report.length > 1 && <tr><td><b>All three</b></td><td className="num"><b>{count(report.reduce((a, r) => a + (r.live ?? 0), 0))}</b></td><td className="num"><b>{count(report.reduce((a, r) => a + r.today, 0))}</b></td><td className="num"><b>{count(report.reduce((a, r) => a + r.yesterday, 0))}</b></td><td className="num"><b>{count(report.reduce((a, r) => a + r.now.users, 0))}</b></td><td /></tr>}
+            {report.length > 1 && <tr><td><b>All websites</b></td><td className="num"><b>{count(report.reduce((a, r) => a + (r.live ?? 0), 0))}</b></td><td className="num"><b>{count(report.reduce((a, r) => a + r.today, 0))}</b></td><td className="num"><b>{count(report.reduce((a, r) => a + r.yesterday, 0))}</b></td><td className="num"><b>{count(report.reduce((a, r) => a + r.now.users, 0))}</b></td><td /></tr>}
           </tbody>
         </table></div>
       </section>
@@ -106,7 +106,7 @@ function Kpis({ totals: t, before: b, days }: { totals: Totals; before: Totals; 
   );
 }
 
-const SITE_NAME: Record<string, string> = { sbt: 'SparkBeta Tech', videos: 'Videos', jewellery: 'Jewellery' };
+const SITE_NAME: Record<string, string> = { sbt: 'SparkBeta Tech', videos: 'Videos', jewellery: 'Jewellery', ai: 'AI' };
 function List({ title, help, rows, label = (x) => x }: { title: string; help?: string; rows: Item[]; label?: (x: string) => string }) {
   const max = Math.max(1, ...rows.map((r) => r.value));
   return (
@@ -134,11 +134,11 @@ function Connect({ owner, onDone, fail }: { owner: boolean; onDone: () => void; 
     <section className="panel">
       <div className="panel-head"><h2>Connect Google Analytics</h2><span className="pill warn">Not connected</span></div>
       <div className="pad stack">
-        <p>The three websites already send their visitors to Google Analytics. One last step lets this panel read the numbers.</p>
+        <p>The websites already send their visitors to Google Analytics. One last step lets this panel read the numbers.</p>
         {owner ? <>
           <ol className="stack" style={{ gap: 6, paddingLeft: 20, listStyle: 'decimal' }}>
             <li>Upload the key file (.json) of the service account below.</li>
-            <li>In Google Analytics, add that service account as a <b>Viewer</b> on each of the three websites.</li>
+            <li>In Google Analytics, add that service account as a <b>Viewer</b> on each website.</li>
           </ol>
           <label className="btn main" style={{ alignSelf: 'flex-start' }}>{busy ? 'Checking…' : 'Upload key file'}<input type="file" accept=".json,application/json" hidden disabled={busy} onChange={pick} /></label>
           <p className="muted small">The key is kept secret. Nobody can read it here again, also not you.</p>

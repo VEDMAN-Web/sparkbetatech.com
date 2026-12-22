@@ -5,7 +5,7 @@ import { addRevision } from '@/lib/admin/revisions';
 
 const PERIODS = [7, 28, 90];
 
-/** Visitors of the three websites from Google Analytics. */
+/** Visitors of the websites from Google Analytics. */
 export const GET = route(async ({ req }) => {
   const status = await gaStatus();
   const sites = GA_SITES.map(({ key, name, host, colour }) => ({ key, name, host, colour }));

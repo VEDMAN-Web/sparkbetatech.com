@@ -4,14 +4,15 @@ import { ApiError } from './errors';
 import { adminDb } from './db';
 import { open, seal } from '../mail';
 
-// Visitors of the three websites, read from Google Analytics. Google needs a "service account"
+// Visitors of the websites, read from Google Analytics. Google needs a "service account"
 // key for that: the owner uploads its file once in the admin. It is kept scrambled, like the
 // email key, and never shown again. The service account only has to be a Viewer on each property.
 
 export const GA_SITES = [
   { key: 'sbt', name: 'SparkBeta Tech', host: 'sparkbetatech.com', property: '570935833', colour: '#2F86F6' },
   { key: 'videos', name: 'SparkBeta Videos', host: 'videos.sparkbetatech.com', property: '570952981', colour: '#4F45DB' },
-  { key: 'jewellery', name: 'Jewellery', host: 'jewellery.sparkbetatech.com', property: '570932929', colour: '#D4761C' }
+  { key: 'jewellery', name: 'Jewellery', host: 'jewellery.sparkbetatech.com', property: '570932929', colour: '#D4761C' },
+  { key: 'ai', name: 'SparkBeta AI', host: 'ai.sparkbetatech.com', property: '571323939', colour: '#16A34A' }
 ] as const;
 export type GaKey = (typeof GA_SITES)[number]['key'];
 
