@@ -21,7 +21,7 @@ OWNER = {'name': 'Olive Owner', 'email': 'owner@example.test', 'password': 'owne
 EDITOR = {'name': 'Eddie Editor', 'email': 'editor@example.test', 'password': 'editor test password'}
 LOCAL = dict(l.strip().split('=', 1) for l in (ROOT / '.env.local').read_text().splitlines() if '=' in l) if (ROOT / '.env.local').exists() else {}
 ENV = {**os.environ, 'MONGODB_URI': os.environ.get('MONGODB_URI') or LOCAL.get('MONGODB_URI', 'mongodb://127.0.0.1:27017'), 'MONGODB_DB': 'sbt_admin_e2e',
-       'SITE_URL': BASE, 'SETUP_TOKEN': 'e2e-setup-token', 'SESSION_SECRET': 'e2e-session-secret', 'UPLOAD_DIR': tempfile.mkdtemp(), 'META_ACCESS_TOKEN': '', 'CRON_SECRET': 'e2e-cron', 'MAIL_API': 'http://127.0.0.1:3599/emails',
+       'SITE_URL': BASE, 'SETUP_TOKEN': 'e2e-setup-token', 'SESSION_SECRET': 'e2e-session-secret', 'UPLOAD_DIR': tempfile.mkdtemp(), 'AI_SITE_DIR': tempfile.mkdtemp(), 'META_ACCESS_TOKEN': '', 'CRON_SECRET': 'e2e-cron', 'MAIL_API': 'http://127.0.0.1:3599/emails',
        'ADMIN_HOST': f'localhost:{PORT}', 'PORT': str(PORT), 'HOSTNAME': 'localhost', 'NODE_OPTIONS': '--dns-result-order=ipv4first'}
 
 
@@ -97,7 +97,7 @@ def setup_and_login(page):
 
 def outside(browser):
     page = browser.new_page()
-    calls = [('POST', 'pages'), ('PUT', 'pages/' + 'a' * 24), ('POST', 'users'), ('GET', 'leads/export'), ('GET', 'marketing'), ('GET', 'media'), ('PUT', 'settings'), ('GET', 'history?of=settings&ref=site'), ('POST', 'preview'), ('GET', 'links')]
+    calls = [('POST', 'pages'), ('PUT', 'pages/' + 'a' * 24), ('POST', 'users'), ('GET', 'leads/export'), ('GET', 'marketing'), ('GET', 'media'), ('PUT', 'settings'), ('PUT', 'ai-site'), ('GET', 'history?of=settings&ref=site'), ('POST', 'preview'), ('GET', 'links')]
     check('every call without a login gets 401', all(api(page, m, p, {} if m != 'GET' else None)[0] == 401 for m, p in calls))
     page.goto(f'{BASE}/admin/team')
     check('screens without a login go to the login screen', page.url.endswith('/admin/login'))
@@ -350,6 +350,41 @@ def settings_and_marketing(page):
     check('marketing without a key shows a plain message', page.get_by_text('Ad numbers are not connected yet').is_visible())
 
 
+def ai_site_files():
+    """A tiny copy of what the ai-sparkbetatech build makes."""
+    two = lambda n: {f's{i}': {'title': f'Card {i}', 'text': 'Some words'} for i in range(1, n + 1)}
+    texts = {'top': {'headline': 'Old headline 24/7', 'text': 'Line', 'button': 'Go', 'button2': 'See'}, 'facts': {f'{k}{i}': 'x' for k in 'nl' for i in range(1, 5)},
+             'titles': {k: {'title': k, 'text': 'About it'} for k in ('ai', 'apps', 'saas', 'work', 'steps', 'faq', 'end')}, 'services': two(6), 'steps': two(4),
+             'reviews': [{'quote': 'Good', 'who': 'A client'}], 'faqs': [{'question': 'Why?', 'answer': 'Because.'}], 'contact': {'phone': '+91 1', 'address': 'Surat'}, 'seo': {'title': 'AI', 'description': 'About AI', 'image': ''}}
+    blocks = {'word': '<span class="wd{{c}}">{{w}}</span>', 'faq': '<div class="fq"><button aria-expanded="false">{{question}}</button><p>{{answer}}</p></div>', 'review': '<q>{{quote}}</q>'}
+    ld = {'@graph': [{'@type': 'Organization'}, {'@type': 'FAQPage', 'mainEntity': []}]}
+    folder = Path(ENV['AI_SITE_DIR'])
+    (folder / 'edit.html').write_text('<title>{{@seo.title}}</title><script type="application/ld+json">{{@ld}}</script><h1>{{@top.headline}}</h1><a>{{@top.button}}</a>{{@faqs}}{{@reviews}}<a href="tel:{{@tel}}">{{@contact.phone}}</a>')
+    (folder / 'edit.json').write_text(json.dumps({'texts': texts, 'blocks': blocks, 'ld': ld, 'image': 'https://x.test/share.jpg'}))
+
+
+def ai_site(page):
+    ai_site_files()
+    live = lambda: page.request.get(f'{BASE}/api/ai-site').text()
+    check('the AI site shows its own words first', '<span class="wd">Old</span> <span class="wd">headline</span> <span class="wd tf">24/7</span>' in live())
+    page.goto(f'{BASE}/admin/ai-site', wait_until='networkidle')
+    page.get_by_label('Headline', exact=True).fill('New <b>words</b> {{@seo.title}}')
+    page.get_by_role('tab', name='Questions').click()
+    button(page, 'Add question').click()
+    page.get_by_label('Question', exact=True).fill('How much </script>?')
+    page.get_by_label('Answer', exact=True).fill('It depends.')
+    button(page, 'Save').click()
+    toast(page, 'Saved')
+    now = live()
+    check('saved words are on the AI site at once, and code in them stays harmless', '&lt;b&gt;words&lt;/b&gt;' in now and '<b>words' not in now and now.count('class="fq"') == 2 and now.count('</script>') == 1 and 'How much' in now)
+    check('words that were not changed stay', '<a>Go</a>' in now and 'Because.' in now)
+    texts = mongo("d.collection('aisite').findOne()")['texts']
+    check('an empty headline is refused', api(page, 'PUT', 'ai-site', {'texts': {**texts, 'top': {**texts['top'], 'headline': ''}}, 'force': True})[0] == 400)
+    check('an older copy does not overwrite a newer one', api(page, 'PUT', 'ai-site', {'texts': texts, 'base': 1})[0] == 409)
+    button(page, 'Earlier versions').click()
+    expect(page.get_by_text('Newest')).to_be_visible()
+
+
 def roles(page, browser, lead):
     page.goto(f'{BASE}/admin/team', wait_until='networkidle')
     button(page, 'Add a person').click()
@@ -551,7 +586,7 @@ def visitors(page, browser):
 def screens(page):
     """Opens every screen on a computer and a phone: nothing may stick out, nothing may fail."""
     ids = {k: mongo(f"d.collection('{k}').findOne()")['_id'] for k in ('pages', 'posts')}
-    paths = ['', '/pages', f"/pages/{ids['pages']}", '/blog', f"/blog/{ids['posts']}", '/media', '/enquiries', '/seo', '/seo/redirects', '/seo/not-found', '/marketing', '/settings', '/team', '/account', '/visitors', '/visitors?days=90', '/careers/applications', '/careers/vacancies',
+    paths = ['', '/pages', f"/pages/{ids['pages']}", '/blog', f"/blog/{ids['posts']}", '/media', '/enquiries', '/seo', '/seo/redirects', '/seo/not-found', '/marketing', '/ai-site', '/settings', '/team', '/account', '/visitors', '/visitors?days=90', '/careers/applications', '/careers/vacancies',
              *(f'/content/{x}' for x in ('services', 'projects', 'testimonials', 'technologies', 'authors'))]
     problems = []
     page.on('pageerror', lambda e: problems.append(f'{page.url}: {e}'))
@@ -595,6 +630,7 @@ def main():
             lists(page)
             lead = redirects_and_leads(page)
             settings_and_marketing(page)
+            ai_site(page)
             roles(page, browser, lead)
             careers(page, browser)
             alerts(page, browser)

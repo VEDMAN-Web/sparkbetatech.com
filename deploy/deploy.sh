@@ -7,6 +7,8 @@ BASE=/opt/sbt-site; DATA=/var/lib/sbt-site; ENVF=/etc/sbt-site.env
 REPO=https://github.com/VEDMAN-Web/sparkbetatech.com.git
 export PATH=$BASE/node/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin HOME=$DATA
 exec 9>/run/sbt-deploy.lock; flock -n 9 || exit 0
+# ai.sparkbetatech.com is a finished page in its own repo, so a pull is its whole update.
+timeout 30 git -C /var/www/ai-sparkbetatech pull -q --ff-only 2>/dev/null
 
 cd $BASE/repo && git fetch -q origin main || exit 1
 NEW=$(git rev-parse origin/main)

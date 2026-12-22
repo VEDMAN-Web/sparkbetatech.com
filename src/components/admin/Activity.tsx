@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { formatTime } from '@/lib/admin/format';
 import type { RevisionDoc } from '@/lib/admin/revisions';
 
-const LINKS: Record<string, (ref: string) => string> = { pages: (r) => `/admin/pages/${r}`, posts: (r) => `/admin/blog/${r}`, settings: () => '/admin/settings' };
+const LINKS: Record<string, (ref: string) => string> = { pages: (r) => `/admin/pages/${r}`, posts: (r) => `/admin/blog/${r}`, settings: (r) => (r === 'ai' ? '/admin/ai-site' : '/admin/settings') };
 
 /** Who changed what, newest first. */
 export function Activity({ title, items }: { title: string; items: Omit<RevisionDoc, 'data'>[] }) {
