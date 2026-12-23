@@ -10,7 +10,7 @@ export async function VisitorSummary({ link = true }: { link?: boolean }) {
   return (
     <section className="panel">
       <div className="panel-head"><h2>People who visited the website <Help text="Different people, not page views. Someone who comes back with the same phone or computer is counted once. Robots are left out." /></h2>{link && <Link className="btn sm" href="/admin/visitors">See details</Link>}</div>
-      <dl className="kpis five pad">{cells.map(([label, n]) => <div className="kpi" key={label}><dt>{label}</dt><dd>{count(n)}</dd></div>)}</dl>
+      <dl className="numbers five">{cells.map(([label, n]) => <div className="kpi" key={label}><dt>{label}</dt><dd>{count(n)}</dd></div>)}</dl>
     </section>
   );
 }

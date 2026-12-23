@@ -8,6 +8,7 @@ import { useFeedback } from './Feedback';
 import { Help } from './Help';
 import { Legend } from './BarChart';
 import { LineChart } from './LineChart';
+import { Loading } from './Loading';
 import { count } from './marketing-format';
 import { useLive } from './useLive';
 
@@ -15,7 +16,8 @@ type Data = { ready: boolean; email: string; report: Report[] | null };
 const PERIODS = [7, 28, 90];
 const APPS = PLACES.filter((p) => p.kind === 'app'), SITES = PLACES.filter((p) => p.kind === 'site');
 const time = (s: number) => (s < 60 ? `${Math.round(s)}s` : `${Math.floor(s / 60)}m ${Math.round(s % 60)}s`);
-const change = (now: number, before: number) => (before ? `${now >= before ? '+' : ''}${Math.round(((now - before) / before) * 100)}%` : '');
+const change = (now: number, before: number) => { if (!before) return ''; const p = Math.round(((now - before) / before) * 100); return `${p > 0 ? '+' : ''}${p}%`; };
+const tone = (diff = '') => (diff.startsWith('+') ? 'good-text' : diff.startsWith('-') ? 'bad-text' : 'muted');
 const dayName = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 
 /** Asks the server for the numbers and shows the right screen while waiting, not connected or failed. */
@@ -40,12 +42,12 @@ function Numbers({ owner, place, children }: { owner: boolean; place?: string; c
   useLive(() => { if (data?.ready) load(days, true); });
 
   if (error) return <section className="panel pad stack"><p>{error}</p><div><button type="button" className="btn" onClick={() => load()}>Try again</button></div></section>;
-  if (!data) return <p className="panel empty">Asking Google for the numbers…</p>;
+  if (!data) return <Loading text="Asking Google for the numbers…" tall />;
   if (!data.ready || !data.report) return <Connect owner={owner} onDone={() => load()} fail={fail} />;
-  return children(data.report, days, <div className="row wrap"><span className="muted small row" style={{ gap: 6 }}><i className="dot live" />Updated {at} <Help text="This page updates by itself, no need to refresh. Live now is asked every 30 seconds. The other numbers follow every 2 minutes, but Google itself can need a few hours to finish counting a day." /></span><nav className="tabs" aria-label="Period">{PERIODS.map((d) => <button type="button" key={d} aria-selected={d === days} onClick={() => setDays(d)}>Last {d} days</button>)}</nav></div>);
+  return children(data.report, days, <div className="row wrap"><span className="muted small row" style={{ gap: 6 }}><i className="dot live" />Updated {at} <Help text="This page updates by itself, no need to refresh. Live now is asked every 30 seconds. The other numbers follow every 2 minutes, but Google itself can need a few hours to finish counting a day." /></span><div className="tabs" role="tablist" aria-label="Period">{PERIODS.map((d) => <button type="button" role="tab" key={d} aria-selected={d === days} onClick={() => setDays(d)}>Last {d} days</button>)}</div></div>);
 }
 
-const Name = ({ p }: { p: Place }) => <Link href={`/admin/apps-sites/${p.key}`} className="row" style={{ gap: 8 }}><i className="dot" style={{ background: p.colour }} /><b>{p.name}</b></Link>;
+const Name = ({ p }: { p: Place }) => <Link href={`/admin/apps-sites/${p.key}`} className="name-link row"><i className="dot" style={{ background: p.colour }} />{p.name}</Link>;
 
 /** All apps and websites on one screen. */
 export function Overview({ owner }: { owner: boolean }) {
@@ -70,7 +72,7 @@ export function Overview({ owner }: { owner: boolean }) {
             <div className="panel-head"><h2>Websites <Help text="Different people who opened the website, counted by Google Analytics. Live means the last 30 minutes." /></h2></div>
             <div className="scroll-x"><table className="table even">
               <thead><tr><th>Website</th><th className="num">Live now</th><th className="num">Today</th><th className="num">Yesterday</th><th className="num">Last {days} days</th><th className="num">Change</th></tr></thead>
-              <tbody>{SITES.map((p) => { const r = of(p), ok = can(p); return <tr key={p.key}><td><Name p={p} /></td>{ok ? <><td className="num">{count(r.live)}</td><td className="num">{count(r.today)}</td><td className="num">{count(r.yesterday)}</td><td className="num">{count(r.now.users)}</td><td className="num">{change(r.now.users, r.before.users) || '—'}</td></> : <td className="num" colSpan={5}><span className="pill warn">Not connected yet</span></td>}</tr>; })}
+              <tbody>{SITES.map((p) => { const r = of(p), ok = can(p); return <tr key={p.key}><td><Name p={p} /></td>{ok ? <><td className="num">{count(r.live)}</td><td className="num">{count(r.today)}</td><td className="num">{count(r.yesterday)}</td><td className="num">{count(r.now.users)}</td><td className={`num ${tone(change(r.now.users, r.before.users))}`}>{change(r.now.users, r.before.users) || '—'}</td></> : <td className="num" colSpan={5}><span className="pill warn">Not connected yet</span></td>}</tr>; })}
                 <tr><td><b>All websites</b></td><td className="num"><b>{total((r) => r.live ?? 0)}</b></td><td className="num"><b>{total((r) => r.today)}</b></td><td className="num"><b>{total((r) => r.yesterday)}</b></td><td className="num"><b>{total((r) => r.now.users)}</b></td><td /></tr>
               </tbody>
             </table></div>
@@ -130,7 +132,7 @@ function Chart({ title, lines, report, empty }: { title: string; lines: Line[]; 
 }
 
 function Cells({ cells }: { cells: [string, ReactNode, string?, string?][] }) {
-  return <dl className="numbers" style={{ '--n': cells.length } as CSSProperties}>{cells.map(([label, value, help, diff]) => <div className="kpi" key={label}><dt>{label}{help && <Help text={help} />}</dt><dd>{value}</dd>{cells.some((c) => c[3]) && <span className={`small ${diff?.startsWith('-') ? 'bad-text' : 'muted'}`}>{diff || '\u00a0'}</span>}</div>)}</dl>;
+  return <dl className="numbers" style={{ '--n': cells.length } as CSSProperties}>{cells.map(([label, value, help, diff]) => <div className="kpi" key={label}><dt>{label}{help && <Help text={help} />}</dt><dd>{value}</dd>{cells.some((c) => c[3]) && <dd className={`small ${tone(diff)}`}>{diff || '\u00a0'}</dd>}</div>)}</dl>;
 }
 
 function Now({ cells }: { cells: [string, number | null, string?][] }) {

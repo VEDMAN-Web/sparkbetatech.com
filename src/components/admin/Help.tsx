@@ -1,8 +1,9 @@
 'use client';
 import { useEffect, useId, useRef, useState } from 'react';
+import { tidy } from './tidy';
 
 // Shown above everything else, also above an open window.
-const show = (el: HTMLElement | null) => el?.showPopover();
+const show = (el: HTMLElement | null) => { if (el) { el.showPopover(); tidy(el); } };
 
 /** The small round (i) that opens a plain explanation. */
 export function Help({ text }: { text?: string }) {
@@ -29,7 +30,7 @@ export function Help({ text }: { text?: string }) {
     if (at) return setAt(null);
     const r = button.current!.getBoundingClientRect();
     const zoom = button.current!.offsetWidth ? r.width / button.current!.offsetWidth : 1; // the panel is drawn at 80% on desktop
-    const left = Math.max(12, Math.min(r.left / zoom - 12, window.innerWidth / zoom - 312));
+    const left = Math.max(12, Math.min(r.left / zoom - 12, window.innerWidth / zoom - 352));
     setAt(r.bottom > window.innerHeight - 140 ? { left, bottom: (window.innerHeight - r.top) / zoom + 10 } : { left, top: r.bottom / zoom + 10 });
   };
   return (

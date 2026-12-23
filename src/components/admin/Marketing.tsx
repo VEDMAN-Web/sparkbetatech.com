@@ -1,5 +1,5 @@
 'use client';
-import { useState, type ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import { formatTime } from '@/lib/admin/format';
 import type { Marketing as Data, SiteKey } from '@/lib/admin/meta';
 import { BarChart, Legend } from './BarChart';
@@ -35,7 +35,7 @@ export function Marketing() {
         {!missing && <button type="button" className="btn" disabled={busy} onClick={load}><Icon name="refresh" size={18} />{busy ? 'Loading…' : 'Refresh'}</button>}
       </Top>
       <main className="body">
-        {missing && <div className="panel empty stack" style={{ gap: 6 }}><h2>Ad numbers are not connected yet</h2><p>{error}</p><p>Ask your developer to add the key named META_ACCESS_TOKEN. Nothing else is needed.</p></div>}
+        {missing && <div className="panel empty stack" style={{ gap: 6 }}><h2>Ad numbers are not connected yet</h2><p>{error}</p><p>The missing key is named META_ACCESS_TOKEN. Ask your developer to add it. Nothing else is needed.</p></div>}
         {!missing && !data && <p className={error ? 'note bad' : 'panel empty'} role="status">{error ? `Could not load the numbers. ${error}` : 'Loading the numbers…'}</p>}
         {data && (
           <>
@@ -127,9 +127,9 @@ const Heading = ({ title, help, children }: { title: string; help: string; child
 
 function SiteCard({ site, title, items }: { site: SiteKey; title: string; items: [label: string, value: string, help?: string][] }) {
   return (
-    <section className="panel pad stack">
-      <h3 className="row"><i className="dot" style={{ background: SITE_COLOUR[site] }} />{title}</h3>
-      <dl className={items.length === 3 ? 'kpis three' : 'kpis'}>{items.map(([label, value, help]) => <div key={label} className="kpi"><dt>{label} <Help text={help} /></dt><dd>{value}</dd></div>)}</dl>
+    <section className="panel">
+      <div className="panel-head"><h3 className="row"><i className="dot" style={{ background: SITE_COLOUR[site] }} />{title}</h3></div>
+      <dl className="numbers" style={{ '--n': items.length } as CSSProperties}>{items.map(([label, value, help]) => <div key={label} className="kpi"><dt>{label} <Help text={help} /></dt><dd>{value}</dd></div>)}</dl>
     </section>
   );
 }

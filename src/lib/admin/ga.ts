@@ -31,16 +31,23 @@ export async function saveGaKey(text: string) {
   return k.client_email;
 }
 
-let token: { value: string; until: number } | null = null;
+let token: { value: string; until: number } | null = null, asking: Promise<string> | null = null;
+/** A pass for Google that lasts an hour. Everyone who needs it at the same moment waits for the same one. */
 async function accessToken() {
   if (token && token.until > Date.now() + 60_000) return token.value;
+  asking ??= newToken().finally(() => { asking = null; });
+  return asking;
+}
+
+async function newToken() {
   const d = await (await table()).findOne({ _id: 'ga' });
   if (!d?.key) throw new ApiError(503, 'Google Analytics is not connected yet.', { missing: true });
   const k = JSON.parse(open(d.key)) as { client_email: string; private_key: string };
   const now = Math.floor(Date.now() / 1000), b64 = (o: object) => Buffer.from(JSON.stringify(o)).toString('base64url');
   const body = `${b64({ alg: 'RS256', typ: 'JWT' })}.${b64({ iss: k.client_email, scope: 'https://www.googleapis.com/auth/analytics.readonly https://www.googleapis.com/auth/devstorage.read_only', aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600 })}`;
   const jwt = `${body}.${createSign('RSA-SHA256').update(body).sign(k.private_key, 'base64url')}`;
-  const res = await fetch(process.env.GA_TOKEN_URL || 'https://oauth2.googleapis.com/token', { method: 'POST', signal: AbortSignal.timeout(15_000), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: `grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer&assertion=${jwt}` });
+  const res = await fetch(process.env.GA_TOKEN_URL || 'https://oauth2.googleapis.com/token', { method: 'POST', signal: AbortSignal.timeout(15_000), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: `grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer&assertion=${jwt}` }).catch(() => null);
+  if (!res || res.status >= 500 || res.status === 429) throw new ApiError(502, 'Google is not answering right now. Try again in a few minutes.');
   const j = await res.json().catch(() => ({}));
   if (!res.ok || !j.access_token) throw new ApiError(502, 'Google did not accept the key. Upload a new key file.');
   token = { value: j.access_token, until: Date.now() + (j.expires_in ?? 3600) * 1000 };
@@ -117,18 +124,27 @@ function liveUsers(property: string) {
   return users;
 }
 
-// The other numbers change slowly at Google, so one answer is kept for two minutes.
-const cache = new Map<string, { at: number; data: Report }>();
+// The other numbers change slowly at Google, so one answer is kept for two minutes. People who
+// ask at the same moment share one question. When Google fails, the last good answer stays for an hour.
+const cache = new Map<string, { at: number; data: Report }>(), running = new Map<string, Promise<Report>>();
 async function placeReport(place: Place, days: number): Promise<Report> {
   const id = `${place.key} ${days}`, hit = cache.get(id);
   if (hit && hit.at > Date.now() - 2 * 60_000) return hit.data;
+  const job = running.get(id) ?? readPlace(place, days).then((report) => {
+    if (report.error) return hit && hit.at > Date.now() - 3600_000 ? hit.data : report;
+    cache.set(id, { at: Date.now(), data: report });
+    return report;
+  }).finally(() => running.delete(id));
+  running.set(id, job);
+  return job;
+}
+
+async function readPlace(place: Place, days: number): Promise<Report> {
   const [data, play] = await Promise.all([
     place.property ? usage(place, days).catch((e: Error): Report => ({ ...blank(place.key), error: e.message })) : blank(place.key),
     place.console ? accessToken().then((t) => playStats(place.console!, place.address, days, t)).then((play) => ({ play }), (e: Error) => ({ playError: e.message })) : {}
   ]);
-  const report: Report = { ...data, ...play };
-  if (!report.error) cache.set(id, { at: Date.now(), data: report });
-  return report;
+  return { ...data, ...play };
 }
 
 /** The numbers of everything, or of one app or website. */

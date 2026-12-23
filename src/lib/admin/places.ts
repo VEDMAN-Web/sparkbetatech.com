@@ -12,7 +12,7 @@ export const PLACES: Place[] = [
   { key: 'jewellery', kind: 'site', name: 'Jewellery', address: 'jewellery.sparkbetatech.com', colour: '#D4761C', property: '570932929' },
   { key: 'ai', kind: 'site', name: 'SparkBeta AI', address: 'ai.sparkbetatech.com', colour: '#16A34A', property: '571323939' },
   { key: 'tharkoo', kind: 'site', name: 'Tharkoo', address: 'tharkoo.com', colour: '#0E9AA7', property: '565148017' },
-  { key: 'teer-site', kind: 'site', name: 'Shillong Teer website', address: 'shillong-teer.143-244-141-17.sslip.io', colour: '#8A6D3B', property: '571447666' },
-  { key: 'playzoni', kind: 'site', name: 'Playzoni', address: 'playzoni.com', colour: '#0369A1', property: '571443697' }
+  { key: 'teer-site', kind: 'site', name: 'Shillong Teer website', address: 'shillong-teer.143-244-141-17.sslip.io', colour: '#92400E', property: '571447666' },
+  { key: 'playzoni', kind: 'site', name: 'Playzoni', address: 'playzoni.com', colour: '#C026D3', property: '571443697' }
 ];
 export const placeOf = (key: string) => PLACES.find((p) => p.key === key);

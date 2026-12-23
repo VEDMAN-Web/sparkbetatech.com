@@ -85,7 +85,7 @@ export function PostEditor({ start, authors, categories, siteUrl, naming }: Prop
             </div>
           </div>
         )}
-        {tab === 'google' && <section className="panel pad" style={{ maxWidth: 760 }}><SeoForm value={content.seo} onChange={(seo) => set({ seo })} path={`/blog/${content.slug}`} siteUrl={siteUrl} naming={naming} fallbackTitle={content.title} /></section>}
+        {tab === 'google' && <section className="panel pad" style={{ maxWidth: 760, width: '100%', marginInline: 'auto' }}><SeoForm value={content.seo} onChange={(seo) => set({ seo })} path={`/blog/${content.slug}`} siteUrl={siteUrl} naming={naming} fallbackTitle={content.title} /></section>}
         {tab === 'preview' && <Preview kind="posts" content={content} start={wide ? 'desktop' : 'phone'} />}
       </main>
       {popup === 'history' && <History of="posts" id={start.id} onClose={() => setPopup(null)} onOpen={setContent} />}

@@ -5,6 +5,7 @@ import type { Report } from '@/lib/admin/ga';
 import { PLACES } from '@/lib/admin/places';
 import { call } from './api';
 import { Help } from './Help';
+import { Loading } from './Loading';
 import { count } from './marketing-format';
 import { useLive } from './useLive';
 
@@ -21,9 +22,9 @@ export function GaSummary() {
   return (
     <section className="panel">
       <div className="panel-head"><h2>Users today, apps and websites <Help text="From Google Analytics: different people on each app and website today. Live means the last 30 minutes." /></h2><Link className="btn sm" href="/admin/apps-sites">See all</Link></div>
-      {!data ? <p className="muted pad small">Loading…</p> : !report ? <p className="pad small">Google is not connected yet. <Link href="/admin/apps-sites">Connect it</Link></p> : (
-        <dl className="kpis pad">
-          {SHOWN.map((p) => { const r = report.find((x) => x.key === p.key)!; return <div className="kpi" key={p.key}><dt><i className="dot" style={{ background: p.colour }} /><Link href={`/admin/apps-sites/${p.key}`}>{p.name}</Link></dt><dd>{r.error ? '—' : count(r.today)}</dd><span className="muted small">{r.error ? 'Not readable yet' : `${count(r.live)} live · ${count(r.yesterday)} yesterday`}</span></div>; })}
+      {!data ? <Loading text="Loading…" /> : !report ? <p className="pad small">Google is not connected yet. <Link href="/admin/apps-sites">Connect it</Link></p> : (
+        <dl className="numbers five">
+          {SHOWN.map((p) => { const r = report.find((x) => x.key === p.key)!; return <div className="kpi" key={p.key}><dt><i className="dot" style={{ background: p.colour }} /><Link className="name-link" href={`/admin/apps-sites/${p.key}`}>{p.name}</Link></dt><dd>{r.error ? '—' : count(r.today)}</dd><dd className="muted small">{r.error ? 'Not readable yet' : `${count(r.live)} live · ${count(r.yesterday)} yesterday`}</dd></div>; })}
         </dl>
       )}
     </section>

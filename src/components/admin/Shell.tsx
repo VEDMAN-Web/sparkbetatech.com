@@ -8,6 +8,7 @@ import { call } from './api';
 import { FeedbackProvider } from './Feedback';
 import { Help } from './Help';
 import { Icon } from './Icon';
+import { useTidy } from './tidy';
 
 type Item = { href: string; label: string; icon: string; sub?: { href: string; label: string; group?: string; dot?: string }[]; owner?: boolean; hiring?: boolean };
 const CONTENT = Object.entries(LISTS).filter(([, l]) => !l.careers).map(([key, l]) => ({ href: `/admin/content/${key}`, label: l.label }));
@@ -37,6 +38,7 @@ export function Shell({ user, news, siteUrl, startMini, children }: Props) {
   const path = usePathname();
   const [mini, setMini] = useState(startMini);
   const [open, setOpen] = useState(false);
+  useTidy();
   useEffect(() => {
     setOpen(false);
     document.querySelector('.tabs [aria-current]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
