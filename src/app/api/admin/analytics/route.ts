@@ -1,17 +1,19 @@
 import { readJson, route, str } from '@/lib/admin/api';
 import { ApiError } from '@/lib/admin/errors';
-import { GA_SITES, gaReport, gaStatus, saveGaKey } from '@/lib/admin/ga';
+import { gaReport, gaStatus, saveGaKey } from '@/lib/admin/ga';
+import { placeOf } from '@/lib/admin/places';
 import { addRevision } from '@/lib/admin/revisions';
 
 const PERIODS = [7, 28, 90];
 
-/** Visitors of the websites from Google Analytics. */
+/** Users of the apps and visitors of the websites: all of them, or one with ?place=. */
 export const GET = route(async ({ req }) => {
+  const query = new URL(req.url).searchParams, place = query.get('place') ?? undefined;
+  if (place && !placeOf(place)) throw new ApiError(404, 'This app or website was not found.');
   const status = await gaStatus();
-  const sites = GA_SITES.map(({ key, name, host, colour }) => ({ key, name, host, colour }));
-  if (!status.ready) return { ...status, sites, report: null };
-  const asked = Number(new URL(req.url).searchParams.get('days'));
-  return { ...status, sites, report: await gaReport(PERIODS.includes(asked) ? asked : 7) };
+  if (!status.ready) return { ...status, report: null };
+  const asked = Number(query.get('days'));
+  return { ...status, report: await gaReport(PERIODS.includes(asked) ? asked : 7, place) };
 });
 
 /** The owner uploads the key file of the service account. */

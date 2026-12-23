@@ -33,7 +33,7 @@ export function LineChart({ dates, lines, label, empty }: { dates: string[]; lin
         <svg width={W} height={H} role="img" aria-label={label}>
           <defs>{lines.map((l) => <linearGradient key={l.key} id={`fill-${l.key}`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor={l.colour} stopOpacity=".22" /><stop offset="1" stopColor={l.colour} stopOpacity="0" /></linearGradient>)}</defs>
           {Array.from({ length: steps + 1 }, (_, i) => (max / steps) * i).map((v) => <g key={v}><line x1={left} x2={W - 12} y1={y(v)} y2={y(v)} /><text x={left - 6} y={y(v) + 4} textAnchor="end">{tick(v)}</text></g>)}
-          {dates.map((d, i) => i % every === 0 && <text key={d} x={x(i)} y={H - 6} textAnchor="middle">{dayLabel(d)}</text>)}
+          {dates.map((d, i) => i % every === 0 && <text key={d} x={i && i === dates.length - 1 ? W : x(i)} y={H - 6} textAnchor={i && i === dates.length - 1 ? 'end' : 'middle'}>{dayLabel(d)}</text>)}
           {lines.length === 1 && <path d={`${path(lines[0].values)}L${x(dates.length - 1)} ${y(0)}L${x(0)} ${y(0)}Z`} fill={`url(#fill-${lines[0].key})`} />}
           {lines.map((l) => <path key={l.key} d={path(l.values)} fill="none" stroke={l.colour} strokeWidth={2.4} strokeLinejoin="round" strokeLinecap="round" />)}
           {over !== null && <line x1={x(over)} x2={x(over)} y1={10} y2={10 + plotH} style={{ stroke: '#c9c6ee' }} />}

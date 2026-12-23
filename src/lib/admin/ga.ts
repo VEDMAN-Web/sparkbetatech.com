@@ -3,18 +3,13 @@ import { createSign } from 'node:crypto';
 import { ApiError } from './errors';
 import { adminDb } from './db';
 import { open, seal } from '../mail';
+import { PLACES, type Place } from './places';
+import { playStats, type PlayStats } from './play';
 
-// Visitors of the websites, read from Google Analytics. Google needs a "service account"
-// key for that: the owner uploads its file once in the admin. It is kept scrambled, like the
-// email key, and never shown again. The service account only has to be a Viewer on each property.
-
-export const GA_SITES = [
-  { key: 'sbt', name: 'SparkBeta Tech', host: 'sparkbetatech.com', property: '570935833', colour: '#2F86F6' },
-  { key: 'videos', name: 'SparkBeta Videos', host: 'videos.sparkbetatech.com', property: '570952981', colour: '#4F45DB' },
-  { key: 'jewellery', name: 'Jewellery', host: 'jewellery.sparkbetatech.com', property: '570932929', colour: '#D4761C' },
-  { key: 'ai', name: 'SparkBeta AI', host: 'ai.sparkbetatech.com', property: '571323939', colour: '#16A34A' }
-] as const;
-export type GaKey = (typeof GA_SITES)[number]['key'];
+// Users of the apps and visitors of the websites, read from Google Analytics (Firebase uses it too).
+// Google needs a "service account" key for that: the owner uploads its file once in the admin. It is
+// kept scrambled, like the email key, and never shown again. The service account only has to be a
+// Viewer on each property, and may only view reports in the Play Console.
 
 type KeyDoc = { _id: 'ga'; key?: string; email?: string; savedAt?: Date };
 const table = async () => (await adminDb()).collection<KeyDoc>('private');
@@ -42,7 +37,7 @@ async function accessToken() {
   if (!d?.key) throw new ApiError(503, 'Google Analytics is not connected yet.', { missing: true });
   const k = JSON.parse(open(d.key)) as { client_email: string; private_key: string };
   const now = Math.floor(Date.now() / 1000), b64 = (o: object) => Buffer.from(JSON.stringify(o)).toString('base64url');
-  const body = `${b64({ alg: 'RS256', typ: 'JWT' })}.${b64({ iss: k.client_email, scope: 'https://www.googleapis.com/auth/analytics.readonly', aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600 })}`;
+  const body = `${b64({ alg: 'RS256', typ: 'JWT' })}.${b64({ iss: k.client_email, scope: 'https://www.googleapis.com/auth/analytics.readonly https://www.googleapis.com/auth/devstorage.read_only', aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600 })}`;
   const jwt = `${body}.${createSign('RSA-SHA256').update(body).sign(k.private_key, 'base64url')}`;
   const res = await fetch(process.env.GA_TOKEN_URL || 'https://oauth2.googleapis.com/token', { method: 'POST', signal: AbortSignal.timeout(15_000), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: `grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer&assertion=${jwt}` });
   const j = await res.json().catch(() => ({}));
@@ -64,50 +59,70 @@ const rows = (r: { rows?: GaRow[] }) => (r.rows ?? []).map((x) => ({ d: (x.dimen
 
 export type Totals = { users: number; newUsers: number; sessions: number; views: number; seconds: number };
 export type Item = { name: string; value: number };
-export type SiteReport = {
-  key: GaKey; live: number | null; today: number; yesterday: number; now: Totals; before: Totals;
-  daily: { date: string; users: number; views: number; sessions: number }[];
+export type Report = {
+  key: string; live: number | null; today: number; yesterday: number; now: Totals; before: Totals;
+  daily: { date: string; users: number; views: number; sessions: number; newUsers: number }[];
   pages: Item[]; channels: Item[]; sources: Item[]; cities: Item[]; countries: Item[]; devices: Item[]; error?: string;
+  // Only for apps
+  week?: number; month?: number; crashFree?: number | null; play?: PlayStats | null; playError?: string;
 };
 
-const dayOf = (back: number) => new Date(Date.now() + 330 * 60_000 - back * 86400_000).toISOString().slice(0, 10);
 const EMPTY: Totals = { users: 0, newUsers: 0, sessions: 0, views: 0, seconds: 0 };
-const TOTALS = ['activeUsers', 'newUsers', 'sessions', 'screenPageViews', 'userEngagementDuration'].map((name) => ({ name }));
+const blank = (key: string): Report => ({ key, live: null, today: 0, yesterday: 0, now: EMPTY, before: EMPTY, daily: [], pages: [], channels: [], sources: [], cities: [], countries: [], devices: [] });
+const metrics = (...names: string[]) => names.map((name) => ({ name }));
 type Range = { startDate: string; endDate: string };
+const last = (days: number): Range => ({ startDate: `${days - 1}daysAgo`, endDate: 'today' });
 const top = (dim: string, metric: string, range: Range, limit: number): Req => ({ dimensions: [{ name: dim }], metrics: [{ name: metric }], dateRanges: [range], orderBys: [{ metric: { metricName: metric }, desc: true }], limit });
 
-async function siteReport(site: (typeof GA_SITES)[number], days: number): Promise<SiteReport> {
-  const range = { startDate: `${days - 1}daysAgo`, endDate: 'today' };
+async function usage(place: Place, days: number): Promise<Report> {
+  const range = last(days), app = place.kind === 'app', p = `properties/${place.property}`;
   const ranges = [range, { startDate: `${2 * days - 1}daysAgo`, endDate: `${days}daysAgo` }, { startDate: 'today', endDate: 'today' }, { startDate: 'yesterday', endDate: 'yesterday' }];
-  const p = `properties/${site.property}`;
-  const [a, b, live] = await Promise.all([
-    google(`${p}:batchRunReports`, { requests: [
-      { dimensions: [{ name: 'date' }], metrics: [{ name: 'activeUsers' }, { name: 'screenPageViews' }, { name: 'sessions' }], dateRanges: [range], limit: 400 },
-      { metrics: TOTALS, dateRanges: ranges },
-      top('pagePath', 'screenPageViews', range, 10), top('sessionDefaultChannelGroup', 'activeUsers', range, 8), top('city', 'activeUsers', range, 10)
-    ] }),
-    google(`${p}:batchRunReports`, { requests: [top('deviceCategory', 'activeUsers', range, 5), top('country', 'activeUsers', range, 10), top('sessionSource', 'activeUsers', range, 10)] }),
-    google(`${p}:runRealtimeReport`, { metrics: [{ name: 'activeUsers' }] }).catch(() => null)
+  const batch = (requests: Req[]) => google(`${p}:batchRunReports`, { requests });
+  // For a website: how every visit came in. For an app: what brought each new user the first time.
+  const came = (dim: string, limit: number) => (app ? top(`firstUser${dim}`, 'newUsers', range, limit) : top(`session${dim}`, 'activeUsers', range, limit));
+  const [a, b, live, crash] = await Promise.all([
+    batch([
+      { dimensions: [{ name: 'date' }], metrics: metrics('activeUsers', 'screenPageViews', 'sessions', 'newUsers'), dateRanges: [range], limit: 400 },
+      { metrics: metrics('activeUsers', 'newUsers', 'sessions', 'screenPageViews', 'userEngagementDuration'), dateRanges: ranges },
+      top(app ? 'unifiedScreenName' : 'pagePath', 'screenPageViews', range, 10), came('DefaultChannelGroup', 8), top('city', 'activeUsers', range, 10)
+    ]),
+    batch([top(app ? 'appVersion' : 'deviceCategory', 'activeUsers', range, app ? 8 : 5), top('country', 'activeUsers', range, 10), came('Source', 10), { metrics: metrics('activeUsers'), dateRanges: [last(7), last(30)] }]),
+    google(`${p}:runRealtimeReport`, { metrics: metrics('activeUsers') }).catch(() => null),
+    app ? google(`${p}:runReport`, { metrics: metrics('crashFreeUsersRate', 'activeUsers'), dateRanges: [range] }).catch(() => null) : null
   ]);
-  const [daily, totals, pages, channels, cities] = (a.reports as object[]).map(rows), [devices, countries, sources] = (b.reports as object[]).map(rows);
+  const [daily, totals, pages, channels, cities] = (a.reports as object[]).map(rows), [devices, countries, sources, actives] = (b.reports as object[]).map(rows);
   // With several periods Google adds the period as the last column: date_range_0, _1 …
-  const of = (i: number): Totals => { const r = totals.find((x) => x.d.at(-1) === `date_range_${i}`)?.m; return r ? { users: r[0], newUsers: r[1], sessions: r[2], views: r[3], seconds: r[4] } : EMPTY; };
+  const period = (list: ReturnType<typeof rows>, i: number) => list.find((x) => x.d.at(-1) === `date_range_${i}`)?.m;
+  const of = (i: number): Totals => { const r = period(totals, i); return r ? { users: r[0], newUsers: r[1], sessions: r[2], views: r[3], seconds: r[4] } : EMPTY; };
   const found = new Map(daily.map((x) => [`${x.d[0].slice(0, 4)}-${x.d[0].slice(4, 6)}-${x.d[0].slice(6)}`, x.m]));
-  const item = (r: ReturnType<typeof rows>) => r.map((x) => ({ name: x.d[0], value: x.m[0] }));
+  // Days as this property counts them: an app can be set to another time zone than India.
+  const day = new Intl.DateTimeFormat('en-CA', { timeZone: a.reports[0].metadata?.timeZone || 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' });
+  const item = (r: ReturnType<typeof rows>) => r.map((x) => ({ name: x.d[0], value: x.m[0] })).filter((x) => x.name && x.name !== '(not set)');
+  const free = crash ? rows(crash)[0]?.m : null;
   return {
-    key: site.key, live: live ? (rows(live)[0]?.m[0] ?? 0) : null, now: of(0), before: of(1), today: of(2).users, yesterday: of(3).users,
-    daily: Array.from({ length: days }, (_, i) => dayOf(days - 1 - i)).map((date) => { const m = found.get(date) ?? [0, 0, 0]; return { date, users: m[0], views: m[1], sessions: m[2] }; }),
-    pages: item(pages), channels: item(channels), cities: item(cities).filter((x) => x.name !== '(not set)'), devices: item(devices), countries: item(countries), sources: item(sources)
+    key: place.key, live: live ? (rows(live)[0]?.m[0] ?? 0) : null, now: of(0), before: of(1), today: of(2).users, yesterday: of(3).users,
+    daily: Array.from({ length: days }, (_, i) => day.format(Date.now() - (days - 1 - i) * 86400_000)).map((date) => { const m = found.get(date) ?? [0, 0, 0, 0]; return { date, users: m[0], views: m[1], sessions: m[2], newUsers: m[3] }; }),
+    pages: item(pages), channels: item(channels), cities: item(cities), devices: item(devices), countries: item(countries), sources: item(sources),
+    ...(app && { week: period(actives, 0)?.[0] ?? 0, month: period(actives, 1)?.[0] ?? 0, crashFree: free?.[1] ? free[0] : null })
   };
 }
 
 // Google's numbers change slowly, so one answer is kept for five minutes.
-const cache = new Map<number, { at: number; data: SiteReport[] }>();
-export async function gaReport(days: number) {
-  const hit = cache.get(days);
+const cache = new Map<string, { at: number; data: Report }>();
+async function placeReport(place: Place, days: number): Promise<Report> {
+  const id = `${place.key} ${days}`, hit = cache.get(id);
   if (hit && hit.at > Date.now() - 5 * 60_000) return hit.data;
+  const [data, play] = await Promise.all([
+    place.property ? usage(place, days).catch((e: Error): Report => ({ ...blank(place.key), error: e.message })) : blank(place.key),
+    place.console ? accessToken().then((t) => playStats(place.console!, place.address, days, t)).then((play) => ({ play }), (e: Error) => ({ playError: e.message })) : {}
+  ]);
+  const report: Report = { ...data, ...play };
+  if (!report.error && !report.playError) cache.set(id, { at: Date.now(), data: report });
+  return report;
+}
+
+/** The numbers of everything, or of one app or website. */
+export async function gaReport(days: number, key?: string) {
   await accessToken();
-  const data = await Promise.all(GA_SITES.map((s) => siteReport(s, days).catch((e: Error): SiteReport => ({ key: s.key, live: null, today: 0, yesterday: 0, now: EMPTY, before: EMPTY, daily: [], pages: [], channels: [], sources: [], cities: [], countries: [], devices: [], error: e.message }))));
-  if (data.some((d) => !d.error)) cache.set(days, { at: Date.now(), data });
-  return data;
+  return Promise.all(PLACES.filter((p) => !key || p.key === key).map((p) => placeReport(p, days)));
 }

@@ -579,14 +579,14 @@ def visitors(page, browser):
     check(f'the Visitors screen shows the numbers {stats}', '2' in stats[0].split() and '4' in stats[1].split())
     check('it shows pages, sources and devices', all(page.locator('.bars').filter(has_text=x).count() for x in ('/about', 'Instagram', 'Phone')))
     page.goto(f'{BASE}/admin', wait_until='networkidle')
-    expect(page.locator('.kpis.five')).to_contain_text('Last 7 days')
-    check('the dashboard shows visitors', True)
+    expect(page.get_by_role('heading', name='Users today, apps and websites')).to_be_visible()
+    check('the dashboard shows users of apps and websites', True)
 
 
 def screens(page):
     """Opens every screen on a computer and a phone: nothing may stick out, nothing may fail."""
     ids = {k: mongo(f"d.collection('{k}').findOne()")['_id'] for k in ('pages', 'posts')}
-    paths = ['', '/pages', f"/pages/{ids['pages']}", '/blog', f"/blog/{ids['posts']}", '/media', '/enquiries', '/seo', '/seo/redirects', '/seo/not-found', '/marketing', '/ai-site', '/settings', '/team', '/account', '/visitors', '/visitors?days=90', '/careers/applications', '/careers/vacancies',
+    paths = ['', '/apps-sites', '/apps-sites/crushcall', '/apps-sites/playzoni', '/pages', f"/pages/{ids['pages']}", '/blog', f"/blog/{ids['posts']}", '/media', '/enquiries', '/seo', '/seo/redirects', '/seo/not-found', '/marketing', '/ai-site', '/settings', '/team', '/account', '/visitors', '/visitors?days=90', '/careers/applications', '/careers/vacancies',
              *(f'/content/{x}' for x in ('services', 'projects', 'testimonials', 'technologies', 'authors'))]
     problems = []
     page.on('pageerror', lambda e: problems.append(f'{page.url}: {e}'))
