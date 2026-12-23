@@ -9,9 +9,9 @@ import { FeedbackProvider } from './Feedback';
 import { Help } from './Help';
 import { Icon } from './Icon';
 
-type Item = { href: string; label: string; icon: string; sub?: { href: string; label: string; group?: string }[]; owner?: boolean; hiring?: boolean };
+type Item = { href: string; label: string; icon: string; sub?: { href: string; label: string; group?: string; dot?: string }[]; owner?: boolean; hiring?: boolean };
 const CONTENT = Object.entries(LISTS).filter(([, l]) => !l.careers).map(([key, l]) => ({ href: `/admin/content/${key}`, label: l.label }));
-const places = (kind: 'app' | 'site', group: string) => PLACES.filter((p) => p.kind === kind).map((p, i) => ({ href: `/admin/apps-sites/${p.key}`, label: p.name, group: i ? undefined : group }));
+const places = (kind: 'app' | 'site', group: string) => PLACES.filter((p) => p.kind === kind).map((p, i) => ({ href: `/admin/apps-sites/${p.key}`, label: p.name.replace(/ website$/, ''), dot: p.colour, group: i ? undefined : group }));
 const APPS_SITES = [{ href: '/admin/apps-sites', label: 'Overview' }, ...places('app', 'Apps'), ...places('site', 'Websites')];
 const MENU: Item[] = [
   { href: '/admin', label: 'Dashboard', icon: 'home' },
@@ -71,7 +71,7 @@ export function Shell({ user, news, siteUrl, startMini, children }: Props) {
                   {news[m.label] > 0 && <span className="badge" aria-label={`${news[m.label]} new`}>{news[m.label]}</span>}
                 </Link>
                 {m.sub && active(m.href) && (
-                  <div className="menu-sub">{m.sub.map((s) => <Fragment key={s.href}>{s.group && <p className="menu-group">{s.group}</p>}<Link href={s.href} className="menu-item" aria-current={(s.href === m.href ? path === s.href : active(s.href)) ? 'page' : undefined}><span>{s.label}</span></Link></Fragment>)}</div>
+                  <div className="menu-sub">{m.sub.map((s) => <Fragment key={s.href}>{s.group && <p className="menu-group">{s.group}</p>}<Link href={s.href} className="menu-item" aria-current={(s.href === m.href ? path === s.href : active(s.href)) ? 'page' : undefined}>{s.dot && <i className="dot" style={{ background: s.dot }} />}<span>{s.label}</span></Link></Fragment>)}</div>
                 )}
               </div>
             ))}

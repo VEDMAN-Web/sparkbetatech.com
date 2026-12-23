@@ -34,7 +34,7 @@ img { display: block; max-width: 100%; }
 /* Frame: menu on the left, one bar on top of each screen */
 .shell { display: grid; grid-template-columns: var(--menu) minmax(0, 1fr); min-height: var(--full); }
 .shell.mini { --menu: 72px; }
-.menu { position: sticky; top: 0; height: var(--full); display: flex; flex-direction: column; gap: 4px; padding: 0 12px 12px; background: rgba(255, 255, 255, .66); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); border-right: 1px solid var(--line); overflow-y: auto; z-index: 30; }
+.menu { position: sticky; top: 0; height: var(--full); display: flex; flex-direction: column; gap: 4px; padding: 0 12px 12px; background: rgba(255, 255, 255, .66); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); border-right: 1px solid var(--line); overflow-y: auto; scrollbar-width: thin; z-index: 30; }
 .menu-head { display: flex; align-items: center; justify-content: space-between; height: var(--top); flex: none; padding-left: 10px; }
 .menu-head a { display: block; border-radius: 6px; }
 .menu-head img { height: 34px; width: auto; }
@@ -43,9 +43,9 @@ img { display: block; max-width: 100%; }
 .menu-item span:first-of-type { flex: 1; }
 .menu-item:hover { background: rgba(79, 69, 219, .07); color: var(--ink); }
 .menu-item[aria-current] { background: #e9e7ff; color: var(--brand-dark); }
-.menu-sub { display: flex; flex-direction: column; gap: 2px; padding-left: 32px; }
-.menu-sub .menu-item { height: 34px; font-size: 14px; }
-.menu-group { padding: 8px 12px 2px; font-size: 12px; font-weight: 650; color: var(--muted); }
+.menu-sub { display: flex; flex-direction: column; gap: 2px; margin: 4px 0 10px 21px; padding-left: 10px; border-left: 1px solid var(--line); }
+.menu-sub .menu-item { height: 32px; gap: 10px; padding: 0 10px; font-size: 14px; }
+.menu-group { margin-top: 8px; padding: 10px 10px 4px; border-top: 1px solid var(--line); font-size: 11px; line-height: 16px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .menu-foot { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 8px; display: flex; flex-direction: column; gap: 2px; }
 .badge { min-width: 22px; height: 22px; padding: 0 7px; border-radius: 11px; background: var(--brand); color: #fff; font-size: 12px; font-weight: 650; line-height: 22px; text-align: center; }
 .mini .menu-head { justify-content: center; padding: 0; }
