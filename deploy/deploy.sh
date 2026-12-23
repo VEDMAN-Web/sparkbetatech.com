@@ -53,5 +53,6 @@ systemctl disable -q --now sbt-site@$OLD 2>/dev/null
 say "LIVE ${NEW:0:8}"
 ls -dt $BASE/releases/* | tail -n +4 | xargs -r rm -rf
 ls -dt $DATA/modules/* | tail -n +3 | xargs -r rm -rf
-[ -x deploy/once.sh ] && { H=$(sha256sum deploy/once.sh | cut -c1-16); [ "$H" = "$(cat $BASE/once 2>/dev/null)" ] || { echo "$H" > $BASE/once; say "one-time step"; bash deploy/once.sh >> $LOG 2>&1 && say "LIVE ${NEW:0:8}, one-time step done" || say "LIVE ${NEW:0:8}, one-time step FAILED"; }; }
+# It starts with empty settings, so this site's own never reach the other sites on the server.
+[ -x deploy/once.sh ] && { H=$(sha256sum deploy/once.sh | cut -c1-16); [ "$H" = "$(cat $BASE/once 2>/dev/null)" ] || { echo "$H" > $BASE/once; say "one-time step"; env -i HOME=/root PATH="$PATH" bash deploy/once.sh >> $LOG 2>&1 && say "LIVE ${NEW:0:8}, one-time step done" || say "LIVE ${NEW:0:8}, one-time step FAILED"; }; }
 exit 0
