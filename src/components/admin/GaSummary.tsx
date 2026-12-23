@@ -6,6 +6,7 @@ import { PLACES } from '@/lib/admin/places';
 import { call } from './api';
 import { Help } from './Help';
 import { count } from './marketing-format';
+import { useLive } from './useLive';
 
 type Data = { ready: boolean; report: Report[] | null };
 const SHOWN = PLACES.filter((p) => p.property);
@@ -13,7 +14,9 @@ const SHOWN = PLACES.filter((p) => p.property);
 /** Today's users of the apps and visitors of the websites, from Google Analytics. Loaded after the dashboard, so a slow answer from Google never holds it up. */
 export function GaSummary() {
   const [data, setData] = useState<Data | null>(null);
-  useEffect(() => { call<Data>('GET', 'analytics?days=7').then(setData, () => setData(null)); }, []);
+  const load = () => { call<Data>('GET', 'analytics?days=7').then(setData, () => {}); };
+  useEffect(load, []);
+  useLive(load);
   const report = data?.report;
   return (
     <section className="panel">

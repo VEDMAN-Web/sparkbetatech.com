@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useEffect, useState, type ChangeEvent, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent, type CSSProperties, type ReactNode } from 'react';
 import type { Item, Report, Totals } from '@/lib/admin/ga';
 import { PLACES, placeOf, type Place } from '@/lib/admin/places';
 import { call, CallError } from './api';
@@ -9,6 +9,7 @@ import { Help } from './Help';
 import { Legend } from './BarChart';
 import { LineChart } from './LineChart';
 import { count } from './marketing-format';
+import { useLive } from './useLive';
 
 type Data = { ready: boolean; email: string; report: Report[] | null };
 const PERIODS = [7, 28, 90];
@@ -23,13 +24,25 @@ function Numbers({ owner, place, children }: { owner: boolean; place?: string; c
   const [days, setDays] = useState(7);
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState('');
-  const load = (d = days) => { setError(''); call<Data>('GET', `analytics?days=${d}${place ? `&place=${place}` : ''}`).then(setData, (e: CallError) => setError(e.message)); };
+  const [at, setAt] = useState('');
+  const asked = useRef(0), waiting = useRef(false);
+  // quiet: an update by itself. When it fails the numbers on screen simply stay until the next one.
+  const load = (d = days, quiet = false) => {
+    if (quiet && waiting.current) return;
+    waiting.current = true;
+    const mine = ++asked.current; // only the newest question may answer
+    if (!quiet) setError('');
+    call<Data>('GET', `analytics?days=${d}${place ? `&place=${place}` : ''}`).then(
+      (r) => { if (mine !== asked.current) return; setData(r); setError(''); setAt(new Date().toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })); },
+      (e: CallError) => { if (mine === asked.current && !quiet) setError(e.message); }).finally(() => { if (mine === asked.current) waiting.current = false; });
+  };
   useEffect(() => { load(days); }, [days]); // eslint-disable-line react-hooks/exhaustive-deps
+  useLive(() => { if (data?.ready) load(days, true); });
 
   if (error) return <section className="panel pad stack"><p>{error}</p><div><button type="button" className="btn" onClick={() => load()}>Try again</button></div></section>;
   if (!data) return <p className="panel empty">Asking Google for the numbers…</p>;
   if (!data.ready || !data.report) return <Connect owner={owner} onDone={() => load()} fail={fail} />;
-  return children(data.report, days, <nav className="tabs" aria-label="Period">{PERIODS.map((d) => <button type="button" key={d} aria-selected={d === days} onClick={() => setDays(d)}>Last {d} days</button>)}</nav>);
+  return children(data.report, days, <div className="row wrap"><span className="muted small row" style={{ gap: 6 }}><i className="dot live" />Updated {at} <Help text="This page updates by itself, no need to refresh. Live now is asked every 30 seconds. The other numbers follow every 2 minutes, but Google itself can need a few hours to finish counting a day." /></span><nav className="tabs" aria-label="Period">{PERIODS.map((d) => <button type="button" key={d} aria-selected={d === days} onClick={() => setDays(d)}>Last {d} days</button>)}</nav></div>);
 }
 
 const Name = ({ p }: { p: Place }) => <Link href={`/admin/apps-sites/${p.key}`} className="row" style={{ gap: 8 }}><i className="dot" style={{ background: p.colour }} /><b>{p.name}</b></Link>;

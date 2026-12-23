@@ -27,6 +27,7 @@ export async function saveGaKey(text: string) {
   await (await table()).updateOne({ _id: 'ga' }, { $set: { key: seal(keep), email: k.client_email, savedAt: new Date() } }, { upsert: true });
   token = null;
   cache.clear();
+  liveNow.clear();
   return k.client_email;
 }
 
@@ -80,14 +81,13 @@ async function usage(place: Place, days: number): Promise<Report> {
   const batch = (requests: Req[]) => google(`${p}:batchRunReports`, { requests });
   // For a website: how every visit came in. For an app: what brought each new user the first time.
   const came = (dim: string, limit: number) => (app ? top(`firstUser${dim}`, 'newUsers', range, limit) : top(`session${dim}`, 'activeUsers', range, limit));
-  const [a, b, live, crash] = await Promise.all([
+  const [a, b, crash] = await Promise.all([
     batch([
       { dimensions: [{ name: 'date' }], metrics: metrics('activeUsers', 'screenPageViews', 'sessions', 'newUsers'), dateRanges: [range], limit: 400 },
       { metrics: metrics('activeUsers', 'newUsers', 'sessions', 'screenPageViews', 'userEngagementDuration'), dateRanges: ranges },
       top(app ? 'unifiedScreenName' : 'pagePath', 'screenPageViews', range, 10), came('DefaultChannelGroup', 8), top('city', 'activeUsers', range, 10)
     ]),
     batch([top(app ? 'appVersion' : 'deviceCategory', 'activeUsers', range, app ? 8 : 5), top('country', 'activeUsers', range, 10), came('Source', 10), { metrics: metrics('activeUsers'), dateRanges: [last(7), last(30)] }]),
-    google(`${p}:runRealtimeReport`, { metrics: metrics('activeUsers') }).catch(() => null),
     app ? google(`${p}:runReport`, { metrics: metrics('crashFreeUsersRate', 'activeUsers'), dateRanges: [range] }).catch(() => null) : null
   ]);
   const [daily, totals, pages, channels, cities] = (a.reports as object[]).map(rows), [devices, countries, sources, actives] = (b.reports as object[]).map(rows);
@@ -100,29 +100,42 @@ async function usage(place: Place, days: number): Promise<Report> {
   const item = (r: ReturnType<typeof rows>) => r.map((x) => ({ name: x.d[0], value: x.m[0] })).filter((x) => x.name && x.name !== '(not set)');
   const free = crash ? rows(crash)[0]?.m : null;
   return {
-    key: place.key, live: live ? (rows(live)[0]?.m[0] ?? 0) : null, now: of(0), before: of(1), today: of(2).users, yesterday: of(3).users,
+    key: place.key, live: null, now: of(0), before: of(1), today: of(2).users, yesterday: of(3).users,
     daily: Array.from({ length: days }, (_, i) => day.format(Date.now() - (days - 1 - i) * 86400_000)).map((date) => { const m = found.get(date) ?? [0, 0, 0, 0]; return { date, users: m[0], views: m[1], sessions: m[2], newUsers: m[3] }; }),
     pages: item(pages), channels: item(channels), cities: item(cities), devices: item(devices), countries: item(countries), sources: item(sources),
     ...(app && { week: period(actives, 0)?.[0] ?? 0, month: period(actives, 1)?.[0] ?? 0, crashFree: free?.[1] ? free[0] : null })
   };
 }
 
-// Google's numbers change slowly, so one answer is kept for five minutes.
+/** People in the last 30 minutes. Asked again every 25 seconds at most, however many screens are open. */
+const liveNow = new Map<string, { at: number; users: Promise<number | null> }>();
+function liveUsers(property: string) {
+  const hit = liveNow.get(property);
+  if (hit && hit.at > Date.now() - 25_000) return hit.users;
+  const users = google(`properties/${property}:runRealtimeReport`, { metrics: metrics('activeUsers') }).then((r) => rows(r)[0]?.m[0] ?? 0, () => null);
+  liveNow.set(property, { at: Date.now(), users });
+  return users;
+}
+
+// The other numbers change slowly at Google, so one answer is kept for two minutes.
 const cache = new Map<string, { at: number; data: Report }>();
 async function placeReport(place: Place, days: number): Promise<Report> {
   const id = `${place.key} ${days}`, hit = cache.get(id);
-  if (hit && hit.at > Date.now() - 5 * 60_000) return hit.data;
+  if (hit && hit.at > Date.now() - 2 * 60_000) return hit.data;
   const [data, play] = await Promise.all([
     place.property ? usage(place, days).catch((e: Error): Report => ({ ...blank(place.key), error: e.message })) : blank(place.key),
     place.console ? accessToken().then((t) => playStats(place.console!, place.address, days, t)).then((play) => ({ play }), (e: Error) => ({ playError: e.message })) : {}
   ]);
   const report: Report = { ...data, ...play };
-  if (!report.error && !report.playError) cache.set(id, { at: Date.now(), data: report });
+  if (!report.error) cache.set(id, { at: Date.now(), data: report });
   return report;
 }
 
 /** The numbers of everything, or of one app or website. */
 export async function gaReport(days: number, key?: string) {
   await accessToken();
-  return Promise.all(PLACES.filter((p) => !key || p.key === key).map((p) => placeReport(p, days)));
+  return Promise.all(PLACES.filter((p) => !key || p.key === key).map(async (p) => {
+    const [report, live] = await Promise.all([placeReport(p, days), p.property ? liveUsers(p.property) : null]);
+    return { ...report, live };
+  }));
 }
