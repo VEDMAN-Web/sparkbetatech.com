@@ -17,7 +17,7 @@ export default async function OnePlacePage({ params }: Props) {
   return (
     <>
       <Top title={place.name} back={{ href: '/admin/apps-sites', label: 'All apps and websites' }} help={place.kind === 'app' ? 'How many people use this app, how new users find it, and its installs and rating on Google Play.' : 'How many people visit this website, what they read and how they found it.'} />
-      <main className="body"><PlacePage key={place.key} place={place.key} owner={user.role === 'owner'} /></main>
+      <main className="body wide"><PlacePage key={place.key} place={place.key} owner={user.role === 'owner'} /></main>
     </>
   );
 }

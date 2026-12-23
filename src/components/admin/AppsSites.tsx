@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useEffect, useState, type ChangeEvent, type ReactNode } from 'react';
+import { useEffect, useState, type ChangeEvent, type CSSProperties, type ReactNode } from 'react';
 import type { Item, Report, Totals } from '@/lib/admin/ga';
 import { PLACES, placeOf, type Place } from '@/lib/admin/places';
 import { call, CallError } from './api';
@@ -27,7 +27,7 @@ function Numbers({ owner, place, children }: { owner: boolean; place?: string; c
   useEffect(() => { load(days); }, [days]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (error) return <section className="panel pad stack"><p>{error}</p><div><button type="button" className="btn" onClick={() => load()}>Try again</button></div></section>;
-  if (!data) return <section className="panel pad"><p className="muted">Asking Google for the numbers…</p></section>;
+  if (!data) return <p className="panel empty">Asking Google for the numbers…</p>;
   if (!data.ready || !data.report) return <Connect owner={owner} onDone={() => load()} fail={fail} />;
   return children(data.report, days, <nav className="tabs" aria-label="Period">{PERIODS.map((d) => <button type="button" key={d} aria-selected={d === days} onClick={() => setDays(d)}>Last {d} days</button>)}</nav>);
 }
@@ -45,25 +45,25 @@ export function Overview({ owner }: { owner: boolean }) {
       const lines = (list: Place[]) => list.map((p) => ({ key: p.key, name: p.name, colour: p.colour, values: of(p).daily.map((d) => d.users) }));
       return (
         <>
-          {periods}
+          <div className="row wrap spread"><span className="muted small">{APPS.length} apps and {SITES.length} websites</span>{periods}</div>
           <section className="panel">
             <div className="panel-head"><h2>Apps <Help text="Active users are different people who opened the app, counted by Google Analytics (Firebase). Installs and rating come from Google Play, which is usually two or three days behind." /></h2></div>
-            <div className="scroll-x"><table className="table">
+            <div className="scroll-x"><table className="table even">
               <thead><tr><th>App</th><th className="num">Live now</th><th className="num">Today</th><th className="num">Yesterday</th><th className="num">Monthly active</th><th className="num">New in {days} days</th><th className="num">Installs in {days} days</th><th className="num">Rating</th></tr></thead>
               <tbody>{APPS.map((p) => { const r = of(p), ok = can(p); return <tr key={p.key}><td><Name p={p} /></td><td className="num">{ok ? count(r.live) : '—'}</td><td className="num">{ok ? count(r.today) : '—'}</td><td className="num">{ok ? count(r.yesterday) : '—'}</td><td className="num">{ok ? count(r.month) : '—'}</td><td className="num">{ok ? count(r.now.newUsers) : '—'}</td><td className="num">{count(r.play?.installs)}</td><td className="num">{r.play?.rating ? r.play.rating.toFixed(1) : '—'}</td></tr>; })}</tbody>
             </table></div>
           </section>
           <section className="panel">
             <div className="panel-head"><h2>Websites <Help text="Different people who opened the website, counted by Google Analytics. Live means the last 30 minutes." /></h2></div>
-            <div className="scroll-x"><table className="table">
+            <div className="scroll-x"><table className="table even">
               <thead><tr><th>Website</th><th className="num">Live now</th><th className="num">Today</th><th className="num">Yesterday</th><th className="num">Last {days} days</th><th className="num">Change</th></tr></thead>
-              <tbody>{SITES.map((p) => { const r = of(p), ok = can(p); return <tr key={p.key}><td><Name p={p} /></td>{ok ? <><td className="num">{count(r.live)}</td><td className="num">{count(r.today)}</td><td className="num">{count(r.yesterday)}</td><td className="num">{count(r.now.users)}</td><td className="num">{change(r.now.users, r.before.users) || '—'}</td></> : <td colSpan={5}><span className="pill warn">Not connected yet</span></td>}</tr>; })}
+              <tbody>{SITES.map((p) => { const r = of(p), ok = can(p); return <tr key={p.key}><td><Name p={p} /></td>{ok ? <><td className="num">{count(r.live)}</td><td className="num">{count(r.today)}</td><td className="num">{count(r.yesterday)}</td><td className="num">{count(r.now.users)}</td><td className="num">{change(r.now.users, r.before.users) || '—'}</td></> : <td className="num" colSpan={5}><span className="pill warn">Not connected yet</span></td>}</tr>; })}
                 <tr><td><b>All websites</b></td><td className="num"><b>{total((r) => r.live ?? 0)}</b></td><td className="num"><b>{total((r) => r.today)}</b></td><td className="num"><b>{total((r) => r.yesterday)}</b></td><td className="num"><b>{total((r) => r.now.users)}</b></td><td /></tr>
               </tbody>
             </table></div>
           </section>
-          <Chart title="App users per day" lines={lines(apps)} report={apps.map(of)} empty="No app users counted yet in this period." />
-          <Chart title="Website visitors per day" lines={lines(sites)} report={sites.map(of)} empty="No visitors counted yet in this period." />
+          <div className="cols even"><Chart title="App users per day" lines={lines(apps)} report={apps.map(of)} empty="No app users counted yet in this period." />
+          <Chart title="Website visitors per day" lines={lines(sites)} report={sites.map(of)} empty="No visitors counted yet in this period." /></div>
         </>
       );
     }}</Numbers>
@@ -80,17 +80,17 @@ export function PlacePage({ place, owner }: { place: string; owner: boolean }) {
         <>
           <div className="row wrap spread"><span className="muted small">{p.address}</span>{periods}</div>
           {!p.property && <p className="panel pad" role="status"><span className="pill warn">Not connected yet</span> {p.todo}</p>}
-          {r.error && <p className="panel pad" role="alert">{r.error}</p>}
+          {r.error && <p className="panel empty" role="alert">{r.error}</p>}
           {p.property && !r.error && <Now cells={app ? [
             ['Live now', r.live, 'In the last 30 minutes.'], ['Daily active users', r.today, 'Different people who opened the app today.'], ['Yesterday', r.yesterday], ['Weekly active users', r.week ?? 0, 'Different people in the last 7 days.'], ['Monthly active users', r.month ?? 0, 'Different people in the last 30 days.']
           ] : [['Live now', r.live, 'In the last 30 minutes.'], ['Visitors today', r.today, 'Different people today.'], ['Yesterday', r.yesterday]]} />}
           {p.property && !r.error && <Period r={r} days={days} app={app} />}
-          {p.property && !r.error && <>
+          {p.property && !r.error && <div className="cols even">
             <Chart title={app ? 'Active users per day' : 'Visitors per day'} lines={line((d) => d.users)} report={[r]} empty="Nothing counted yet in this period." />
             <Chart title={app ? 'New users per day' : 'Pages opened per day'} lines={line((d) => (app ? d.newUsers : d.views))} report={[r]} empty="Nothing counted yet in this period." />
-          </>}
+          </div>}
           {app && <Play r={r} p={p} days={days} />}
-          {p.property && !r.error && <div className="cols">
+          {p.property && !r.error && <div className="cols even three">
             <List title={app ? 'How new users found the app' : 'How they found you'} help={app ? 'Google’s groups. Paid means your ads, Organic Search is Google or Play search, Direct means Google could not see where they came from.' : 'Google’s groups: Organic Search is Google search, Paid Social is your Meta ads, Direct is a typed link or WhatsApp.'} rows={r.channels} />
             <List title="Where they came from" help={app ? 'The website, ad network or store that brought each new user.' : 'The website or app that sent them.'} rows={r.sources} />
             <List title="Countries" rows={r.countries} />
@@ -110,18 +110,18 @@ function Chart({ title, lines, report, empty }: { title: string; lines: Line[]; 
   const dates = report.map((r) => r.daily.map((d) => d.date)).sort((a, b) => b.length - a.length)[0] ?? [];
   return (
     <section className="panel">
-      <div className="panel-head" style={{ flexWrap: 'wrap', rowGap: 8 }}><h2 style={{ flex: '1 0 auto' }}>{title}</h2>{lines.length > 1 && <Legend sites={lines} />}</div>
-      <div className="pad"><LineChart dates={dates} label={title} empty={empty} lines={lines} /></div>
+      <div className="panel-head"><h2>{title}</h2></div>
+      <div className="pad"><LineChart dates={dates} label={title} empty={empty} lines={lines} />{lines.length > 1 && <Legend sites={lines} />}</div>
     </section>
   );
 }
 
-function Cells({ cells, name }: { cells: [string, ReactNode, string?, string?][]; name: string }) {
-  return <dl className={`kpis ${name} pad`}>{cells.map(([label, value, help, diff]) => <div className="kpi" key={label}><dt>{label}{help && <Help text={help} />}</dt><dd>{value}</dd>{cells.some((c) => c[3]) && <span className={`small ${diff?.startsWith('-') ? 'bad-text' : 'muted'}`}>{diff || '\u00a0'}</span>}</div>)}</dl>;
+function Cells({ cells }: { cells: [string, ReactNode, string?, string?][] }) {
+  return <dl className="numbers" style={{ '--n': cells.length } as CSSProperties}>{cells.map(([label, value, help, diff]) => <div className="kpi" key={label}><dt>{label}{help && <Help text={help} />}</dt><dd>{value}</dd>{cells.some((c) => c[3]) && <span className={`small ${diff?.startsWith('-') ? 'bad-text' : 'muted'}`}>{diff || '\u00a0'}</span>}</div>)}</dl>;
 }
 
 function Now({ cells }: { cells: [string, number | null, string?][] }) {
-  return <section className="panel"><div className="panel-head"><h2>Right now</h2></div><Cells name={cells.length > 3 ? 'five' : 'three'} cells={cells.map(([l, v, h]) => [l, count(v), h])} /></section>;
+  return <section className="panel"><div className="panel-head"><h2>Right now</h2></div><Cells cells={cells.map(([l, v, h]) => [l, count(v), h])} /></section>;
 }
 
 function Period({ r, days, app }: { r: Report; days: number; app: boolean }) {
@@ -134,7 +134,7 @@ function Period({ r, days, app }: { r: Report; days: number; app: boolean }) {
     [app ? 'Time in the app' : 'Time on site', t.users ? time(t.seconds / t.users) : '—', 'Average for each person in this period.']
   ];
   if (app) cells.push(['Without a crash', r.crashFree == null ? '—' : `${(r.crashFree * 100).toFixed(1)}%`, 'The share of people for whom the app never crashed in this period. Above 99% is good.']);
-  return <section className="panel"><div className="panel-head"><h2>Last {days} days <Help text={`Change is against the ${days} days before.`} /></h2></div><Cells name={app ? 'six' : 'five'} cells={cells} /></section>;
+  return <section className="panel"><div className="panel-head"><h2>Last {days} days <Help text={`Change is against the ${days} days before.`} /></h2></div><Cells cells={cells} /></section>;
 }
 
 function Play({ r, p, days }: { r: Report; p: Place; days: number }) {
@@ -142,8 +142,8 @@ function Play({ r, p, days }: { r: Report; p: Place; days: number }) {
   return (
     <section className="panel">
       <div className="panel-head"><h2>Google Play <Help text="Google writes these reports once a day, and they are usually two or three days behind. That is why they can differ from the users above." /></h2>{s && <span className="muted small">Up to {dayName(s.upTo)}</span>}</div>
-      {!s ? <p className="pad small">{r.playError ?? 'Google Play has no install report for this app yet.'}</p> : <>
-        <Cells name="" cells={[
+      {!s ? <p className="empty">{r.playError ?? 'Google Play has no install report for this app yet.'}</p> : <>
+        <Cells cells={[
           [`Installs in ${days} days`, count(s.installs), 'People who installed the app.'], ['Uninstalls', count(s.uninstalls), 'People who removed it in the same days.'],
           ['Phones with the app', count(s.devices), 'Phones that have the app now and were switched on in the last 30 days.'], ['Rating', s.rating ? `${s.rating.toFixed(2)} of 5` : '—', 'Average of all star ratings on Google Play.']
         ]} />
