@@ -227,7 +227,7 @@ async function Tools({ d }: Props) {
 
 /* ---------- text ---------- */
 function SplitList({ d }: Props) {
-  const text = <div className="gt9">{d.tag && <p className="gx-tag"><i aria-hidden="true" />{d.tag}</p>}<h2 className="h2">{d.title}</h2>{d.lead && <p className="lead">{d.lead}</p>}<Checklist items={texts(d.points)} t={d.tone} /><Btn link={d.cta} arrow /></div>;
+  const text = <div className="gt9">{d.tag && <p className="gx-tag" data-m><i aria-hidden="true" />{d.tag}</p>}<h2 className="h2">{d.title}</h2>{d.lead && <p className="lead">{d.lead}</p>}<Checklist items={texts(d.points)} t={d.tone} /><Btn link={d.cta} arrow /></div>;
   const left = d.side === 'left';
   return <Wrap wash={d.wash}><div className={left ? 'two9 r' : 'two9'}>{left ? <><Raw name={`panel-${d.panel}`} />{text}</> : <>{text}<Raw name={`panel-${d.panel}`} /></>}</div></Wrap>;
 }

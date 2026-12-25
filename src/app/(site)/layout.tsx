@@ -24,7 +24,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     id(t.metaPixel) && `var n=window.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};window._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];fbq('init','${id(t.metaPixel)}');fbq('track','PageView');addEventListener('lead',function(){fbq('track','Lead')});${add('https://connect.facebook.net/en_US/fbevents.js')}`,
     id(t.clarity) && `window.clarity=window.clarity||function(){(clarity.q=clarity.q||[]).push(arguments)};${add(`https://www.clarity.ms/tag/${id(t.clarity)}`)}`
   ].filter(Boolean).map((c) => `(function(){${c}})();`).join('');
-  const later = counters && `addEventListener('load',function(){setTimeout(function(){${counters}},2500)});`;
+  // Run them when the browser has nothing else to do, so they never cut into scrolling or the opening.
+  const later = counters && `addEventListener('load',function(){setTimeout(function(){var go=function(){${counters}};window.requestIdleCallback?requestIdleCallback(go,{timeout:4000}):go()},2500)});`;
   return (
     <html lang="en" className={font.variable}>
       <body>
