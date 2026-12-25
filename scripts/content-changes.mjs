@@ -1,6 +1,7 @@
 // Changes to content that is already live. Each one runs once and is remembered, and it
 // only touches words that nobody has changed in the admin.
 import fs from 'node:fs';
+import { randomUUID } from 'node:crypto';
 import { MongoClient } from 'mongodb';
 for (const f of ['.env', '.env.local']) if (fs.existsSync(f)) process.loadEnvFile(f);
 const client = await new MongoClient(process.env.MONGODB_URI).connect();
@@ -96,6 +97,16 @@ const CHANGES = {
     for (const [i, j] of open.entries()) await jobs.updateOne({ slug: j.slug }, { $set: { ...j, order: i, createdAt: now, updatedAt: now } }, { upsert: true });
     let n = open.length;
     for (const j of await jobs.find({ slug: { $nin: slugs } }).sort({ order: 1 }).toArray()) await jobs.updateOne({ _id: j._id }, { $set: { order: n++ } });
+  },
+  // The AI data center section on the homepage, right after "Built by us". Its page comes from seed/pages.json.
+  'ai-data-center-2026-12-26': async () => {
+    const pages = db.collection('pages'), home = await pages.findOne({ path: '/' });
+    if (!home || home.sections.some((x) => x.data?.panel === 'gpuRack')) return;
+    const seed = JSON.parse(fs.readFileSync('seed/pages.json', 'utf8')).find((p) => p.path === '/').sections.find((x) => x.data?.panel === 'gpuRack');
+    const at = home.sections.findIndex((x) => x.type === 'projectsRail');
+    const sections = [...home.sections];
+    sections.splice(at < 0 ? 1 : at + 1, 0, { id: randomUUID().slice(0, 8), ...seed });
+    await pages.updateOne({ _id: home._id }, { $set: { sections, updatedAt: now } });
   }
 };
 for (const [name, run] of Object.entries(CHANGES)) {

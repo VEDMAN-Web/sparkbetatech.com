@@ -23,7 +23,7 @@ const lead = area('lead', 'Line under the heading', 220);
 const wash: Field = { key: 'wash', label: 'Soft colour behind this section', kind: 'toggle' };
 const anchor = text('anchor', 'Link name', 40, 'Optional. Lets a button jump here, for example "contact" for #contact.');
 
-const SCENES: [string, string][] = [['agent', 'AI agent chat'], ['auto', 'Documents being filed'], ['app', 'Phone app'], ['web', 'Website being used'], ['res', 'Result dial'], ['vid', 'Video edit'], ['people', 'The team as dots'], ['none', 'No picture']];
+const SCENES: [string, string][] = [['agent', 'AI agent chat'], ['auto', 'Documents being filed'], ['app', 'Phone app'], ['web', 'Website being used'], ['res', 'Result dial'], ['vid', 'Video edit'], ['gpu', 'GPU server racks'], ['people', 'The team as dots'], ['none', 'No picture']];
 
 const DEFS: SectionDef[] = [
   { type: 'homeHero', label: 'Homepage top', group: 'Top of page', help: 'The big heading with the moving threads and the turning logo.', fields: [
@@ -51,9 +51,9 @@ const DEFS: SectionDef[] = [
   { type: 'brands', label: 'Our brands', group: 'Proof', help: 'Cards that link to other sites.', fields: [title, list('items', 'Brands', 'Brand', [icon, tone, text('title', 'Name', 40), text('text', 'Text', 90), text('href', 'Link', 200)])] },
   { type: 'tools', label: 'Tools and technology', group: 'Proof', help: 'A row of technology names. Known names get their logo.', uses: 'technologies', fields: [title, lines('items', 'Names', 'Name')] },
 
-  { type: 'splitList', label: 'Text with a moving panel', group: 'Text', help: 'Heading, checklist and a picture beside it.', fields: [title, lead, lines('points', 'Checklist', 'Point'), tone,
-    pick('panel', 'Moving panel', [['agentLog', 'Agent’s morning'], ['invoiceCheck', 'Invoice check'], ['storeListing', 'App store listing'], ['editPanel', 'Editing a page'], ['agreement', 'One-page agreement'], ['formats', 'Video formats'], ['comments', 'Comments on a video']]),
-    pick('side', 'Panel side', [['right', 'Right'], ['left', 'Left']]), wash] },
+  { type: 'splitList', label: 'Text with a moving panel', group: 'Text', help: 'Heading, checklist and a picture beside it.', fields: [text('tag', 'Small label above the heading', 40, 'Optional, for example "New: AI data center".'), title, lead, lines('points', 'Checklist', 'Point'), tone,
+    pick('panel', 'Moving panel', [['agentLog', 'Agent’s morning'], ['invoiceCheck', 'Invoice check'], ['storeListing', 'App store listing'], ['editPanel', 'Editing a page'], ['agreement', 'One-page agreement'], ['formats', 'Video formats'], ['comments', 'Comments on a video'], ['gpuRack', 'GPU servers at work']]),
+    pick('side', 'Panel side', [['right', 'Right'], ['left', 'Left']]), link('cta', 'Button (optional)'), wash] },
   { type: 'statement', label: 'Statement', group: 'Text', help: 'A heading with a few paragraphs beside it.', fields: [title, text('strong', 'First line, larger', 140), lines('paragraphs', 'Paragraphs', 'Paragraph')] },
   { type: 'richText', label: 'Free text', group: 'Text', help: 'Text you write yourself, with headings, lists, links and pictures.', fields: [title, { key: 'html', label: 'Text', kind: 'html' }] },
   { type: 'notice', label: 'Notice bar', group: 'Text', help: 'One message with a button.', fields: [icon, tone, title, area('text', 'Text', 240), link('cta', 'Button'), wash] },
@@ -77,6 +77,7 @@ const DEFS: SectionDef[] = [
 
   { type: 'contactHero', label: 'Contact page top', group: 'Contact', help: 'Heading, contact details and the full form.', uses: 'settings', fields: [text('title', 'Main heading', 70, 'This is the H1.'), area('lead', 'Text under it', 200), text('button', 'Form button', 30)] },
   { type: 'contactBlock', label: 'Contact with short form', group: 'Contact', help: 'The closing section with a short form. Put it last.', uses: 'settings', fields: [title, lead, text('button', 'Form button', 30), anchor] },
+  { type: 'gpuForm', label: 'GPU request form', group: 'Contact', help: 'A form to ask for servers and GPUs on rent. Requests arrive under Enquiries.', fields: [title, lead, lines('points', 'Checklist', 'Point'), text('button', 'Form button', 30), anchor] },
   { type: 'location', label: 'Find us', group: 'Contact', help: 'Map drawing with address, hours, phone and email.', uses: 'settings', fields: [title] },
   { type: 'cta', label: 'Closing message', group: 'Contact', help: 'A last line with one button. Put it last.', fields: [title, lead, link('cta', 'Button')] }
 ];

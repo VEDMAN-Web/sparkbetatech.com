@@ -5,7 +5,7 @@ import { TONES, tone } from '@/cms/fields';
 import { getJobs, getPosts, getProjects, getServices, getSettings, getTechnologies, getTestimonials } from '@/lib/content';
 import { A, Arrow, ArrowBack, ArrowOut, Btn, deep, Head, IconBox, Img, Scene, soft, Svg, Tick, Wrap } from './ui';
 import { host, Shots } from './projects';
-import { ContactForm, ContactLinks, fullAddress, telHref } from './contact';
+import { ContactForm, ContactLinks, fullAddress, telHref, GpuForm } from './contact';
 import { PostCards } from './blog';
 import { ApplyForm, JobCards } from './careers';
 
@@ -17,7 +17,8 @@ const texts = (v: unknown) => (Array.isArray(v) ? v : []).filter(Boolean) as str
 
 const SCENE_LABEL: Record<string, string> = {
   agent: 'An AI agent checks stock, answers a customer and places the order', auto: 'Invoices, sheets and emails are read and filed automatically',
-  app: 'A phone app in use', web: 'A website being used', res: 'A dial reaching the agreed target', vid: 'A video being edited on a timeline'
+  app: 'A phone app in use', web: 'A website being used', res: 'A dial reaching the agreed target', vid: 'A video being edited on a timeline',
+  gpu: 'Two racks of GPU servers, one training a model and one serving it'
 };
 const DOTS = ['#2F86F6', '#2F86F6', '#5B5CF0', '#A24DF0', '#A24DF0', '#F2559B', '#F98A2B', '#F98A2B', '#2F9E78'];
 
@@ -226,7 +227,7 @@ async function Tools({ d }: Props) {
 
 /* ---------- text ---------- */
 function SplitList({ d }: Props) {
-  const text = <div className="gt9"><h2 className="h2">{d.title}</h2>{d.lead && <p className="lead">{d.lead}</p>}<Checklist items={texts(d.points)} t={d.tone} /></div>;
+  const text = <div className="gt9">{d.tag && <p className="gx-tag"><i aria-hidden="true" />{d.tag}</p>}<h2 className="h2">{d.title}</h2>{d.lead && <p className="lead">{d.lead}</p>}<Checklist items={texts(d.points)} t={d.tone} /><Btn link={d.cta} arrow /></div>;
   const left = d.side === 'left';
   return <Wrap wash={d.wash}><div className={left ? 'two9 r' : 'two9'}>{left ? <><Raw name={`panel-${d.panel}`} />{text}</> : <>{text}<Raw name={`panel-${d.panel}`} /></>}</div></Wrap>;
 }
@@ -298,6 +299,9 @@ async function JobList({ d }: Props) {
   const jobs = await getJobs();
   return <Wrap id={d.anchor || 'openings'}><Head title={d.title} lead={jobs.length ? d.lead : ''} />{jobs.length ? <JobCards jobs={jobs} /> : <p className="lead">{d.empty}</p>}</Wrap>;
 }
+function GpuRequest({ d }: Props) {
+  return <section className="sec" id={d.anchor || 'gpu-form'}><div className="w"><div className="apl"><div><h2 className="h2">{d.title}</h2><p className="lead" style={{ marginTop: 14 }}>{d.lead}</p>{texts(d.points).length > 0 && <div style={{ marginTop: 22 }}><Checklist items={texts(d.points)} t={2} small /></div>}</div><div className="fc"><GpuForm button={d.button} /></div></div></div></section>;
+}
 function Apply({ d }: Props) {
   return <section className="sec" id={d.anchor || 'apply'}><div className="w"><div className="apl"><div><h2 className="h2">{d.title}</h2><p className="lead" style={{ marginTop: 14 }}>{d.lead}</p></div><div className="fc"><ApplyForm button={d.button} /></div></div></div></section>;
 }
@@ -338,7 +342,7 @@ const MAP: Record<string, Renderer> = {
   projectsRail: ProjectsRail, projectsList: ProjectsList, reviews: Reviews, videoStrip: VideoStrip, brands: Brands, tools: Tools,
   splitList: SplitList, statement: Statement, richText: RichText, notice: Notice,
   iconList: IconList, cards: Cards, flow: Flow, workRows: WorkRows, phones: Phones, siteTypes: SiteTypes, measures: Measures, compare: Compare, languages: Languages, faq: Faq,
-  jobList: JobList, applyForm: Apply,
+  jobList: JobList, applyForm: Apply, gpuForm: GpuRequest,
   blogLatest: BlogLatest, blogList: BlogList, location: Location
 };
 export function renderSection(s: Section, path: string) {

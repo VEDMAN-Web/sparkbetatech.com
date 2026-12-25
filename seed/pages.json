@@ -51,6 +51,27 @@
     }
    },
    {
+    "type": "splitList",
+    "data": {
+     "tag": "New: AI data center",
+     "title": "Need GPUs for your AI? Rent ours.",
+     "lead": "We also provide Servers & GPUs on Rent to help you host and train your LLMs & Models.",
+     "points": [
+      "Dedicated GPU servers, ready for your model",
+      "Host your LLM for your app or your team",
+      "Train and fine-tune on your own data"
+     ],
+     "tone": 0,
+     "panel": "gpuRack",
+     "side": "right",
+     "cta": {
+      "label": "Read more",
+      "href": "/ai-data-center"
+     },
+     "wash": true
+    }
+   },
+   {
     "type": "resultsCharts",
     "data": {
      "title": "Agree on the result. Pay for the result.",
@@ -2167,6 +2188,147 @@
       "label": "Ask us",
       "href": "/contact"
      }
+    }
+   }
+  ]
+ },
+ {
+  "path": "/ai-data-center",
+  "name": "AI data center",
+  "kind": "page",
+  "seo": {
+   "title": "GPU Servers on Rent for LLMs and AI Models | SparkBeta Tech",
+   "description": "Rent GPU servers to host and train your LLMs and AI models. SparkBeta Tech sets them up and keeps them running. Tell us what you need.",
+   "keyword": "GPU servers on rent"
+  },
+  "sections": [
+   {
+    "type": "pageHero",
+    "data": {
+     "title": "GPUs on rent. No data center to build.",
+     "lead": "Host your LLMs and train your models on dedicated GPU servers. Our team sets them up and looks after them, so you can focus on your product.",
+     "primary": {
+      "label": "Ask for GPUs",
+      "href": "#gpu-form"
+     },
+     "secondary": {
+      "label": "How it works",
+      "href": "#how"
+     },
+     "tone": 0,
+     "scene": "gpu",
+     "align": "split"
+    }
+   },
+   {
+    "type": "cards",
+    "data": {
+     "title": "What you can rent",
+     "lead": "Pick what you need. We help you choose if you are not sure.",
+     "wash": false,
+     "items": [
+      {
+       "title": "GPU servers",
+       "tone": 0,
+       "text": "Dedicated GPUs to train, fine-tune and run AI models, yours alone.",
+       "icon": "bolt"
+      },
+      {
+       "title": "Servers",
+       "tone": 2,
+       "text": "Servers for your apps, APIs and databases, next to your models.",
+       "icon": "srv"
+      },
+      {
+       "title": "Set-up and care",
+       "tone": 3,
+       "text": "We install your stack, watch it and keep it running for you.",
+       "icon": "fix"
+      }
+     ]
+    }
+   },
+   {
+    "type": "iconList",
+    "data": {
+     "title": "What teams run on it",
+     "lead": "",
+     "wash": true,
+     "items": [
+      {
+       "icon": "chat",
+       "tone": 0,
+       "title": "Host an open-source LLM",
+       "text": "Your own model, answering your app or your team."
+      },
+      {
+       "icon": "data",
+       "tone": 1,
+       "title": "Fine-tune on your own data",
+       "text": "Teach a model your products, documents and tone."
+      },
+      {
+       "icon": "find",
+       "tone": 2,
+       "title": "Train vision models",
+       "text": "Models that read images, documents and video."
+      },
+      {
+       "icon": "target",
+       "tone": 3,
+       "title": "Run AI agents",
+       "text": "Agents that work all day on hardware set aside for them."
+      },
+      {
+       "icon": "mic",
+       "tone": 4,
+       "title": "Speech and voice models",
+       "text": "Voice agents, transcripts and spoken replies."
+      },
+      {
+       "icon": "lock",
+       "tone": 5,
+       "title": "Private AI for your company",
+       "text": "Your data stays on servers set up only for you."
+      }
+     ]
+    }
+   },
+   {
+    "type": "steps",
+    "data": {
+     "title": "How it works",
+     "lead": "",
+     "anchor": "how",
+     "pictures": false,
+     "items": [
+      {
+       "title": "Tell us what you need",
+       "text": "Your model, your data and how many people will use it."
+      },
+      {
+       "title": "Get a setup and price range",
+       "text": "We suggest the servers and GPUs that fit, with a price range."
+      },
+      {
+       "title": "Go live",
+       "text": "We set it all up. You run your model and we keep it running."
+      }
+     ]
+    }
+   },
+   {
+    "type": "gpuForm",
+    "data": {
+     "title": "Get a GPU setup for your model",
+     "lead": "Fill in the form. Our team will get back to you with a setup that fits and a price range.",
+     "points": [
+      "We help you pick the right GPUs",
+      "We set up and look after the servers",
+      "We sign a confidentiality agreement"
+     ],
+     "button": "Send request",
+     "anchor": "gpu-form"
     }
    }
   ]
