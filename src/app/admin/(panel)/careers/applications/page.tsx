@@ -30,8 +30,8 @@ export default async function ApplicationsPage({ searchParams }: { searchParams:
         <CareersTabs />
         <div className="row wrap spread" style={{ gap: 12 }}>
           <nav className="tabs" aria-label="Show">
-            <Link href={here({ status: '' })} aria-current={!status ? 'page' : undefined}>All</Link>
-            {Object.entries(APPLICATION_STATUS).map(([key, label]) => <Link key={key} href={here({ status: key })} aria-current={status === key ? 'page' : undefined}>{label}<span>{counts[key] ?? 0}</span></Link>)}
+            <Link prefetch={false} href={here({ status: '' })} aria-current={!status ? 'page' : undefined}>All</Link>
+            {Object.entries(APPLICATION_STATUS).map(([key, label]) => <Link prefetch={false} key={key} href={here({ status: key })} aria-current={status === key ? 'page' : undefined}>{label}<span>{counts[key] ?? 0}</span></Link>)}
           </nav>
           <Form action="/admin/careers/applications" className="row wrap">
             {status && <input type="hidden" name="status" value={status} />}
@@ -46,7 +46,7 @@ export default async function ApplicationsPage({ searchParams }: { searchParams:
               <tbody>
                 {items.map((a) => (
                   <tr key={String(a._id)}>
-                    <td><Link className="name-link" href={`/admin/careers/applications/${a._id}`}>{a.name}</Link><div className="muted small cut">{[a.phone, a.city].filter(Boolean).join(', ')}</div></td>
+                    <td><Link prefetch={false} className="name-link" href={`/admin/careers/applications/${a._id}`}>{a.name}</Link><div className="muted small cut">{[a.phone, a.city].filter(Boolean).join(', ')}</div></td>
                     <td className="off-phone">{a.jobTitle}</td>
                     <td className="off-phone muted">{a.level || 'Not said'}</td>
                     <td><span className={`pill ${APPLICATION_TONE[a.status]}`}>{APPLICATION_STATUS[a.status]}</span></td>

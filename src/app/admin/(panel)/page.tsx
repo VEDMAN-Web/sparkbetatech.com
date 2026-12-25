@@ -24,16 +24,16 @@ export default async function DashboardPage() {
       <Top title={`Hello ${user.name.split(' ')[0]}`} />
       <main className="body">
         <section className="stats" aria-label="Today" style={{ gridTemplateColumns: `repeat(${tiles.length}, minmax(0, 1fr))` }}>
-          {tiles.map((t) => <Link key={t.label} className="panel stat" href={t.href}><span className="muted small">{t.label}</span><b>{t.value}</b></Link>)}
+          {tiles.map((t) => <Link prefetch={false} key={t.label} className="panel stat" href={t.href}><span className="muted small">{t.label}</span><b>{t.value}</b></Link>)}
         </section>
         <GaSummary />
         <MarketingSummary />
         <section className="panel">
-          <div className="panel-head"><h2>Latest enquiries</h2><Link className="btn sm" href="/admin/enquiries">See all</Link></div>
+          <div className="panel-head"><h2>Latest enquiries</h2><Link prefetch={false} className="btn sm" href="/admin/enquiries">See all</Link></div>
           {leads.items.length ? (
             <ul className="feed">
               {leads.items.slice(0, 6).map((l) => (
-                <li key={String(l._id)}><Link className="grow cut" href={`/admin/enquiries/${l._id}`}>{l.name}</Link><LeadPill status={l.status} /><time>{formatTime(l.createdAt)}</time></li>
+                <li key={String(l._id)}><Link prefetch={false} className="grow cut" href={`/admin/enquiries/${l._id}`}>{l.name}</Link><LeadPill status={l.status} /><time>{formatTime(l.createdAt)}</time></li>
               ))}
             </ul>
           ) : <p className="empty">No enquiries yet.</p>}

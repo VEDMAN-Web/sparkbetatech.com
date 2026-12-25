@@ -72,25 +72,25 @@ export function Shell({ user, news: start, siteUrl, startMini, children }: Props
       <div className={`shell ${mini ? 'mini' : ''} ${open ? 'open' : ''}`}>
         <aside className="menu" id="menu">
           <div className="menu-head">
-            <Link href="/admin" aria-label="Dashboard"><img src="/admin/logo.svg" alt="SparkBeta Tech" width={125} height={34} /></Link>
+            <Link prefetch={false} href="/admin" aria-label="Dashboard"><img src="/admin/logo.svg" alt="SparkBeta Tech" width={125} height={34} /></Link>
             <button type="button" className="icon-btn" aria-label={mini ? 'Make the menu wide' : 'Make the menu small'} title={mini ? 'Make the menu wide' : 'Make the menu small'} onClick={() => (open ? setOpen(false) : resize())}><Icon name={open ? 'close' : 'side'} /></button>
           </div>
           <nav aria-label="Main menu">
             {MENU.filter((m) => user.role === 'owner' || (user.role === 'hr' ? m.hiring : !m.owner && !m.hiring)).map((m) => (
               <div key={m.href}>
-                <Link href={m.sub ? m.sub[0].href : m.href} className="menu-item" title={mini ? m.label : undefined} aria-label={m.label} aria-current={active(m.href) && (!m.sub || mini) ? 'page' : undefined}>
+                <Link prefetch={false} href={m.sub ? m.sub[0].href : m.href} className="menu-item" title={mini ? m.label : undefined} aria-label={m.label} aria-current={active(m.href) && (!m.sub || mini) ? 'page' : undefined}>
                   <Icon name={m.icon} /><span>{m.label}</span>
                   {news[m.label] > 0 && <span className="badge" aria-label={`${news[m.label]} new`}>{news[m.label]}</span>}
                 </Link>
                 {m.sub && active(m.href) && (
-                  <div className="menu-sub">{m.sub.map((s) => <Fragment key={s.href}>{s.group && <p className="menu-group">{s.group}</p>}<Link href={s.href} className="menu-item" aria-current={(s.href === m.href ? path === s.href : active(s.href)) ? 'page' : undefined}>{s.dot && <i className="dot" style={{ background: s.dot }} />}<span>{s.label}</span></Link></Fragment>)}</div>
+                  <div className="menu-sub">{m.sub.map((s) => <Fragment key={s.href}>{s.group && <p className="menu-group">{s.group}</p>}<Link prefetch={false} href={s.href} className="menu-item" aria-current={(s.href === m.href ? path === s.href : active(s.href)) ? 'page' : undefined}>{s.dot && <i className="dot" style={{ background: s.dot }} />}<span>{s.label}</span></Link></Fragment>)}</div>
                 )}
               </div>
             ))}
           </nav>
           <div className="menu-foot">
             <a className="menu-item" href={siteUrl} target="_blank" rel="noreferrer" title="Open the website" aria-label="Open the website"><Icon name="out" /><span>Open the website</span></a>
-            <Link className="menu-item" href="/admin/account" title="My login" aria-label="My login" aria-current={active('/admin/account') ? 'page' : undefined}><Icon name="lock" /><span className="cut">{user.name}</span></Link>
+            <Link prefetch={false} className="menu-item" href="/admin/account" title="My login" aria-label="My login" aria-current={active('/admin/account') ? 'page' : undefined}><Icon name="lock" /><span className="cut">{user.name}</span></Link>
             <button type="button" className="menu-item" onClick={logout} title="Log out" aria-label="Log out"><Icon name="exit" /><span>Log out</span></button>
           </div>
         </aside>
@@ -111,7 +111,7 @@ export function Top({ title, help, back, badge, many, children }: TopProps) {
     <header className="top">
       <div className="top-title">
         <button type="button" className="icon-btn lg open-menu" aria-label="Open the menu" onClick={open}><Icon name="menu" /></button>
-        {back && <Link href={back.href} className="icon-btn" aria-label={back.label} title={back.label}><Icon name="back" /></Link>}
+        {back && <Link prefetch={false} href={back.href} className="icon-btn" aria-label={back.label} title={back.label}><Icon name="back" /></Link>}
         <h1 className="cut">{title}</h1>
         <Help text={help} />
         {live && <span className="muted small row" style={{ gap: 6 }} title="Updates by itself every 30 seconds"><i className="dot live" />Live</span>}

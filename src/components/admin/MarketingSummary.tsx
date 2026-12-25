@@ -11,7 +11,7 @@ export function MarketingSummary() {
   const week = data?.period && Object.values(data.period).reduce((n, site) => n + site.leads, 0);
   return (
     <section className="panel">
-      <div className="panel-head"><h2>Ads <Help text="Both websites together, from Meta Ads. Open Marketing to see each website and campaign." /></h2><Link className="btn sm" href="/admin/marketing">Open marketing</Link></div>
+      <div className="panel-head"><h2>Ads <Help text="Both websites together, from Meta Ads. Open Marketing to see each website and campaign." /></h2><Link prefetch={false} className="btn sm" href="/admin/marketing">Open marketing</Link></div>
       {!data ? <p className="empty">{missing ? 'Ad numbers are not connected yet.' : error ? `Could not load the numbers. ${error}` : 'Loading the numbers…'}</p> : (
           <dl className="numbers">
             <div className="kpi"><dt>Spent today</dt><dd>{rupees(today?.spend)}</dd></div>

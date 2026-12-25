@@ -28,7 +28,7 @@ export default async function VisitorsPage({ searchParams }: { searchParams: Pro
       <Top title="Visitors" help="How many people open the website, what they read and where they come from. No cookies are used." />
       <main className="body">
         <VisitorSummary link={false} />
-        <nav className="tabs" aria-label="Period">{PERIODS.map((d) => <Link key={d} href={`/admin/visitors?days=${d}`} aria-current={d === days ? 'page' : undefined}>Last {d} days</Link>)}</nav>
+        <nav className="tabs" aria-label="Period">{PERIODS.map((d) => <Link prefetch={false} key={d} href={`/admin/visitors?days=${d}`} aria-current={d === days ? 'page' : undefined}>Last {d} days</Link>)}</nav>
         <section className="stats">{facts.map(([label, value, more]) => <div key={label} className="panel stat"><span className="muted small">{label}</span><b>{value}</b>{more && <span className="muted small">{more}</span>}</div>)}</section>
         <VisitorChart points={r.chart} />
         <div className="cols">

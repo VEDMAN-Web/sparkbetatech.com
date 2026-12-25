@@ -28,8 +28,8 @@ export default async function EnquiriesPage({ searchParams }: { searchParams: Pr
       <main className="body">
         <div className="row wrap spread" style={{ gap: 12 }}>
           <nav className="tabs" aria-label="Show">
-            <Link href={`/admin/enquiries?${query({ status: '' })}`} aria-current={!status ? 'page' : undefined}>All</Link>
-            {Object.entries(LEAD_STATUS).map(([key, label]) => <Link key={key} href={`/admin/enquiries?${query({ status: key })}`} aria-current={status === key ? 'page' : undefined}>{label}<span>{counts[key] ?? 0}</span></Link>)}
+            <Link prefetch={false} href={`/admin/enquiries?${query({ status: '' })}`} aria-current={!status ? 'page' : undefined}>All</Link>
+            {Object.entries(LEAD_STATUS).map(([key, label]) => <Link prefetch={false} key={key} href={`/admin/enquiries?${query({ status: key })}`} aria-current={status === key ? 'page' : undefined}>{label}<span>{counts[key] ?? 0}</span></Link>)}
           </nav>
           <Form action="/admin/enquiries" className="row">{status && <input type="hidden" name="status" value={status} />}<div className="search"><Icon name="find" size={18} /><input className="input" type="search" name="q" defaultValue={q} placeholder="Name, email or words" aria-label="Search enquiries" /></div><button className="btn">Search</button></Form>
         </div>
@@ -40,7 +40,7 @@ export default async function EnquiriesPage({ searchParams }: { searchParams: Pr
               <tbody>
                 {items.map((l) => (
                   <tr key={String(l._id)}>
-                    <td><Link className="name-link" href={`/admin/enquiries/${l._id}`}>{l.name}</Link><div className="muted small cut">{l.company || l.email}</div></td>
+                    <td><Link prefetch={false} className="name-link" href={`/admin/enquiries/${l._id}`}>{l.name}</Link><div className="muted small cut">{l.company || l.email}</div></td>
                     <td className="off-phone">{l.need || 'Not said'}</td>
                     <td className="off-phone muted">{l.page}</td>
                     <td><LeadPill status={l.status} /></td>
