@@ -107,6 +107,10 @@ const CHANGES = {
     const sections = [...home.sections];
     sections.splice(at < 0 ? 1 : at + 1, 0, { id: randomUUID().slice(0, 8), ...seed });
     await pages.updateOne({ _id: home._id }, { $set: { sections, updatedAt: now } });
+  },
+  // "How we work" and "What clients say" are off the homepage. Hidden, not deleted, so the admin can show them again.
+  'home-hide-steps-reviews-2026-12-26': async () => {
+    await db.collection('pages').updateOne({ path: '/' }, { $set: { 'sections.$[s].hidden': true, updatedAt: now } }, { arrayFilters: [{ 's.type': { $in: ['steps', 'reviews'] } }] });
   }
 };
 for (const [name, run] of Object.entries(CHANGES)) {

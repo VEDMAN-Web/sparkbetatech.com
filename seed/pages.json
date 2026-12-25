@@ -324,6 +324,7 @@
    },
    {
     "type": "steps",
+    "hidden": true,
     "data": {
      "title": "How we work",
      "lead": "The same four stages for a chatbot, an app or a whole platform.",
@@ -351,6 +352,7 @@
    },
    {
     "type": "reviews",
+    "hidden": true,
     "data": {
      "title": "What clients say",
      "lead": ""
