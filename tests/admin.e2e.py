@@ -22,6 +22,7 @@ EDITOR = {'name': 'Eddie Editor', 'email': 'editor@example.test', 'password': 'e
 LOCAL = dict(l.strip().split('=', 1) for l in (ROOT / '.env.local').read_text().splitlines() if '=' in l) if (ROOT / '.env.local').exists() else {}
 ENV = {**os.environ, 'MONGODB_URI': os.environ.get('MONGODB_URI') or LOCAL.get('MONGODB_URI', 'mongodb://127.0.0.1:27017'), 'MONGODB_DB': 'sbt_admin_e2e',
        'SITE_URL': BASE, 'SETUP_TOKEN': 'e2e-setup-token', 'SESSION_SECRET': 'e2e-session-secret', 'UPLOAD_DIR': tempfile.mkdtemp(), 'AI_SITE_DIR': tempfile.mkdtemp(), 'META_ACCESS_TOKEN': '', 'CRON_SECRET': 'e2e-cron', 'MAIL_API': 'http://127.0.0.1:3599/emails',
+       'GA_API': 'http://127.0.0.1:3598', 'GA_TOKEN_URL': 'http://127.0.0.1:3598/token', 'PLAY_API': 'http://127.0.0.1:3598',
        'ADMIN_HOST': f'localhost:{PORT}', 'PORT': str(PORT), 'HOSTNAME': 'localhost', 'NODE_OPTIONS': '--dns-result-order=ipv4first'}
 
 
@@ -652,6 +653,74 @@ def screens(page):
     check('phone menu opens and closes', True)
 
 
+APPS = {5100: {'users': 2, 'partners': 1}, 5000: {'users': 4}}  # what the apps' own servers say
+GOOGLE = {'live': 3, 'asked': []}
+
+
+class Outside(http.server.BaseHTTPRequestHandler):
+    """Stands in for Google and for the servers of the apps."""
+    def answer(self, code, data):
+        self.send_response(code)
+        self.send_header('Content-Type', 'application/json')
+        self.end_headers()
+        self.wfile.write(json.dumps(data).encode())
+
+    def do_GET(self):
+        numbers = APPS.get(self.server.server_port)
+        self.answer(200, numbers) if numbers and self.path == '/live' else self.answer(404, {})
+
+    def do_POST(self):
+        body = self.rfile.read(int(self.headers['Content-Length'])).decode()
+        if self.path == '/token':
+            return self.answer(200, {'access_token': 'test', 'expires_in': 3600})
+        if 'Realtime' in self.path:
+            GOOGLE['asked'].append((self.path, json.loads(body)['minuteRanges']))
+            return self.answer(200, {'rows': [{'metricValues': [{'value': str(GOOGLE['live'])}]}]})
+        self.answer(200, {'reports': [{}] * 5, 'rows': []})
+
+    def log_message(self, *_):
+        pass
+
+
+def live_now(page):
+    """Live now comes from the apps' own servers, and for websites from the last 5 minutes at Google."""
+    servers = [http.server.ThreadingHTTPServer(('127.0.0.1', port), Outside) for port in (*APPS, 3598)]
+    for s in servers:
+        threading.Thread(target=s.serve_forever, daemon=True).start()
+    key = subprocess.run(['openssl', 'genpkey', '-algorithm', 'RSA', '-pkeyopt', 'rsa_keygen_bits:2048'], capture_output=True, text=True, check=True).stdout
+    file = json.dumps({'type': 'service_account', 'client_email': 'e2e@test.iam.gserviceaccount.com', 'private_key': key})
+    check('the Google key can be saved', api(page, 'PUT', 'analytics', {'file': file})[0] == 200)
+    page.goto(f'{BASE}/admin/apps-sites', wait_until='networkidle')
+    cell = lambda name: page.locator('tr', has=page.get_by_role('link', name=name, exact=True)).locator('td').nth(1)
+    for name, n in (('Crush Call', '2'), ('Crush Call Partner', '1'), ('Shillong Teer Ultra', '4'), ('SparkBeta Tech', '3')):
+        expect(cell(name)).to_have_text(n)
+    check('Live now shows what each app server and Google say', True)
+    check('websites are asked for the last 5 minutes, apps are not asked at Google', GOOGLE['asked'] and all(r == [{'startMinutesAgo': 4, 'endMinutesAgo': 0}] and '570911264' not in p and '551456601' not in p for p, r in GOOGLE['asked']))
+    page.evaluate('() => { window.stayed = true; }')
+    APPS[5100] = {'users': 3, 'partners': 0}
+    started = time.time()
+    expect(cell('Crush Call')).to_have_text('3', timeout=16000)
+    expect(cell('Crush Call Partner')).to_have_text('0')
+    check(f'opening and closing an app shows by itself in {time.time() - started:.0f} seconds', page.evaluate('window.stayed'))
+    APPS[5100] = None
+    expect(cell('Crush Call')).to_have_text('—', timeout=16000)
+    check('when the app server does not answer there is no number, never an old one', cell('Shillong Teer Ultra').inner_text() == '4')
+    APPS[5100] = {'users': 5, 'partners': 0}
+    page.goto(f'{BASE}/admin/apps-sites/crushcall', wait_until='networkidle')
+    tile = page.locator('.kpi, .stat', has_text='Live now').first
+    page.wait_for_timeout(4500)
+    page.reload(wait_until='networkidle')
+    expect(tile).to_contain_text('5')
+    tile.get_by_role('button').click()
+    expect(page.get_by_text('with the app open at this moment').last).to_be_visible()
+    page.goto(f'{BASE}/admin', wait_until='networkidle')
+    expect(page.locator('.kpi', has_text='Crush Call').first).to_contain_text('5 live')
+    check('the app screen and the dashboard show the same number', True)
+    for s in servers:
+        s.shutdown()
+        s.server_close()
+
+
 def main():
     with socket.socket() as probe:
         if probe.connect_ex(('127.0.0.1', PORT)) == 0:
@@ -684,6 +753,7 @@ def main():
             alerts(page, browser)
             visitors(page, browser)
             live(page)
+            live_now(page)
             screens(page)
             browser.close()
         print(f'\n{len(done)} checks passed')

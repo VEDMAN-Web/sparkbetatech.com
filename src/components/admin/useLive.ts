@@ -3,16 +3,16 @@ import { useEffect, useRef } from 'react';
 
 let updated = 0; // when numbers were last asked for by the page itself, not by a click
 
-/** Runs `refresh` every 30 seconds while the page is on screen, and at once when the person comes back to it. */
-export function useLive(refresh: () => void) {
+/** Runs `refresh` every 30 seconds, or as often as asked, while the page is on screen, and at once when the person comes back to it. */
+export function useLive(refresh: () => void, every = 30_000) {
   const latest = useRef(refresh);
   useEffect(() => { latest.current = refresh; });
   useEffect(() => {
     const go = () => { if (document.visibilityState === 'visible') { updated = Date.now(); latest.current(); } };
-    const timer = setInterval(go, 30_000);
+    const timer = setInterval(go, every);
     document.addEventListener('visibilitychange', go);
     return () => { clearInterval(timer); document.removeEventListener('visibilitychange', go); };
-  }, []);
+  }, [every]);
 }
 
 const number = (text: string | null) => (text && /^[+-]?₹?[\d,]+(\.\d+)?%?$/.test(text.trim()) ? Number(text.replace(/[₹,%]/g, '')) : NaN);

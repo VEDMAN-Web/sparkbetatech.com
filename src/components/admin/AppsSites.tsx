@@ -39,12 +39,12 @@ function Numbers({ owner, place, children }: { owner: boolean; place?: string; c
       (e: CallError) => { if (mine === asked.current && !quiet) setError(e.message); }).finally(() => { if (mine === asked.current) waiting.current = false; });
   };
   useEffect(() => { load(days); }, [days]); // eslint-disable-line react-hooks/exhaustive-deps
-  useLive(() => { if (data?.ready) load(days, true); });
+  useLive(() => { if (data?.ready) load(days, true); }, 10_000);
 
   if (error) return <section className="panel pad stack"><p>{error}</p><div><button type="button" className="btn" onClick={() => load()}>Try again</button></div></section>;
   if (!data) return <Loading text="Asking Google for the numbers…" tall />;
   if (!data.ready || !data.report) return <Connect owner={owner} onDone={() => load()} fail={fail} />;
-  return children(data.report, days, <div className="row wrap"><span className="muted small row" style={{ gap: 6 }}><i className="dot live" />Updated {at} <Help text="This page updates by itself, no need to refresh. Live now is asked every 30 seconds. The other numbers follow every 2 minutes, but Google itself can need a few hours to finish counting a day." /></span><div className="tabs" role="tablist" aria-label="Period">{PERIODS.map((d) => <button type="button" role="tab" key={d} aria-selected={d === days} onClick={() => setDays(d)}>Last {d} days</button>)}</div></div>);
+  return children(data.report, days, <div className="row wrap"><span className="muted small row" style={{ gap: 6 }}><i className="dot live" />Updated {at} <Help text="This page updates by itself, no need to refresh. Live now is asked every 10 seconds. The other numbers come from Google every 2 minutes, and Google itself can need a few hours to finish counting a day." /></span><div className="tabs" role="tablist" aria-label="Period">{PERIODS.map((d) => <button type="button" role="tab" key={d} aria-selected={d === days} onClick={() => setDays(d)}>Last {d} days</button>)}</div></div>);
 }
 
 const Name = ({ p }: { p: Place }) => <Link href={`/admin/apps-sites/${p.key}`} className="name-link row"><i className="dot" style={{ background: p.colour }} />{p.name}</Link>;
@@ -62,14 +62,14 @@ export function Overview({ owner }: { owner: boolean }) {
         <>
           <div className="row wrap spread"><span className="muted small">{APPS.length} apps and {SITES.length} websites</span>{periods}</div>
           <section className="panel">
-            <div className="panel-head"><h2>Apps <Help text="Active users are different people who opened the app, counted by Google Analytics (Firebase). Installs and rating come from Google Play, which is usually two or three days behind." /></h2></div>
+            <div className="panel-head"><h2>Apps <Help text="Live now is counted by the app’s own server. Crush Call: signed-in people with the app open at this moment. Shillong Teer: phones that used the app in the last 5 minutes. The other users come from Google Analytics (Firebase), up to an hour behind. Installs and rating come from Google Play, two or three days behind." /></h2></div>
             <div className="scroll-x"><table className="table even">
               <thead><tr><th>App</th><th className="num">Live now</th><th className="num">Today</th><th className="num">Yesterday</th><th className="num">Monthly active</th><th className="num">New in {days} days</th><th className="num">Installs in {days} days</th><th className="num">Rating</th></tr></thead>
-              <tbody>{APPS.map((p) => { const r = of(p), ok = can(p); return <tr key={p.key}><td><Name p={p} /></td><td className="num">{ok ? count(r.live) : '—'}</td><td className="num">{ok ? count(r.today) : '—'}</td><td className="num">{ok ? count(r.yesterday) : '—'}</td><td className="num">{ok ? count(r.month) : '—'}</td><td className="num">{ok ? count(r.now.newUsers) : '—'}</td><td className="num">{count(r.play?.installs)}</td><td className="num">{r.play?.rating ? r.play.rating.toFixed(1) : '—'}</td></tr>; })}</tbody>
+              <tbody>{APPS.map((p) => { const r = of(p), ok = can(p); return <tr key={p.key}><td><Name p={p} /></td><td className="num">{count(r.live)}</td><td className="num">{ok ? count(r.today) : '—'}</td><td className="num">{ok ? count(r.yesterday) : '—'}</td><td className="num">{ok ? count(r.month) : '—'}</td><td className="num">{ok ? count(r.now.newUsers) : '—'}</td><td className="num">{count(r.play?.installs)}</td><td className="num">{r.play?.rating ? r.play.rating.toFixed(1) : '—'}</td></tr>; })}</tbody>
             </table></div>
           </section>
           <section className="panel">
-            <div className="panel-head"><h2>Websites <Help text="Different people who opened the website, counted by Google Analytics. Live means the last 30 minutes." /></h2></div>
+            <div className="panel-head"><h2>Websites <Help text="Different people who opened the website, counted by Google Analytics. Live now means the last 5 minutes." /></h2></div>
             <div className="scroll-x"><table className="table even">
               <thead><tr><th>Website</th><th className="num">Live now</th><th className="num">Today</th><th className="num">Yesterday</th><th className="num">Last {days} days</th><th className="num">Change</th></tr></thead>
               <tbody>{SITES.map((p) => { const r = of(p), ok = can(p); return <tr key={p.key}><td><Name p={p} /></td>{ok ? <><td className="num">{count(r.live)}</td><td className="num">{count(r.today)}</td><td className="num">{count(r.yesterday)}</td><td className="num">{count(r.now.users)}</td><td className={`num ${tone(change(r.now.users, r.before.users))}`}>{change(r.now.users, r.before.users) || '—'}</td></> : <td className="num" colSpan={5}><span className="pill warn">Not connected yet</span></td>}</tr>; })}
@@ -97,8 +97,8 @@ export function PlacePage({ place, owner }: { place: string; owner: boolean }) {
           {!p.property && <p className="panel pad" role="status"><span className="pill warn">Not connected yet</span> {p.todo}</p>}
           {r.error && <p className="panel empty" role="alert">{r.error}</p>}
           {p.property && !r.error && <Now cells={app ? [
-            ['Live now', r.live, 'In the last 30 minutes.'], ['Daily active users', r.today, 'Different people who opened the app today.'], ['Yesterday', r.yesterday], ['Weekly active users', r.week ?? 0, 'Different people in the last 7 days.'], ['Monthly active users', r.month ?? 0, 'Different people in the last 30 days.']
-          ] : [['Live now', r.live, 'In the last 30 minutes.'], ['Visitors today', r.today, 'Different people today.'], ['Yesterday', r.yesterday]]} />}
+            ['Live now', r.live, p.live?.port === 5100 ? 'Signed in, with the app open at this moment.' : 'Phones that used the app in the last 5 minutes.'], ['Daily active users', r.today, 'Different people who opened the app today.'], ['Yesterday', r.yesterday], ['Weekly active users', r.week ?? 0, 'Different people in the last 7 days.'], ['Monthly active users', r.month ?? 0, 'Different people in the last 30 days.']
+          ] : [['Live now', r.live, 'In the last 5 minutes.'], ['Visitors today', r.today, 'Different people today.'], ['Yesterday', r.yesterday]]} />}
           {p.property && !r.error && <Period r={r} days={days} app={app} />}
           {p.property && !r.error && <div className="cols even">
             <Chart title={app ? 'Active users per day' : 'Visitors per day'} lines={line((d) => d.users)} report={[r]} empty="Nothing counted yet in this period." />

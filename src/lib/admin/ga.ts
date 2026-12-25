@@ -27,7 +27,7 @@ export async function saveGaKey(text: string) {
   await (await table()).updateOne({ _id: 'ga' }, { $set: { key: seal(keep), email: k.client_email, savedAt: new Date() } }, { upsert: true });
   token = null;
   cache.clear();
-  liveNow.clear();
+  asked.clear();
   return k.client_email;
 }
 
@@ -114,14 +114,27 @@ async function usage(place: Place, days: number): Promise<Report> {
   };
 }
 
-/** People in the last 30 minutes. Asked again every 25 seconds at most, however many screens are open. */
-const liveNow = new Map<string, { at: number; users: Promise<number | null> }>();
-function liveUsers(property: string) {
-  const hit = liveNow.get(property);
-  if (hit && hit.at > Date.now() - 25_000) return hit.users;
-  const users = google(`properties/${property}:runRealtimeReport`, { metrics: metrics('activeUsers') }).then((r) => rows(r)[0]?.m[0] ?? 0, () => null);
-  liveNow.set(property, { at: Date.now(), users });
-  return users;
+/** One answer for everyone who asks within a few seconds, however many screens are open. */
+const asked = new Map<string, { at: number; answer: Promise<unknown> }>();
+function shared<T>(key: string, ms: number, ask: () => Promise<T>): Promise<T | null> {
+  const hit = asked.get(key);
+  if (hit && hit.at > Date.now() - ms) return hit.answer as Promise<T | null>;
+  const answer = ask().catch(() => null);
+  asked.set(key, { at: Date.now(), answer });
+  return answer;
+}
+
+/** People there right now. null when it is not known: no number is better than a wrong one. */
+async function liveUsers({ key, property, live }: Place) {
+  if (live) {
+    const numbers = await shared(`port ${live.port}`, 4_000, async () => {
+      const res = await fetch(`http://127.0.0.1:${live.port}/live`, { cache: 'no-store', signal: AbortSignal.timeout(3_000) });
+      if (!res.ok) throw new Error(`Port ${live.port} answered ${res.status}.`);
+      return await res.json() as Record<string, number>;
+    });
+    return numbers?.[live.count] ?? null;
+  }
+  return shared(key, 25_000, () => google(`properties/${property}:runRealtimeReport`, { metrics: metrics('activeUsers'), minuteRanges: [{ startMinutesAgo: 4, endMinutesAgo: 0 }] }).then((r) => rows(r)[0]?.m[0] ?? 0));
 }
 
 // The other numbers change slowly at Google, so one answer is kept for two minutes. People who
@@ -151,7 +164,7 @@ async function readPlace(place: Place, days: number): Promise<Report> {
 export async function gaReport(days: number, key?: string) {
   await accessToken();
   return Promise.all(PLACES.filter((p) => !key || p.key === key).map(async (p) => {
-    const [report, live] = await Promise.all([placeReport(p, days), p.property ? liveUsers(p.property) : null]);
+    const [report, live] = await Promise.all([placeReport(p, days), p.property ? liveUsers(p) : null]);
     return { ...report, live };
   }));
 }
