@@ -32,7 +32,7 @@ export function Marketing() {
     <>
       <Top title="Marketing" help="Ads and leads of the video site and the jewellery site.">
         {data && <span className="muted small only-wide">Updated {formatTime(data.updated_at)}</span>}
-        {!missing && <button type="button" className="btn" disabled={busy} onClick={load}><Icon name="refresh" size={18} />{busy ? 'Loading…' : 'Refresh'}</button>}
+        {!missing && <button type="button" className="btn" disabled={busy} onClick={() => load()}><Icon name="refresh" size={18} />{busy ? 'Loading…' : 'Refresh'}</button>}
       </Top>
       <main className="body">
         {missing && <div className="panel empty stack" style={{ gap: 6 }}><h2>Ad numbers are not connected yet</h2><p>{error}</p><p>The missing key is named META_ACCESS_TOKEN. Ask your developer to add it. Nothing else is needed.</p></div>}

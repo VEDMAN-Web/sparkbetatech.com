@@ -583,6 +583,54 @@ def visitors(page, browser):
     check('the dashboard shows users of apps and websites', True)
 
 
+def live(page):
+    """Numbers and lists change on the open screen by themselves, and nobody loses what they typed."""
+    new_lead = lambda name: mongo("d.collection('leads').insertOne({name:'%s',email:'live@example.test',need:'',page:'/',message:'x',status:'new',createdAt:new Date()})" % name)
+    back = lambda: page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")  # the person comes back to the page
+    tile = page.locator('.stats .stat').first.locator('b')
+    page.goto(f'{BASE}/admin', wait_until='networkidle')
+    page.evaluate("() => { window.stayed = true; window.moves = []; const a = Element.prototype.animate; Element.prototype.animate = function (k, o) { window.moves.push(`${this.textContent} ${k?.[0]?.color}`); return a.call(this, k, o); }; }")
+    before = int(tile.inner_text())
+    new_lead('Live Lead One')
+    expect(tile).to_have_text(str(before + 1), timeout=40000)
+    expect(page.locator('.feed', has_text='Live Lead One')).to_be_visible()
+    expect(page.locator('.menu .badge').first).to_have_text(str(before + 1))
+    check('the dashboard, its list and the menu update by themselves', page.evaluate('window.stayed'))
+    mongo("d.collection('leads').deleteOne({name:'Live Lead One'})")
+    back()
+    expect(tile).to_have_text(str(before))
+    moves = page.evaluate('window.moves')
+    check(f'a number that grows moves in green and one that falls in red {moves}', f'{before + 1} #15803d' in moves and f'{before} #b91c1c' in moves)
+    page.goto(f'{BASE}/admin/enquiries', wait_until='networkidle')
+    page.get_by_label('Search enquiries').fill('half typed')
+    new_lead('Live Lead Two')
+    back()
+    expect(page.locator('.table', has_text='Live Lead Two')).to_be_visible()
+    check('a new enquiry appears in the open list and the search box keeps its words', page.get_by_label('Search enquiries').input_value() == 'half typed')
+    page.context.set_offline(True)
+    back()
+    page.wait_for_timeout(1500)
+    check('without internet the screen stays as it is', page.locator('.table', has_text='Live Lead Two').is_visible())
+    page.context.set_offline(False)
+    page.goto(f'{BASE}/admin/visitors', wait_until='networkidle')
+    people = page.locator('.stats .stat').first.locator('b')
+    n = int(people.inner_text())
+    mongo("d.collection('visits').insertOne({who:'live-test',path:'/live-page',device:'phone',day:new Date(Date.now()+330*60000).toISOString().slice(0,10),at:new Date()})")
+    back()
+    expect(people).to_have_text(str(n + 1))
+    check('the Visitors screen updates by itself', page.locator('.bars', has_text='/live-page').count() == 1)
+    page.goto(f'{BASE}/admin/settings', wait_until='networkidle')
+    page.get_by_label('Tagline').fill('Not saved yet')
+    asked = []
+    page.on('request', lambda r: asked.append(r.url))
+    new_lead('Live Lead Three')
+    back()
+    expect(page.locator('.menu .badge').first).to_have_text(str(before + 2))
+    page.wait_for_timeout(1000)
+    check(f'a screen where people write only updates the menu {asked}', page.get_by_label('Tagline').input_value() == 'Not saved yet' and all('/api/admin/news' in u for u in asked))
+    mongo("d.collection('leads').deleteMany({email:'live@example.test'})")
+
+
 def screens(page):
     """Opens every screen on a computer and a phone: nothing may stick out, nothing may fail."""
     ids = {k: mongo(f"d.collection('{k}').findOne()")['_id'] for k in ('pages', 'posts')}
@@ -635,6 +683,7 @@ def main():
             careers(page, browser)
             alerts(page, browser)
             visitors(page, browser)
+            live(page)
             screens(page)
             browser.close()
         print(f'\n{len(done)} checks passed')

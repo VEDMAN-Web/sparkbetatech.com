@@ -1,7 +1,7 @@
 'use client';
 import { Fragment, createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { LISTS } from '@/lib/admin/list-defs';
 import { PLACES } from '@/lib/admin/places';
 import { call } from './api';
@@ -9,6 +9,7 @@ import { FeedbackProvider } from './Feedback';
 import { Help } from './Help';
 import { Icon } from './Icon';
 import { useTidy } from './tidy';
+import { useLive, useMoves } from './useLive';
 
 type Item = { href: string; label: string; icon: string; sub?: { href: string; label: string; group?: string; dot?: string }[]; owner?: boolean; hiring?: boolean };
 const CONTENT = Object.entries(LISTS).filter(([, l]) => !l.careers).map(([key, l]) => ({ href: `/admin/content/${key}`, label: l.label }));
@@ -30,15 +31,24 @@ const MENU: Item[] = [
   { href: '/admin/team', label: 'Team', icon: 'team', owner: true }
 ];
 
+// Screens that only show what came in. They load again by themselves; screens where people write are left alone.
+const LIVE = /^\/admin(\/(visitors|enquiries|careers\/applications|seo\/not-found))?$/;
+
 const OpenMenu = createContext(() => {});
 
 type Props = { user: { name: string; role: string }; news: Record<string, number>; siteUrl: string; startMini: boolean; children: ReactNode };
 
-export function Shell({ user, news, siteUrl, startMini, children }: Props) {
+export function Shell({ user, news: start, siteUrl, startMini, children }: Props) {
   const path = usePathname();
+  const router = useRouter();
+  const [news, setNews] = useState(start);
   const [mini, setMini] = useState(startMini);
   const [open, setOpen] = useState(false);
   useTidy();
+  useMoves();
+  useEffect(() => { setNews(start); }, [start]);
+  // The small question goes first: without internet the screen then stays as it is.
+  useLive(() => { call('GET', 'news').then((n) => { setNews(n); if (LIVE.test(location.pathname)) router.refresh(); }, () => {}); });
   useEffect(() => {
     setOpen(false);
     document.querySelector('.tabs [aria-current]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
@@ -96,6 +106,7 @@ type TopProps = { title: string; help?: string; back?: { href: string; label: st
 /** The bar on top of each screen: where you are on the left, buttons such as Save on the right. */
 export function Top({ title, help, back, badge, many, children }: TopProps) {
   const open = useContext(OpenMenu);
+  const live = LIVE.test(usePathname());
   return (
     <header className="top">
       <div className="top-title">
@@ -103,6 +114,7 @@ export function Top({ title, help, back, badge, many, children }: TopProps) {
         {back && <Link href={back.href} className="icon-btn" aria-label={back.label} title={back.label}><Icon name="back" /></Link>}
         <h1 className="cut">{title}</h1>
         <Help text={help} />
+        {live && <span className="muted small row" style={{ gap: 6 }} title="Updates by itself every 30 seconds"><i className="dot live" />Live</span>}
         {badge}
       </div>
       {children && <div className={many ? 'top-actions many' : 'top-actions'}>{children}</div>}
