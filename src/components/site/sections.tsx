@@ -157,7 +157,7 @@ const STEP_INK = [0, 1, 2, 4, 5, 3];
 function Steps({ d }: Props) {
   return (
     <Wrap id={d.anchor}><Head title={d.title} lead={d.lead} />
-      <ol className={d.pictures ? 'hwv' : 'hwv s9'} data-m><span className="hwl" aria-hidden="true" />
+      <ol className={d.pictures ? 'hwv' : 'hwv s9'} data-m style={rows(d.items).length < 4 ? { '--n': rows(d.items).length } as React.CSSProperties : undefined}><span className="hwl" aria-hidden="true" />
         {rows(d.items).map((x, i) => { const t = STEP_INK[i % 6]; return (
           <li key={i}>{d.pictures && i < 4 && <Scene as="span" name={`step-${i}`} className="sn" style={soft(t)} />}
             <span className="n" style={{ color: tone(t).ink, '--d': `${(i * 3.4).toFixed(1)}s` } as React.CSSProperties}>{i + 1}</span><h3 className="h3">{x.title}</h3><p className="m">{x.text}</p></li>); })}

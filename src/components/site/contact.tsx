@@ -34,7 +34,7 @@ export function GpuForm({ button }: { button?: string }) {
       <div className="f2">{input('Your name', 'name', 'text', 'name', true)}{input('Work email', 'email', 'email', 'email', true)}</div>
       <div className="f2">{input('Company', 'company', 'text', 'organization')}{input('Phone or WhatsApp', 'phone', 'tel', 'tel')}</div>
       <div className="f2">{select('What do you want to do?', 'need', ['Host an LLM or model', 'Train or fine-tune a model', 'Run an AI API for my app', 'Something else'], 'GPUs: ')}
-        {select('GPUs you have in mind', 'gpu', ['Not sure, help me choose', 'NVIDIA H100', 'NVIDIA H200', 'NVIDIA A100', 'NVIDIA L40S', 'NVIDIA RTX 4090', 'Other'])}</div>
+        {select('GPUs you have in mind', 'gpu', ['Help me choose', 'NVIDIA H100', 'NVIDIA H200', 'NVIDIA A100', 'NVIDIA L40S', 'NVIDIA RTX 4090', 'Other'])}</div>
       <div className="f2">{select('How many GPUs?', 'gpus', ['Not sure', '1', '2 to 4', '8', '16 or more'])}{select('For how long?', 'period', ['Not sure', 'Less than 1 month', '1 to 3 months', '3 to 12 months', 'More than a year'])}</div>
       <label className="fl">Tell us about your project<textarea className="in" name="message" rows={4} maxLength={3800} placeholder="Model, size, users, anything that helps" style={{ height: 'auto', paddingTop: 14, resize: 'vertical' }} /></label>
       <label className="hp" aria-hidden="true">Leave this empty<input name="website" tabIndex={-1} autoComplete="off" /></label>
