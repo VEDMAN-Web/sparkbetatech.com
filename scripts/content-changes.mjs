@@ -111,6 +111,14 @@ const CHANGES = {
   // "How we work" and "What clients say" are off the homepage. Hidden, not deleted, so the admin can show them again.
   'home-hide-steps-reviews-2026-12-26': async () => {
     await db.collection('pages').updateOne({ path: '/' }, { $set: { 'sections.$[s].hidden': true, updatedAt: now } }, { arrayFilters: [{ 's.type': { $in: ['steps', 'reviews'] } }] });
+  },
+  // Then taken out for good. The page as it was goes into its history first.
+  'home-drop-steps-reviews-2026-12-26': async () => {
+    const pages = db.collection('pages'), home = await pages.findOne({ path: '/' }), gone = (x) => x.hidden && ['steps', 'reviews'].includes(x.type);
+    if (!home?.sections.some(gone)) return;
+    const { _id, status, createdAt, updatedAt, updatedBy, ...data } = home;
+    await db.collection('revisions').insertOne({ of: 'pages', ref: String(_id), action: 'removed two sections from', title: home.name, data, by: 'Website update', at: now });
+    await pages.updateOne({ _id }, { $set: { sections: home.sections.filter((x) => !gone(x)), updatedAt: now } });
   }
 };
 for (const [name, run] of Object.entries(CHANGES)) {

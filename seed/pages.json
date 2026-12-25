@@ -323,42 +323,6 @@
     }
    },
    {
-    "type": "steps",
-    "hidden": true,
-    "data": {
-     "title": "How we work",
-     "lead": "The same four stages for a chatbot, an app or a whole platform.",
-     "anchor": "how",
-     "pictures": true,
-     "items": [
-      {
-       "title": "Understand",
-       "text": "We sit with the people who do the work and map it step by step."
-      },
-      {
-       "title": "Prove",
-       "text": "We build a small version on your own data, so you can judge it early."
-      },
-      {
-       "title": "Build",
-       "text": "We connect it to your systems, with a person signing off wherever it matters."
-      },
-      {
-       "title": "Run",
-       "text": "We watch it, fix it and keep improving it after launch."
-      }
-     ]
-    }
-   },
-   {
-    "type": "reviews",
-    "hidden": true,
-    "data": {
-     "title": "What clients say",
-     "lead": ""
-    }
-   },
-   {
     "type": "blogLatest",
     "data": {
      "title": "From our blog",
